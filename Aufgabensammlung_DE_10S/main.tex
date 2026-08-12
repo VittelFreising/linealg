@@ -1,0 +1,1542 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+\documentclass[10pt]{mpscheatsheet}
+\makeatletter
+\renewcommand{\@@colnum}{3}
+\makeatother
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage[document]{ragged2e}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\renewcommand{\baselinestretch}{0.96}
+\setlength{\columnsep}{7pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{1.6pt plus .4pt minus .4pt}
+\setlength{\belowdisplayskip}{1.6pt plus .4pt minus .4pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\setlength{\jot}{1pt}
+\setlist[itemize]{topsep=.1em,parsep=0pt,partopsep=0pt,itemsep=0pt,leftmargin=1.25em}
+\setlist[enumerate]{topsep=.1em,parsep=0pt,partopsep=0pt,itemsep=0pt,leftmargin=1.35em}
+
+\definecolor{taskblue}{RGB}{11,93,174}
+\definecolor{warnred}{RGB}{165,28,48}
+\definecolor{solgreen}{RGB}{17,102,65}
+\newenvironment{examtask}[1]{%
+  \par\vspace{1.5pt}%
+  \noindent\color{black}\rule{\columnwidth}{.4pt}\par\vspace{-1pt}
+  \noindent\textbf{#1}\par\vspace{.5pt}%
+}{\par\vspace{1pt}}
+\newcommand{\src}[1]{\textcolor{gray}{\scriptsize[#1]}\;}
+\newcommand{\frage}{\textbf{Aufgabe: }}
+\newcommand{\loes}{\textcolor{solgreen}{\textbf{Vollständiger Lösungsweg: }}}
+\newcommand{\pit}{\textcolor{warnred}{\textbf{Achtung: }}}
+\newcommand{\quick}{\textcolor{taskblue}{\textbf{Prüfschema: }}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\rank}{\operatorname{rang}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\begin{document}
+\lhead{Lineare Algebra II, Aufgabensammlung 2021--2026}
+\rhead{Runji Dong -- deutsche Kompaktfassung (max. 10 Seiten)}
+\justifying
+\raggedcolumns
+
+\begin{center}
+{\large\textbf{Lineare Algebra -- Prüfungsaufgaben mit vollständigen Rechenwegen}}\\[-1pt]
+{\scriptsize Rein deutsche, entdoppelte Fassung. Schwere Kerntypen vollständig; ähnliche Zahlenvarianten wurden zusammengeführt.}
+\end{center}
+
+\section{LGS, Gauß, LR- und QR-Zerlegung}
+
+\begin{examtask}{Parameter-LGS: alle Fälle sauber trennen}
+\src{nach FS24 MC5}\frage Für $a\in\R$ ist zu lösen:
+\[
+x+y+z=5,\quad x+2y+z=9,\quad x+y+(a^2-5)z=a.
+\]
+Wann gibt es eine, keine oder unendlich viele Lösungen?\\
+\loes Zweite minus erste Gleichung liefert $y=4$. Dritte minus erste Gleichung ergibt
+\[
+(a^2-6)z=a-5.
+\]
+Für $a^2-6\ne0$ gilt
+\[
+z=\frac{a-5}{a^2-6},\qquad x=1-z,
+\]
+also gibt es genau eine Lösung. Unendlich viele Lösungen würden gleichzeitig
+$a^2-6=0$ und $a-5=0$ verlangen; das ist unmöglich. Für
+$a=\pm\sqrt6$ entsteht dagegen $0=a-5\ne0$, also keine Lösung. Damit existiert kein Parameterwert mit unendlich vielen Lösungen.
+\end{examtask}
+
+\begin{examtask}{W26 Aufgabe 26: LR-Zerlegung und zweimaliges Einsetzen}
+\src{09.02.2026 A26}\frage Gegeben sei
+\[
+A=\begin{pmatrix}3&-1&2\\6&1&1\\-9&0&-4\end{pmatrix}.
+\]
+(a) Bestimme $A=LR$. (b) Löse $L_0R_0x=b$ für
+\[
+L_0=\begin{pmatrix}1&0&0\\2&1&0\\-1&3&1\end{pmatrix},\quad
+R_0=\begin{pmatrix}2&-1&2\\0&1&3\\0&0&2\end{pmatrix},\quad
+b=\begin{pmatrix}0\\3\\11\end{pmatrix}.
+\]
+\loes Für $A$ werden die Zeilenoperationen
+\[
+Z_2\leftarrow Z_2-2Z_1,\quad Z_3\leftarrow Z_3+3Z_1,
+\quad Z_3\leftarrow Z_3+Z_2
+\]
+ausgeführt. Die Eliminationsmultiplikatoren werden in $L$ gespeichert:
+\[
+L=\begin{pmatrix}1&0&0\\2&1&0\\-3&-1&1\end{pmatrix},\quad
+R=\begin{pmatrix}3&-1&2\\0&3&-3\\0&0&-1\end{pmatrix}.
+\]
+Für (b) setzt man $y=R_0x$ und löst zuerst $L_0y=b$:
+\[
+y_1=0,\quad y_2=3,\quad -y_1+3y_2+y_3=11\Rightarrow y_3=2.
+\]
+Danach folgt aus $R_0x=y$ rückwärts
+\[
+x_3=1,\quad x_2=0,\quad 2x_1-x_2+2x_3=0\Rightarrow x_1=-1.
+\]
+Somit $x=(-1,0,1)^T$. \pit Bei $Z_i\leftarrow Z_i-mZ_j$ steht $m$ in $L$, nicht $-m$.
+\end{examtask}
+
+\begin{examtask}{S25 Aufgabe 26: QR ohne erneutes Gaußverfahren}
+\src{22.08.2025 A26}\frage
+\[
+A=\begin{pmatrix}2&10&2\\-2&-1&7\\1&-4&1\end{pmatrix},\quad
+Q=\frac13\begin{pmatrix}2&2&1\\k&1&2\\1&-2&2\end{pmatrix}.
+\]
+Bestimme $k,R$ in $A=QR$ und löse $QR_0x=b$ mit
+\[
+R_0=\begin{pmatrix}3&12&9\\0&3&-6\\0&0&-3\end{pmatrix},\quad
+b=(-5,-7,5)^T.
+\]
+\loes Die ersten beiden Spalten von $Q$ müssen orthogonal sein:
+\[
+q_1^Tq_2=\frac{4+k-2}{9}=0\Rightarrow k=-2.
+\]
+Nun ist $Q^TQ=I$ und deshalb
+\[
+R=Q^TA=\begin{pmatrix}3&6&-3\\0&9&3\\0&0&6\end{pmatrix}.
+\]
+Zum Lösen wird links mit $Q^T$ multipliziert:
+\[
+R_0x=Q^Tb=(3,-9,-3)^T.
+\]
+Rückwärtseinsetzen ergibt $x_3=1$, $x_2=-1$ und $x_1=2$, also
+$x=(2,-1,1)^T$.
+\end{examtask}
+
+\begin{examtask}{Gauß-Jordan: Inverse als Standardverfahren}
+\src{PVK I 2.1}\frage Bestimme die Inverse von
+$A=\bigl(\begin{smallmatrix}1&0&1\\2&1&2\\0&1&1\end{smallmatrix}\bigr)$.\\
+\loes Man reduziert $(A\mid I)$:
+\[
+\left(\begin{array}{ccc|ccc}1&0&1&1&0&0\\2&1&2&0&1&0\\0&1&1&0&0&1\end{array}\right)
+\longrightarrow
+\left(\begin{array}{ccc|ccc}1&0&1&1&0&0\\0&1&0&-2&1&0\\0&0&1&2&-1&1\end{array}\right).
+\]
+Mit $Z_1\leftarrow Z_1-Z_3$ folgt
+\[
+A^{-1}=\begin{pmatrix}-1&1&-1\\-2&1&0\\2&-1&1\end{pmatrix}.
+\]
+\end{examtask}
+
+\section{Basiswechsel, Darstellungsmatrix, Kern und Bild}
+
+\begin{examtask}{Basiswechsel: Richtung der Übergangsmatrix}
+\src{nach HS21 A22}\frage Für
+\[
+C=((1,2,0)^T,(2,1,2)^T,(1,0,1)^T)
+\]
+sind die Matrix von Standardkoordinaten zu $C$-Koordinaten und die
+$C$-Koordinaten von $v=(4,3,-1)^T$ gesucht.\\
+\loes Zuerst setzt man die neuen Basisvektoren als Spalten:
+\[
+S=T_{E\leftarrow C}=\begin{pmatrix}1&2&1\\2&1&0\\0&2&1\end{pmatrix}.
+\]
+Da $[v]_E=S[v]_C$, ist die verlangte Matrix die Inverse:
+\[
+T_{C\leftarrow E}=S^{-1}=\begin{pmatrix}1&0&-1\\-2&1&2\\4&-2&-3\end{pmatrix}.
+\]
+Damit
+\[
+[v]_C=S^{-1}[v]_E=(5,-7,13)^T.
+\]
+Die Probe $5c_1-7c_2+13c_3=v$ bestätigt das Ergebnis.
+\end{examtask}
+
+\begin{examtask}{Darstellungsmatrix bei gleicher Basis}
+\src{nach HS22 A21}\frage
+\[
+A=\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix},\quad
+\begin{aligned}
+B=(&e_1+2e_2,\,2e_1+3e_2,\\
+&e_1+2e_2+3e_3).
+\end{aligned}
+\]
+Bestimme $[f]_B$.\\
+\loes Die Basismatrix ist
+\[
+T=T_{E\leftarrow B}=\begin{pmatrix}1&2&1\\2&3&2\\0&0&3\end{pmatrix},\quad
+T^{-1}=\begin{pmatrix}-3&2&-1/3\\2&-1&0\\0&0&1/3\end{pmatrix}.
+\]
+Ein Vektor geht zuerst von $B$ nach $E$, dann wirkt $A$, danach geht das Ergebnis zurück nach $B$:
+\[
+[f]_B=T^{-1}AT=
+\begin{pmatrix}29/3&12&8/3\\-5&-6&-2\\-2/3&-1&1/3\end{pmatrix}.
+\]
+\pit Nur bei gleicher Basis in Definitions- und Zielraum entsteht eine Ähnlichkeitstransformation. Bleibt der Zielraum in Standardbasis, lautet die Matrix $AT$.
+\end{examtask}
+
+\begin{examtask}{W26 Aufgabe 28: Polynombasis und Kern}
+\src{09.02.2026 A28}\frage In $P_2(\R)$ sei
+\[
+B_c=(x^2+x,\,x-2,\,x^2+c),\qquad L(p)=p-p(1)x^2.
+\]
+(a) Wann ist $B_c$ keine Basis? (b) Bestimme $[L]_{B_1}$. (c) Bestimme $\ker L$.\\
+\loes In $E=(1,x,x^2)$ steht
+\[
+S_c=\begin{pmatrix}0&-2&c\\1&1&0\\1&0&1\end{pmatrix},\qquad
+\det S_c=2-c.
+\]
+Also ist $B_c$ genau für $c=2$ keine Basis. Für $c=1$ gilt
+\[
+\begin{aligned}
+L(x^2+x)&=x-x^2, & L(x-2)&=x^2+x-2,\\
+L(x^2+1)&=1-x^2.
+\end{aligned}
+\]
+Die drei Systeme $S_1\alpha=[L(p_i)]_E$ liefern spaltenweise
+\[
+[L]_{B_1}=\begin{pmatrix}3&-1&2\\-2&2&-2\\-4&2&-3\end{pmatrix}.
+\]
+Für $p=a+bx+dx^2$ ist
+$L(p)=a+bx-(a+b)x^2$. Daher $L(p)=0\iff a=b=0$, während $d$ frei ist:
+\[
+\ker L=\spn\{x^2\}.
+\]
+In $B_1$ gilt $[x^2]_{B_1}=(-1,1,2)^T$.
+\end{examtask}
+
+\begin{examtask}{S25 Aufgabe 27: Matrix, Rang und Nullität}
+\src{22.08.2025 A27}\frage Für $B=(1,x)$ und
+\[
+\langle p,q\rangle=\int_0^1p(x)q(x)\,dx,\qquad
+L(p)=\binom{\langle p,1\rangle}{\langle p',x-c\rangle}
+\]
+sind $[L]_{E\leftarrow B}$, $\dim\ker L$ und bei $c=1/2$ auch $\dim\im L$ gesucht.\\
+\loes Man setzt ausschließlich die Basisvektoren ein:
+\[
+L(1)=\binom10,\qquad L(x)=\binom{1/2}{1/2-c}.
+\]
+Somit
+\[
+M=\begin{pmatrix}1&1/2\\0&1/2-c\end{pmatrix},\qquad \det M=1/2-c.
+\]
+Für $c\ne1/2$ ist $\rank M=2$ und $\dim\ker L=0$. Für $c=1/2$ ist
+$\rank M=1$, also $\dim\ker L=1$ und $\dim\im L=1$.
+\end{examtask}
+
+\begin{examtask}{Unterraum, Dimension und Ergänzung einer Basis}
+\src{nach FS15 A2}\frage
+$U=\{x\in\R^4:x_1=x_2=x_3\}$ und
+$V=\{x:x_1-2x_2+x_3=0\}$. Zeige $U\subset V$, bestimme eine ONB von $U$ und ergänze sie zu einer Basis von $V$.\\
+\loes
+\[
+U=\spn\{(1,1,1,0)^T,(0,0,0,1)^T\},\quad \dim U=2.
+\]
+Für $(a,a,a,b)^T$ ist $a-2a+a=0$, also $U\subset V$. Da $V$ der Kern eines nichttrivialen Funktionals auf $\R^4$ ist, gilt $\dim V=3$. Eine ONB von $U$ ist
+\[
+e_1=\frac1{\sqrt3}(1,1,1,0)^T,\qquad e_2=(0,0,0,1)^T.
+\]
+Mit $w=(2,1,0,0)^T\in V\setminus U$ ist $(e_1,e_2,w)$ eine Basis von $V$.
+\end{examtask}
+
+\section{Eigenwerte und Diagonalisierbarkeit}
+
+\begin{examtask}{Parameter-Diagonalisierung: algebraische und geometrische Vielfachheit}
+\src{nach FS23 A21}\frage
+\[
+A_k=\begin{pmatrix}-9&k&3\\0&k&0\\3&0&-1\end{pmatrix}.
+\]
+(a) Diagonalisiere $A_0$ orthogonal. (b) Für welche $k$ ist $A_k$ diagonalisierbar?\\
+\loes Entwicklung nach der zweiten Zeile ergibt
+\[
+\chi_{A_k}(\lambda)=(k-\lambda)\lambda(\lambda+10).
+\]
+Für $k=0$ sind die Eigenwerte $-10,0,0$. Eine orthonormale Eigenbasis ist
+\[
+u_{-10}=\frac1{\sqrt{10}}(-3,0,1)^T,\quad
+u_{0,1}=\frac1{\sqrt{10}}(1,0,3)^T,
+\]
+\[
+u_{0,2}=(0,1,0)^T.
+\]
+Mit $T=(u_{-10}\mid u_{0,1}\mid u_{0,2})$ gilt
+\[
+T^TA_0T=\diag(-10,0,0).
+\]
+Für $k\notin\{0,-10\}$ sind die drei Eigenwerte verschieden. Der Fall $k=0$ ist oben erledigt. Für $k=-10$ besitzt
+$\ker(A_{-10}+10I)=\spn\{(-3,0,1)^T\}$ nur Dimension $1$, obwohl der Eigenwert $-10$ algebraische Vielfachheit $2$ hat. Daher
+\[
+A_k\text{ ist diagonalisierbar}\iff k\ne-10.
+\]
+\end{examtask}
+
+\begin{examtask}{W24 Aufgabe 21: Singularität und Diagonalisierbarkeit sind verschieden}
+\src{14.02.2024 A21}\frage
+\[
+A_k=\begin{pmatrix}k&1&-1\\0&2&0\\0&3&k+2\end{pmatrix}.
+\]
+Bestimme die singulären Parameter samt Kern und alle nicht diagonalisierbaren Parameter.\\
+\loes Da $A_k$ dreieckig ist,
+\[
+\chi=(\lambda-k)(\lambda-2)(\lambda-k-2),\qquad
+\det A_k=2k(k+2).
+\]
+Somit ist $A_k$ für $k=0,-2$ singulär. Direktes Lösen liefert
+\[
+\ker A_0=\spn\{(1,0,0)^T\},\qquad
+\ker A_{-2}=\spn\{(1,0,-2)^T\}.
+\]
+Eigenwerte fallen nur für $k=0$ oder $k=2$ zusammen. In beiden Fällen hat der doppelte Eigenwert nur einen eindimensionalen Eigenraum. Deshalb
+\[
+A_k\text{ diagonalisierbar}\iff k\notin\{0,2\}.
+\]
+\pit Die singuläre Menge $\{0,-2\}$ ist nicht die Menge $\{0,2\}$ der nicht diagonalisierbaren Fälle.
+\end{examtask}
+
+\begin{examtask}{W25 Aufgabe 27: DGL-Parameter und Diagonalisierung}
+\src{12.02.2025 A27}\frage Überführe
+$y''=\beta y'+\alpha y$ in ein System erster Ordnung. Wann ist die Systemmatrix nicht diagonalisierbar, und wie lautet die Lösung für $\alpha=4,\beta=1$?\\
+\loes Mit $Y=(y,y')^T$ erhält man
+\[
+Y'=\begin{pmatrix}0&1\\\alpha&\beta\end{pmatrix}Y,\qquad
+\chi(\lambda)=\lambda^2-\beta\lambda-\alpha.
+\]
+Die Diskriminante ist $\Delta=\beta^2+4\alpha$. Für $\Delta\ne0$ gibt es über $\C$ zwei verschiedene Eigenwerte. Für $\Delta=0$ besitzt diese Begleitmatrix nur einen eindimensionalen Eigenraum und ist nicht diagonalisierbar. Bei $\alpha=4,\beta=1$ gilt
+\[
+\lambda_{1,2}=\frac{1\pm\sqrt{17}}2,\qquad v_i=(1,\lambda_i)^T,
+\]
+also
+\[
+Y=C_1e^{\lambda_1t}v_1+C_2e^{\lambda_2t}v_2,\qquad
+y=C_1e^{\lambda_1t}+C_2e^{\lambda_2t}.
+\]
+\end{examtask}
+
+\begin{examtask}{Doppelter Eigenwert: vollständiges Prüfschema}
+\src{W25 A27; W24 A21}\frage Wie wird ein doppelter Eigenwert geprüft?\\
+\loes Nach der Nullstelle des charakteristischen Polynoms muss zwingend
+\[
+E_\lambda=\ker(A-\lambda I)
+\]
+berechnet werden. Bei algebraischer Vielfachheit $m_a(\lambda)=2$ gilt:
+$m_g(\lambda)=\dim E_\lambda=2$ liefert zwei linear unabhängige Eigenvektoren;
+$m_g(\lambda)=1$ verhindert die Diagonalisierung. Der Nullvektor ist nie ein Eigenvektor; bei einer freien Variablen setzt man beispielsweise diesen Parameter gleich $1$.
+\end{examtask}
+
+\begin{examtask}{Gleiche Eigenwerte bedeuten nicht Kommutativität}
+\src{S24 MC17}\frage Müssen diagonalisierbare Matrizen mit Eigenwerten $1,2$ kommutieren?\\
+\loes Nein. Zum Beispiel
+\[
+A=\begin{pmatrix}1&0\\0&2\end{pmatrix},\qquad
+B=\begin{pmatrix}1&1\\0&2\end{pmatrix}
+\]
+haben jeweils zwei verschiedene Eigenwerte und sind daher diagonalisierbar, aber $AB\ne BA$. Gleiche Eigenwerte erzwingen keine gemeinsame Eigenbasis.
+\end{examtask}
+
+\section{Skalarprodukt, Gram--Schmidt und Projektion}
+
+\begin{examtask}{Gram--Schmidt in $\R^3$: vollständige Zahlenvorlage}
+\src{nach FS14 A3}\frage Orthogonalisiere
+$v_1=(1,1,1)^T$, $v_2=(1,2,3)^T$, $v_3=(1,4,9)^T$ in dieser Reihenfolge.\\
+\loes
+\[
+e_1=\frac1{\sqrt3}(1,1,1)^T.
+\]
+Dann
+\[
+u_2=v_2-\langle v_2,e_1\rangle e_1=(-1,0,1)^T,\qquad
+e_2=\frac1{\sqrt2}(-1,0,1)^T.
+\]
+Für den dritten Vektor werden beide bereits fertigen Einheitsvektoren benutzt:
+\[
+u_3=v_3-\langle v_3,e_1\rangle e_1-\langle v_3,e_2\rangle e_2=(1,-2,1)^T,
+\]
+\[
+e_3=\frac1{\sqrt6}(1,-2,1)^T.
+\]
+Damit ist $(e_1,e_2,e_3)$ die verlangte ONB. \pit Nicht auf die noch nicht orthogonalisierten Ausgangsvektoren projizieren.
+\end{examtask}
+
+\begin{examtask}{ONB im Matrizenraum}
+\src{nach HS16 A5}\frage Auf $\R^{2\times2}$ sei
+$\langle A,B\rangle=\operatorname{Spur}(AB^T)$ und
+$V=\{A:\operatorname{Spur}A=0\}$. Orthogonalisiere
+\[
+B_1=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+B_2=\begin{pmatrix}1&1\\0&-1\end{pmatrix},\quad
+B_3=\begin{pmatrix}-1&0\\1&1\end{pmatrix}.
+\]
+\loes Da $V$ der Kern der Spurabbildung ist, ist $V$ ein dreidimensionaler Unterraum; die drei gegebenen Matrizen sind linear unabhängig und somit eine Basis. Es gilt
+\[
+E_1=\frac1{\sqrt2}\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+Weiter
+\[
+U_2=B_2-\langle B_2,E_1\rangle E_1=B_2-B_1
+=\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad E_2=U_2.
+\]
+Da $\langle B_3,E_1\rangle=-\sqrt2$ und $\langle B_3,E_2\rangle=0$,
+\[
+U_3=B_3+\sqrt2E_1=\begin{pmatrix}0&0\\1&0\end{pmatrix},\quad E_3=U_3.
+\]
+Somit ist $(E_1,E_2,E_3)$ eine ONB von $V$.
+\end{examtask}
+
+\begin{examtask}{W24 Aufgabe 22: diskretes Skalarprodukt und Projektion}
+\src{14.02.2024 A22}\frage In $P_2$ sei
+\[
+\langle p,q\rangle=p(-1)q(-1)+p(0)q(0)+p(1)q(1).
+\]
+Für $p=-1-x+2x^2$, $q=x+x^2$, $r=5+5x+10x^2$ bestimme
+$\operatorname{proj}_{\spn\{p,q\}}r$ sowie $(-3+5x^2)^\perp$.\\
+\loes Zunächst
+\[
+\langle p,q\rangle=0,\quad \|p\|^2=5,\quad \|q\|^2=4,
+\quad \langle r,p\rangle=15,\quad \langle r,q\rangle=40.
+\]
+Die Basis ist bereits orthogonal, daher
+\[
+\operatorname{proj}_Ur=\frac{15}{5}p+\frac{40}{4}q
+=3p+10q=-3+7x+16x^2.
+\]
+Mit $s=a+bx+cx^2$ ist
+\[
+\langle s,-3+5x^2\rangle=0\iff a+4c=0.
+\]
+Also
+\[
+(-3+5x^2)^\perp=\{a+bx-\tfrac14ax^2:a,b\in\R\}.
+\]
+\end{examtask}
+
+\begin{examtask}{Gewichtetes Skalarprodukt: die Formel bleibt gleich}
+\src{W26 MC6}\frage Für
+$\langle u,v\rangle=u_1v_1+2u_2v_2$, $a=(-1,5)^T$, $b=(2,-1)^T$ bestimme $\operatorname{proj}_b a$.\\
+\loes
+\[
+\langle a,b\rangle=-12,\qquad \langle b,b\rangle=6,\qquad
+\operatorname{proj}_b a=\frac{-12}{6}b=(-4,2)^T.
+\]
+\pit Zähler und Nenner müssen mit dem vorgegebenen, nicht mit dem Standardskalarprodukt berechnet werden.
+\end{examtask}
+
+\begin{examtask}{Polynomprojektion mit Symmetrie}
+\src{W25 MC23}\frage Projiziere $f(x)=\sin(\pi x)$ in $L^2[-1,1]$ auf $U=\spn\{1,x\}$.\\
+\loes Wegen der Symmetrie ist $\langle f,1\rangle=0$ und $1\perp x$. Partielle Integration liefert
+\[
+\langle f,x\rangle=\frac2\pi,\qquad \langle x,x\rangle=\frac23.
+\]
+Damit
+\[
+\operatorname{proj}_Uf=\frac{\langle f,x\rangle}{\langle x,x\rangle}x=\frac3\pi x.
+\]
+\end{examtask}
+
+\section{Quadratische Formen, Hauptachsen und Extrema}
+
+\begin{examtask}{Hauptachsentransformation: vollständiges Grundschema}
+\src{nach HS13 A4}\frage Für
+$q(x)=x_1^2+4\sqrt2\,x_1x_2+3x_2^2$ sind Matrix, Hauptachsen und Normalform gesucht.\\
+\loes Der gemischte Koeffizient wird halbiert:
+\[
+A=\begin{pmatrix}1&2\sqrt2\\2\sqrt2&3\end{pmatrix}.
+\]
+Das charakteristische Polynom ist
+\[
+\chi_A(\lambda)=\lambda^2-4\lambda-5=(\lambda-5)(\lambda+1).
+\]
+Normierte Eigenvektoren sind
+\[
+u_5=\frac1{\sqrt3}(1,\sqrt2)^T,\qquad
+u_{-1}=\frac1{\sqrt3}(-\sqrt2,1)^T.
+\]
+Mit $T=(u_5\ u_{-1})$ und $x=Ty$ gilt
+\[
+T^TAT=\diag(5,-1),\qquad q=5y_1^2-y_2^2.
+\]
+Ein positiver und ein negativer Eigenwert bedeuten: $q$ ist indefinit.
+\end{examtask}
+
+\begin{examtask}{W25 Aufgabe 28: Ellipse, Extremwerte und Achsenlängen}
+\src{12.02.2025 A28}\frage
+$Q(x,y)=13x^2-8xy+7y^2$. Diagonalisiere orthogonal, bestimme Maximum und Minimum auf dem Einheitskreis und beschreibe $Q=45$.\\
+\loes
+\[
+B=\begin{pmatrix}13&-4\\-4&7\end{pmatrix},\qquad
+\chi_B=(\lambda-15)(\lambda-5).
+\]
+Mit den normierten Eigenvektoren
+$u_{15}=(-2,1)^T/\sqrt5$ und $u_5=(1,2)^T/\sqrt5$ gilt
+\[
+T=\frac1{\sqrt5}\begin{pmatrix}-2&1\\1&2\end{pmatrix},\qquad
+T^TBT=\diag(15,5).
+\]
+Der Rayleigh-Quotient liefert auf $\|v\|=1$
+\[
+\max Q=15,\qquad \min Q=5.
+\]
+Für $x=Ty$ wird $Q=45$ zu
+\[
+15y_1^2+5y_2^2=45
+\iff \frac{y_1^2}{3}+\frac{y_2^2}{9}=1.
+\]
+Es ist eine Ellipse mit Halbachsen $\sqrt3$ in Richtung $u_{15}$ und $3$ in Richtung $u_5$. Der größere Eigenwert gehört zur kürzeren Halbachse.
+\end{examtask}
+
+\begin{examtask}{W26 Aufgabe 27: Hyperbel in Hauptachsenform}
+\src{09.02.2026 A27}\frage Für
+$B=\bigl(\begin{smallmatrix}3&4\\4&-3\end{smallmatrix}\bigr)$ ist $x^TBx=48$ zu klassifizieren.\\
+\loes
+\[
+\chi_B(\lambda)=\lambda^2-25,\qquad \lambda=5,-5,
+\]
+also ist $B$ indefinit. Mit
+\[
+P=\frac1{\sqrt5}\begin{pmatrix}2&1\\1&-2\end{pmatrix}
+\]
+gilt $P^TBP=\diag(5,-5)$. Nach $x=Py$ lautet die Gleichung
+\[
+5y_1^2-5y_2^2=48
+\iff \frac{y_1^2}{48/5}-\frac{y_2^2}{48/5}=1.
+\]
+Es ist eine Hyperbel. Die Scheitel liegen im Abstand $\sqrt{48/5}$ vom Ursprung; die Asymptoten sind in $y$-Koordinaten $y_2=\pm y_1$. Die Spalten von $P$ geben die Hauptachsenrichtungen im ursprünglichen System.
+\end{examtask}
+
+\begin{examtask}{Quadrik mit linearem Term: erst drehen, dann verschieben}
+\src{Anhang Quadratische Formen}\frage Bringe
+$q(x)=2x_1^2+4x_1x_2+5x_2^2+(12,24)x$ in Normalform.\\
+\loes
+\[
+A=\begin{pmatrix}2&2\\2&5\end{pmatrix},\qquad
+T=\frac1{\sqrt5}\begin{pmatrix}2&1\\-1&2\end{pmatrix},\qquad
+T^TAT=\diag(1,6).
+\]
+Für $x=Ty$ muss auch der lineare Term transformiert werden:
+\[
+T^T\binom{12}{24}=\binom0{60/\sqrt5}.
+\]
+Somit
+\[
+q=y_1^2+6y_2^2+\frac{60}{\sqrt5}y_2
+=y_1^2+6(y_2+\sqrt5)^2-30.
+\]
+Für $q=0$ und $z_2=y_2+\sqrt5$ folgt
+\[
+\frac{y_1^2}{30}+\frac{z_2^2}{5}=1,
+\]
+also eine gedrehte und verschobene Ellipse.
+\end{examtask}
+
+\begin{examtask}{S25 Aufgabe 28: Gradient und Hesse-Matrix}
+\src{22.08.2025 A28}\frage Für
+$f(x,y)=x^3-\beta xy+ay^2$: (a) bestimme bei $\beta=3$ die kritischen Punkte; (b) wann ist bei $\beta=4$ der Punkt
+$P=(8/(3a),16/(3a^2))$ ein lokales Minimum?\\
+\loes Für $\beta=3$ gilt
+\[
+f_x=3x^2-3y,\qquad f_y=-3x+2ay.
+\]
+Aus $y=x^2$ und $x(-3+2ax)=0$ folgen $(0,0)$ und, falls $a\ne0$,
+\[
+\left(\frac3{2a},\frac9{4a^2}\right).
+\]
+Für (b) wird $\beta=4$ eingesetzt:
+\[
+H_f=\begin{pmatrix}6x&-4\\-4&2a\end{pmatrix},\qquad
+H_f(P)=\begin{pmatrix}16/a&-4\\-4&2a\end{pmatrix}.
+\]
+Die Determinante ist $16>0$. Ein lokales Minimum verlangt zusätzlich $16/a>0$, also genau $a>0$.
+\end{examtask}
+
+\section{Determinanten, Inverse und Cayley--Hamilton}
+
+\begin{examtask}{Determinante durch erlaubte Umformungen}
+\src{nach FS24 MC6}\frage Bekannt sei
+\[
+\det\begin{pmatrix}3&d&a+2d\\3&e&b+2e\\15&5f&5c+10f\end{pmatrix}=60.
+\]
+Bestimme $\det\bigl(\begin{smallmatrix}a&b&c\\d&e&f\\1&1&1\end{smallmatrix}\bigr)$.\\
+\loes Zuerst $C_3\leftarrow C_3-2C_2$; die Determinante bleibt unverändert und die dritte Spalte wird $(a,b,5c)^T$. Danach werden die Faktoren $3$ und $5$ ausgeklammert, transponiert und die Reihenfolge passend vertauscht. Der gesamte Faktor beträgt $15$; eine notwendige Vertauschung erzeugt ein Minuszeichen. Somit
+\[
+60=-15\det\begin{pmatrix}a&b&c\\d&e&f\\1&1&1\end{pmatrix},
+\]
+also ist die gesuchte Determinante $-4$. \quick Zeilenaddition ändert die Determinante nicht; Zeilentausch ändert das Vorzeichen; Ausklammern multipliziert sie mit dem Faktor.
+\end{examtask}
+
+\begin{examtask}{Blockdreiecksmatrix: große Matrix, kleine Rechnung}
+\src{FS21 MC4}\frage Bestimme die Determinante von
+\[
+A=\begin{pmatrix}0&1&4&0&0\\-1&0&3&0&0\\0&0&2&0&0\\0&0&0&1&-1\\0&0&0&1&4\end{pmatrix}.
+\]
+\loes $A=\diag(B,C)$, also $\det A=\det B\det C$. Für den oberen Block ergibt Entwicklung nach der dritten Zeile
+\[
+\det B=2\det\begin{pmatrix}0&1\\-1&0\end{pmatrix}=2.
+\]
+Für $C=\bigl(\begin{smallmatrix}1&-1\\1&4\end{smallmatrix}\bigr)$ gilt $\det C=5$. Daher $\det A=10$.
+\end{examtask}
+
+\begin{examtask}{S25 Aufgabe 28: Cayley--Hamilton wiederverwenden}
+\src{22.08.2025 A28}\frage
+\[
+A=\begin{pmatrix}1&2&0\\1&-1&1\\0&1&0\end{pmatrix},\qquad A^3-4A+I=0.
+\]
+Bestimme das charakteristische Polynom, $A^{-1}$ und die Lösung von $Ax=(1,2,3)^T$.\\
+\loes Direkte Entwicklung ergibt
+\[
+p_A(\lambda)=-\lambda^3+4\lambda-1.
+\]
+Die gegebene Identität wird rechts mit $A^{-1}$ multipliziert:
+\[
+A^2-4I+A^{-1}=0\Rightarrow A^{-1}=4I-A^2.
+\]
+Ausrechnen liefert
+\[
+A^{-1}=\begin{pmatrix}1&0&-2\\0&0&1\\-1&1&3\end{pmatrix}.
+\]
+Damit ist ohne neues Gaußverfahren
+\[
+x=A^{-1}(1,2,3)^T=(-5,3,10)^T.
+\]
+Die Probe $Ax=(1,2,3)^T$ schließt den Rechenweg ab.
+\end{examtask}
+
+\begin{examtask}{Matrixpolynom: Inverse direkt ablesen}
+\src{Aufgabensammlung Matrixrechnung}\frage Aus $A^2-A-I=0$ ist $A^{-1}$ zu bestimmen.\\
+\loes Umstellen und Ausklammern ergibt
+\[
+A^2-A=I\iff A(A-I)=I.
+\]
+Für quadratische Matrizen bedeutet eine Rechtsinverse bereits Invertierbarkeit. Also
+\[
+A^{-1}=A-I.
+\]
+Allgemein isoliert man bei $p(A)=0$ den konstanten Term und klammert aus allen übrigen Termen ein $A$ aus. Ist der konstante Term ungleich null, entsteht so ein Polynom in $A$, das die Inverse darstellt.
+\end{examtask}
+
+\begin{examtask}{Skalar vor einer Determinante}
+\src{W26 MC9}\frage Für $3\times3$-Matrizen mit
+$\det A=2$, $\det B=3$, $\det C=5$ berechne
+$\det(\tfrac12AA^TB^{-1}A^2C)$.\\
+\loes Da der Skalar die ganze $3\times3$-Matrix multipliziert, entsteht $(1/2)^3$:
+\[
+\det M=\frac18\frac{(\det A)^4\det C}{\det B}
+=\frac18\frac{16\cdot5}{3}=\frac{10}{3}.
+\]
+\pit In Dimension $n$ gilt $\det(cM)=c^n\det M$.
+\end{examtask}
+
+\section{Kleinste Quadrate und Ausgleichsrechnung}
+
+\begin{examtask}{Lineares Modell mit zwei Parametern}
+\src{nach FS16 A5}\frage Für $T(x,y)=Ax+By$ seien
+\[
+\begin{aligned}
+x&=(2,0,1,1,1), & y&=(-2,2,-1,1,-1),\\
+t&=(4,-2,-3,-1,1).
+\end{aligned}
+\]
+Bestimme die Kleinste-Quadrate-Parameter.\\
+\loes Die Entwurfsmatrix besitzt die beiden Merkmalsvektoren als Spalten:
+\[
+M=\begin{pmatrix}2&-2\\0&2\\1&-1\\1&1\\1&-1\end{pmatrix},\qquad
+\theta=\binom AB.
+\]
+Die Normalgleichungen lauten $M^TM\theta=M^Tt$. Durch Summieren der Skalarprodukte erhält man
+\[
+M^TM=\begin{pmatrix}7&-5\\-5&11\end{pmatrix},\qquad
+M^Tt=\binom5{-11}.
+\]
+Das Lösen ergibt $A=0$, $B=-1$. Weil $\det(M^TM)=52\ne0$, ist die Kleinste-Quadrate-Lösung eindeutig.
+\end{examtask}
+
+\begin{examtask}{Ausgleichsgerade: vollständige Zahlenvorlage}
+\src{FS19}\frage Passe an $(1,6),(2,5),(3,7),(4,10)$ die Gerade $y=a+bx$ an.\\
+\loes
+\[
+M=\begin{pmatrix}1&1\\1&2\\1&3\\1&4\end{pmatrix},\quad
+y=\begin{pmatrix}6\\5\\7\\10\end{pmatrix}.
+\]
+Die Normalgleichungen sind
+\[
+\begin{pmatrix}4&10\\10&30\end{pmatrix}\binom ab
+=\binom{28}{77}.
+\]
+Aus $2a+5b=14$ und der zweiten Gleichung folgt $b=7/5$, dann $a=7/2$. Somit
+\[
+\widehat y(x)=\frac72+\frac75x.
+\]
+\end{examtask}
+
+\begin{examtask}{Normalgleichung und Residuum}
+\src{FS21 A21}\frage Für
+\[
+-x_1+x_2=1,\qquad -2x_1=2,\qquad x_1+x_2=3
+\]
+bestimme die Kleinste-Quadrate-Lösung und die Norm des Residuums.\\
+\loes Mit
+\[
+A=\begin{pmatrix}-1&1\\-2&0\\1&1\end{pmatrix},\quad
+b=\begin{pmatrix}1\\2\\3\end{pmatrix}
+\]
+erhält man
+\[
+A^TA=\begin{pmatrix}6&0\\0&2\end{pmatrix},\qquad
+A^Tb=\binom{-2}{4}.
+\]
+Daraus folgt $\widehat x=(-1/3,2)^T$. Das Residuum im ursprünglichen System ist
+\[
+r=A\widehat x-b=\frac43(1,-1,-1)^T,\qquad
+\|r\|=\frac4{\sqrt3}.
+\]
+Als Kontrolle gilt $A^Tr=0$.
+\end{examtask}
+
+\begin{examtask}{Quadratische Regression: Spaltenreihenfolge festlegen}
+\src{Anhang Kleinste Quadrate}\frage Passe an die Punkte
+$(-1,0),(0,1),(1,3),(2,4)$ das Polynom $f(x)=ax^2+bx+c$ an.\\
+\loes Für $\theta=(a,b,c)^T$ lautet jede Zeile $(x_i^2,x_i,1)$:
+\[
+M=\begin{pmatrix}1&-1&1\\0&0&1\\1&1&1\\4&2&1\end{pmatrix},\qquad
+y=\begin{pmatrix}0\\1\\3\\4\end{pmatrix}.
+\]
+Aus $(M^TM)\theta=M^Ty$ folgt
+\[
+a=0,\qquad b=\frac75,\qquad c=\frac{13}{10}.
+\]
+\pit Wird die Parameterreihenfolge geändert, müssen dieselben Spalten der Entwurfsmatrix mitvertauscht werden.
+\end{examtask}
+
+\begin{examtask}{Pseudoinverse bei vollem Spaltenrang}
+\src{S21 Aufgabe 21}\frage Für
+$A=\bigl(\begin{smallmatrix}-1&2\\-1&3\\-1&1\end{smallmatrix}\bigr)$ ist die Kleinste-Quadrate-Lösung für mehrere rechte Seiten effizient zu berechnen.\\
+\loes Da $A$ vollen Spaltenrang besitzt, wird die linke Pseudoinverse einmal gebildet:
+\[
+A^+=(A^TA)^{-1}A^T
+=\begin{pmatrix}-1/3&2/3&-4/3\\0&1/2&-1/2\end{pmatrix}.
+\]
+Für jede neue rechte Seite $c$ ist dann nur noch $\widehat x=A^+c$ zu berechnen. Zum Beispiel ergeben
+$c_1=(1,1,1)^T$, $c_2=(-6,12,0)^T$, $c_3=(0,2,4)^T$ die Lösungen
+\[
+\widehat x_1=(-1,0)^T,\quad \widehat x_2=(10,6)^T,\quad \widehat x_3=(-4,-1)^T.
+\]
+\end{examtask}
+
+\section{Lineare Differentialgleichungen}
+
+\begin{examtask}{Zweidimensionales System: Eigenwerte, Eigenvektoren, Lösung}
+\src{S24 Aufgabe 28}\frage Löse
+$y_1'=3y_1+y_2$, $y_2'=2y_1+4y_2$.\\
+\loes
+\[
+A=\begin{pmatrix}3&1\\2&4\end{pmatrix},\qquad
+\chi_A(\lambda)=\lambda^2-7\lambda+10=(\lambda-5)(\lambda-2).
+\]
+Zu $5$ und $2$ können $v_5=(1,2)^T$ und $v_2=(-1,1)^T$ gewählt werden. Daher
+\[
+Y(t)=C_1e^{5t}\binom12+C_2e^{2t}\binom{-1}1.
+\]
+Beide Eigenwerte haben positiven Realteil; außer der Nulllösung wachsen alle Lösungen für $t\to\infty$.
+\end{examtask}
+
+\begin{examtask}{Homogenes System, Anfangswert und inhomogenes System}
+\src{PVK II 10.3}\frage Löse $y''-y'-6y=0$, erfülle $Y(0)=(1,1)^T$ und löse zusätzlich
+$Y'=AY+(6,0)^T$.\\
+\loes Mit $Y=(y,y')^T$ gilt
+\[
+Y'=AY,\qquad A=\begin{pmatrix}0&1\\6&1\end{pmatrix}.
+\]
+Die Eigenwerte sind $3,-2$ mit Eigenvektoren $(1,3)^T,(1,-2)^T$. Daher
+\[
+Y_h=C_1e^{3t}\binom13+C_2e^{-2t}\binom1{-2}.
+\]
+Aus $Y(0)=(1,1)^T$ folgt
+$C_1+C_2=1$, $3C_1-2C_2=1$, also $C_1=3/5$, $C_2=2/5$. Für das inhomogene System wird eine konstante partikuläre Lösung $Y_p=c$ versucht:
+\[
+Ac+\binom60=0\Rightarrow c=\binom1{-6}.
+\]
+Die vollständige Lösung lautet $Y=Y_h+Y_p$, wobei $C_1,C_2$ bei vorgegebenem Anfangswert neu aus $Y(0)$ bestimmt werden.
+\end{examtask}
+
+\begin{examtask}{Polynomoperator und DGL in einer Aufgabe}
+\src{W24 Aufgabe 23}\frage Auf $P_3$ sei
+$G(f)=xf''+2f'+2f$. Bestimme $[G]_B$ für $B=(1,x,x^2,x^3)$, löse
+$G(f)=1+3x+x^2$ und anschließend $y''-4y'-5y=0$.\\
+\loes Spaltenweise:
+\[
+\begin{aligned}
+G(1)&=2, & G(x)&=2+2x,\\
+G(x^2)&=6x+2x^2, & G(x^3)&=12x^2+2x^3.
+\end{aligned}
+\]
+Somit
+\[
+[G]_B=\begin{pmatrix}2&2&0&0\\0&2&6&0\\0&0&2&12\\0&0&0&2\end{pmatrix}.
+\]
+Das obere Dreieckssystem liefert
+$f=(1+x^2)/2$. Für die DGL ist
+\[
+\lambda^2-4\lambda-5=(\lambda-5)(\lambda+1)=0,
+\]
+also
+\[
+y=C_1e^{5t}+C_2e^{-t}.
+\]
+\end{examtask}
+
+\begin{examtask}{Komplexe Eigenwerte in zwei reelle Lösungen umwandeln}
+\src{Anhang DGL}\frage Ein reelles System besitzt
+$\lambda=\alpha+i\beta$ mit Eigenvektor $v=u+iw$. Gib zwei reelle Lösungen und die Stabilitätsaussage an.\\
+\loes Aus Real- und Imaginärteil von $e^{(\alpha+i\beta)t}(u+iw)$ entstehen
+\[
+Y_1=e^{\alpha t}(u\cos\beta t-w\sin\beta t),
+\]
+\[
+Y_2=e^{\alpha t}(u\sin\beta t+w\cos\beta t).
+\]
+Für $\alpha<0$ entsteht eine abklingende Spirale, für $\alpha=0$ eine beschränkte periodische Bewegung und für $\alpha>0$ eine wachsende Spirale.
+\end{examtask}
+
+\begin{examtask}{Dreidimensionales System mit konjugiert komplexem Paar}
+\src{S21 Aufgabe 23}\frage Die Eigenwerte seien $-2,2i,-2i$ mit Eigenvektoren
+$(1,0,0)^T,(3,1,i)^T,(3,1,-i)^T$. Löse $Y'=BY$ reell und erfülle $Y(0)=(1,1,1)^T$.\\
+\loes Für $2i$ ist $u=(3,1,0)^T$, $w=(0,0,1)^T$. Daher
+\[
+Y=D_1e^{-2t}\begin{pmatrix}1\\0\\0\end{pmatrix}
++D_2\begin{pmatrix}3\cos2t\\\cos2t\\-\sin2t\end{pmatrix}
++D_3\begin{pmatrix}3\sin2t\\\sin2t\\\cos2t\end{pmatrix}.
+\]
+Bei $t=0$ ist
+$Y(0)=D_1(1,0,0)^T+D_2(3,1,0)^T+D_3(0,0,1)^T$. Vergleich mit $(1,1,1)^T$ ergibt
+\[
+D_1=-2,\qquad D_2=1,\qquad D_3=1.
+\]
+\end{examtask}
+
+\section{Unterräume, Kern/Bild und geometrische Abbildungen}
+
+\begin{examtask}{Aus einem Kern eine Matrix konstruieren}
+\src{offene Prüfungsaufgabe}\frage Zu einem gegebenen Unterraum $U\subset\R^n$ ist $A$ mit $\ker A=U$ zu konstruieren.\\
+\loes Ist $U$ durch homogene Gleichungen
+\[
+r_1x=0,\ldots,r_kx=0
+\]
+gegeben, werden $r_1,\ldots,r_k$ als Zeilen von $A$ verwendet. Ist nur eine Basis von $U$ bekannt, bestimmt man zuerst eine Basis $n_1,\ldots,n_{n-\dim U}$ von $U^\perp$ und setzt
+\[
+A=\begin{pmatrix}n_1^T\\\vdots\\n_{n-\dim U}^T\end{pmatrix}.
+\]
+Die Kontrolle $\rank A=n-\dim U$ verhindert, dass der Kern versehentlich zu groß wird.
+\end{examtask}
+
+\begin{examtask}{Aus einem Bild eine Matrix konstruieren}
+\src{offene Prüfungsaufgabe}\frage Zu $U=\spn\{u_1,\ldots,u_k\}\subset\R^m$ ist $B$ mit $\im B=U$ zu bauen.\\
+\loes Man nimmt eine Basis von $U$ als Pivotspalten:
+\[
+B=(u_1\mid\cdots\mid u_k\mid0\mid\cdots\mid0).
+\]
+Weitere Spalten dürfen beliebige Linearkombinationen der $u_i$ sein. Entscheidend ist genau
+$\spn\{\text{alle Spalten von }B\}=U$. Hat der Definitionsraum Dimension $n$, braucht $B$ genau $n$ Spalten; bei $n<\dim U$ ist die Konstruktion unmöglich.
+\end{examtask}
+
+\begin{examtask}{Orthogonalprojektion: Eigenwerte, Kern und Bild}
+\src{Aufgabensammlung SC}\frage Beschreibe eine Orthogonalprojektion $P$ auf $U$.\\
+\loes Es gilt $P^2=P$. Für einen Eigenvektor $Pv=\lambda v$ folgt
+$\lambda^2v=\lambda v$, also $\lambda\in\{0,1\}$. Außerdem
+\[
+\im P=U,\qquad \ker P=U^\perp.
+\]
+Bei $\dim U=k$ in einem $n$-dimensionalen Raum gilt
+\[
+\dim E_1=k,\qquad \dim E_0=n-k.
+\]
+Orthogonalprojektionen erfüllen zusätzlich $P=P^T$. Umgekehrt beschreiben $P^2=P$ und $P=P^T$ genau die orthogonalen Projektionen.
+\end{examtask}
+
+\begin{examtask}{Geometrische lineare Abbildungen erkennen}
+\src{PVK II 5.1}\frage Wie erkennt man Drehung, Spiegelung und Projektion an einer Matrix?\\
+\loes Die $j$-te Spalte ist stets $F(e_j)$. Danach prüft man:
+\[
+A^TA=I\Rightarrow A\text{ ist orthogonal}.
+\]
+In $\R^2$ bedeutet $\det A=1$ eine Drehung und $\det A=-1$ eine Spiegelung beziehungsweise eine Drehspiegelung. Weiter gilt
+\[
+A^2=A,\quad A=A^T\Rightarrow A\text{ ist eine Orthogonalprojektion}.
+\]
+Eine Drehung um einen Punkt $c\ne0$ hat die Form
+$F(x)=c+R(x-c)=Rx+(I-R)c$ und ist im Allgemeinen affin, nicht linear, weil $F(0)\ne0$.
+\end{examtask}
+
+\begin{examtask}{S24 Aufgabe 26: Parametermatrix mit vollständiger Falltrennung}
+\src{05.08.2024 A26}\frage Für
+\[
+A=\begin{pmatrix}a&0&a\\0&b&b\\2b&-b&a\end{pmatrix}
+\]
+bestimme die singulären Fälle; für $a=2,b=1$ ist außerdem der Kern gesucht.\\
+\loes Entwicklung oder Gaußverfahren ergibt
+\[
+\det A=ab(a-2b).
+\]
+Damit
+\[
+A\text{ singulär}\iff a=0\ \text{oder}\ b=0\ \text{oder}\ a=2b.
+\]
+Im Spezialfall $a=2,b=1$ führt Gauß auf
+\[
+x_1+2x_3=0,\qquad x_2+x_3=0.
+\]
+Mit $x_3=t$ folgt $x_1=-2t$, $x_2=-t$ und somit
+\[
+\ker A=\spn\{(-2,-1,1)^T\}.
+\]
+\pit Bei einer Falltrennung dürfen Pivotspalten für $\im A$ nur aus der ursprünglichen Matrix, nicht aus der reduzierten Matrix entnommen werden.
+\end{examtask}
+
+\begin{examtask}{Unterraumtest und Dimensionsformel}
+\src{PVK I 4.1}\frage Entscheide für
+$U=\{p\in P_3:p(2)=0\}$ und
+$W=\{(x,y,z)^T:xyz=0\}$, ob Unterräume vorliegen.\\
+\loes $U$ ist der Kern des linearen Funktionals $p\mapsto p(2)$ und daher ein Unterraum. $W$ ist keiner: $(1,1,0)^T$ und $(0,0,1)^T$ liegen in $W$, ihre Summe $(1,1,1)^T$ aber nicht. Allgemein gilt
+\[
+\dim(U+V)=\dim U+\dim V-\dim(U\cap V).
+\]
+\end{examtask}
+
+\section{Vollständige Mischaufgaben und häufige Fallen}
+
+\begin{examtask}{S24 Aufgabe 27: Skalarprodukt, ONB und Projektionsmatrix}
+\src{05.08.2024 A27}\frage In $V=\spn\{1,x,e^x\}$ sei
+\[
+\langle f,g\rangle=f(0)g(0)+f'(0)g'(0)+f''(0)g''(0).
+\]
+Für $U=\spn\{1,e^x\}$: Zeige, dass dies ein Skalarprodukt ist, bestimme eine ONB von $U$, ergänze sie zu einer ONB von $V$ und bestimme die Projektionsmatrix bezüglich $C=(1,x,e^x)$.\\
+\loes Bilinearität und Symmetrie folgen gliedweise. Für $f=a+bx+ce^x$ ist
+\[
+\|f\|^2=f(0)^2+f'(0)^2+f''(0)^2\ge0.
+\]
+Ist die Norm null, so gilt $c=f''(0)=0$, danach $b=f'(0)=0$ und
+$a=f(0)=0$; also ist das Produkt positiv definit.
+Da $\|1\|=1$, $\langle e^x,1\rangle=1$ und $\|e^x-1\|^2=2$, erhält man
+\[
+e_1=1,\qquad e_2=\frac{e^x-1}{\sqrt2}.
+\]
+Für $x$ gilt $\langle x,1\rangle=0$ und $\langle x,e^x-1\rangle=1$; daher
+\[
+u_3=x-\frac12(e^x-1),\qquad e_3=\frac{u_3}{\|u_3\|}.
+\]
+Zur Projektionsmatrix braucht man nur die Projektionen der Basisvektoren. Es gilt
+$\pi(1)=1$, $\pi(e^x)=e^x$ und aus der obigen Zerlegung
+\[
+\pi(x)=\frac12(e^x-1).
+\]
+Damit lauten die Spalten in $C$-Koordinaten
+\[
+[\pi]_C=\begin{pmatrix}1&-1/2&0\\0&0&0\\0&1/2&1\end{pmatrix}.
+\]
+\end{examtask}
+
+\begin{examtask}{S21 Aufgabe 22: affine Falle und gemischte Basen}
+\src{25.08.2021 A22}\frage Sei
+$V=\spn\{1,e^x,e^{-x}\}$, $B=(1,e^x,e^{-x})$ und
+\[
+C=\left(1,\frac{e^x+e^{-x}}2,\frac{e^x-e^{-x}}2\right).
+\]
+(a) Besitzt $F(f)=f'-1$ eine Darstellungsmatrix? (b) Bestimme $T_{C\leftarrow B}$. (c) Für
+$[G]_B=K=\bigl(\begin{smallmatrix}0&1&2\\1&-1&2\\0&0&1\end{smallmatrix}\bigr)$ bestimme $N$ mit $[G(v)]_C=N[v]_B$.\\
+\loes (a) Nein, denn $F(0)=-1\ne0$; die Abbildung ist affin, nicht linear.
+(b) Die alten Basisvektoren haben die $C$-Koordinaten
+\[
+[1]_C=(1,0,0)^T,\quad [e^x]_C=(0,1,1)^T,\quad
+[e^{-x}]_C=(0,1,-1)^T.
+\]
+Daher
+\[
+T_{C\leftarrow B}=\begin{pmatrix}1&0&0\\0&1&1\\0&1&-1\end{pmatrix}.
+\]
+(c) Die Eingabe liegt schon in $B$-Koordinaten. $K$ liefert zunächst die Ausgabe in $B$-Koordinaten, dann wechselt $T$ nach $C$:
+\[
+N=T_{C\leftarrow B}K
+=\begin{pmatrix}0&1&2\\1&-1&3\\1&-1&1\end{pmatrix}.
+\]
+Dies ist keine Ähnlichkeitstransformation, weil Eingabe- und Ausgabebasis verschieden sind.
+\end{examtask}
+
+\begin{examtask}{S22 Aufgabe 22: Operator-Matrix und inhomogene DGL}
+\src{17.08.2022 A22}\frage In $V=\spn\{\cos x,\sin x\}$ sei
+$g(y)=y''-y'-2y$. Bestimme $[g]_B$, eine Lösung von $g(y)=10\cos x$ in $V$ und die allgemeine Lösung der DGL.\\
+\loes Für $B=(\cos x,\sin x)$ gilt
+\[
+g(\cos x)=-3\cos x+\sin x,\qquad
+g(\sin x)=-\cos x-3\sin x,
+\]
+also
+\[
+[g]_B=\begin{pmatrix}-3&-1\\1&-3\end{pmatrix}.
+\]
+Mit $y_p=a\cos x+b\sin x$ entsteht
+\[
+\begin{pmatrix}-3&-1\\1&-3\end{pmatrix}\binom ab=\binom{10}{0},
+\]
+also $(a,b)=(-3,-1)$ und $y_p=-3\cos x-\sin x$. Die homogene Gleichung besitzt die charakteristischen Wurzeln $-1,2$ und damit
+\[
+y_h=c_1e^{-x}+c_2e^{2x}.
+\]
+Somit ist die vollständige inhomogene Lösung
+\[
+\boxed{y=-3\cos x-\sin x+c_1e^{-x}+c_2e^{2x}}.
+\]
+\end{examtask}
+
+\begin{examtask}{S22 Aufgabe 23: Gram--Schmidt mit gewichtetem Integral}
+\src{17.08.2022 A23}\frage Auf $P_2$ sei
+\[
+\langle p,q\rangle=2\int_0^\infty p(x)q(x)e^{-2x}\,dx,
+\qquad
+2\int_0^\infty x^ne^{-2x}\,dx=2^{-n}n!.
+\]
+(a) Führe Gram--Schmidt für $(1,x,x^2)$ durch. (b) Bestimme alle $q\in P_2$, die zu $p=x^2-1$ orthogonal sind.\\
+\loes Aus der Momentformel folgen
+\[
+\langle1,1\rangle=1,\quad \langle1,x\rangle=\frac12,\quad
+\langle1,x^2\rangle=\frac12,\quad \langle x,x\rangle=\frac12,
+\]
+\[
+\langle x,x^2\rangle=\frac34,\qquad \langle x^2,x^2\rangle=\frac32.
+\]
+Zuerst $e_1=1$. Dann
+\[
+u_2=x-\langle x,1\rangle=x-\frac12,\qquad \|u_2\|^2=\frac14,
+\]
+also $e_2=2x-1$. Im dritten Schritt
+\[
+u_3=x^2-\langle x^2,1\rangle-\langle x^2,2x-1\rangle(2x-1).
+\]
+Da $\langle x^2,2x-1\rangle=1$, gilt
+\[
+u_3=x^2-2x+\frac12,\qquad \|u_3\|^2=\frac14.
+\]
+Somit ist
+\[
+\left(1,\,2x-1,\,2x^2-4x+1\right)
+\]
+die verlangte ONB. Für (b) setze $q=ax^2+bx+c$. Dann
+\[
+\langle x^2-1,q\rangle=a+\frac14b-\frac12c=0
+\iff c=2a+\frac12b.
+\]
+Daher
+\[
+p^\perp=\left\{ax^2+bx+2a+\frac12b:a,b\in\R\right\}.
+\]
+\end{examtask}
+
+\begin{examtask}{W22 Aufgabe 22: gemischter Basiswechsel und Polynomoperator}
+\src{16.02.2022 A22}\frage Gegeben sind
+\[
+A=\begin{pmatrix}1&2&3\\4&1&2\\1&0&1\end{pmatrix},\qquad
+M_{D\leftarrow E}=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}.
+\]
+(a) Bestimme die Matrix derselben Abbildung in Basis $D$.
+(b) Für $F:P_3\to P_3$, $F(p)=2p''+3xp'$, bestimme die Matrix bezüglich
+$E_P=(1,x,x^2,x^3)$.
+(c) Bestimme die Koordinaten von $p=2x^2+x-2$ in
+$\mathcal A=(-1,x+1,x^2+x+1)$.\\
+\loes (a) Ein $D$-Koordinatenvektor wird mit $M^{-1}$ nach $E$ gebracht, dort wirkt $A$, danach führt $M$ zurück nach $D$. Somit
+\[
+[f]_D=MAM^{-1}=\begin{pmatrix}1&1&0\\3&1&2\\2&4&1\end{pmatrix}.
+\]
+(b) Für den Operator werden die Basisvektoren eingesetzt:
+\[
+\begin{aligned}
+F(1)&=0, & F(x)&=3x,\\
+F(x^2)&=4+6x^2, & F(x^3)&=12x+9x^3.
+\end{aligned}
+\]
+Somit
+\[
+[F]_{E_P}=\begin{pmatrix}
+0&0&4&0\\0&3&0&12\\0&0&6&0\\0&0&0&9
+\end{pmatrix}.
+\]
+(c) Der Koeffizientenvergleich in
+\[
+2x^2+x-2=3(-1)-(x+1)+2(x^2+x+1)
+\]
+liefert
+\[
+[p]_{\mathcal A}=(3,-1,2)^T.
+\]
+\end{examtask}
+
+\begin{examtask}{W22 Aufgabe 23: Operator-Eigenfunktion und $3\times3$-DGL}
+\src{16.02.2022 A23}\frage (a) Für $F:P_2\to P_2$, $F(p)=xp'$, bestimme $p$ mit $F(p)=p$ und $p(1)=3$.
+(b) Für $T(f)=f'$ bestimme $\lambda$ und $\phi$, wenn $T\phi=\lambda\phi$, $\phi(0)=1$, $\phi(1)=2$.
+(c) Löse
+\[
+Y'=AY,\qquad A=\begin{pmatrix}0&2&0\\1&0&1\\0&2&0\end{pmatrix}.
+\]\\
+\loes (a) Setze $p=ax^2+bx+c$. Dann
+\[
+xp'=2ax^2+bx=p=ax^2+bx+c.
+\]
+Koeffizientenvergleich ergibt $a=c=0$; aus $p(1)=b=3$ folgt
+$p(x)=3x$.
+
+(b) Die Eigenfunktionengleichung ist $\phi'=\lambda\phi$ und hat
+$\phi(x)=Ce^{\lambda x}$. Aus $\phi(0)=1$ folgt $C=1$; aus
+$\phi(1)=2$ folgt $e^\lambda=2$, also
+\[
+\lambda=\ln2,\qquad \phi(x)=2^x.
+\]
+
+(c) Das charakteristische Polynom liefert $-2,0,2$. Dazu kann man wählen
+\[
+v_{-2}=(1,-1,1)^T,\quad v_0=(-1,0,1)^T,\quad v_2=(1,1,1)^T.
+\]
+Somit
+\[
+Y(t)=C_1e^{-2t}\begin{pmatrix}1\\-1\\1\end{pmatrix}
++C_2\begin{pmatrix}-1\\0\\1\end{pmatrix}
++C_3e^{2t}\begin{pmatrix}1\\1\\1\end{pmatrix}.
+\]
+\end{examtask}
+
+\begin{examtask}{Semidefinitheit nicht mit Definitheit verwechseln}
+\src{PVK II 8.1}\frage Klassifiziere
+$q(x_1,x_2)=2x_1^2+2x_2^2-4x_1x_2$.\\
+\loes
+\[
+Q=\begin{pmatrix}2&-2\\-2&2\end{pmatrix},\qquad
+q=2(x_1-x_2)^2\ge0.
+\]
+Die Eigenwerte sind $0$ und $4$. Weil $q(1,1)=0$ trotz $(1,1)^T\ne0$, ist $q$ nicht positiv definit, sondern positiv semidefinit. Die Bedingung $\det Q=0$ zeigt nur die Entartung; das Vorzeichen muss zusätzlich geprüft werden.
+\end{examtask}
+
+\begin{examtask}{Lösungsraumdimension gekoppelter DGL}
+\src{PVK II 10.1}\frage Bestimme die Dimension des Lösungsraums von
+\[
+y_1''=y_1+y_2',\qquad y_2'''=y_1'.
+\]
+\loes $y_1$ hat höchste Ordnung $2$ und benötigt zwei Zustandsvariablen; $y_2$ hat höchste Ordnung $3$ und benötigt drei. Daher
+\[
+\dim L=2+3=5.
+\]
+Ein möglicher Zustand ist $(y_1,y_1',y_2,y_2',y_2'')$. Die konkrete $5\times5$-Systemmatrix muss zur Dimensionsbestimmung nicht aufgestellt werden.
+\end{examtask}
+
+\section{PVK-Kurzaufgaben mit vollständigen Rechenwegen}
+
+\begin{examtask}{PVK I 1.1: Anzahl der Lösungen eines LGS}
+\src{PVK I 1.1}\frage Löse
+\[
+\begin{cases}
+x+3y-2z=1,\\2x+y+z=-3,\\3x-y-z=2.
+\end{cases}
+\]
+\loes Addition der letzten beiden Gleichungen liefert $5x=-1$, also
+$x=-1/5$. Eingesetzt in die ersten beiden Gleichungen:
+\[
+y+z=-\frac{13}{5},\qquad 3y-2z=\frac65.
+\]
+Daraus folgen $y=-4/5$ und $z=-9/5$. Somit
+\[
+(x,y,z)=\left(-\frac15,-\frac45,-\frac95\right).
+\]
+Drei Pivotpositionen und keine freie Variable bedeuten: genau eine Lösung.
+\end{examtask}
+
+\begin{examtask}{PVK I 3.1: Determinante durch eine Zeilenoperation}
+\src{PVK I 3.1}\frage Berechne
+\[
+\det\begin{pmatrix}1&2&-5\\0&1&2\\1&2&-3\end{pmatrix}.
+\]
+\loes Die Operation $Z_3\leftarrow Z_3-Z_1$ ändert die Determinante nicht:
+\[
+\det\begin{pmatrix}1&2&-5\\0&1&2\\0&0&2\end{pmatrix}
+=1\cdot1\cdot2=2.
+\]
+Bei einer Dreiecksmatrix werden die Diagonaleinträge multipliziert.
+\end{examtask}
+
+\begin{examtask}{PVK II 5.1: geometrische Abbildungen}
+\src{PVK II 5.1}\frage (a) Projiziere auf $\spn\{(1,1)^T\}$.
+(b) Drehe um $(1,1)^T$ um $90^\circ$ gegen den Uhrzeigersinn.
+(c) Drehe in $\R^3$ zuerst um $180^\circ$ um die $z$-Achse und spiegle danach an der $xy$-Ebene.\\
+\loes (a) Mit $u=(1,1)^T$ ist
+\[
+P=\frac{uu^T}{u^Tu}=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+Die Abbildung ist linear, aber $P$ ist keine orthogonale Matrix, da $P$ singulär ist.
+
+(b) Für $c=(1,1)^T$ und $R=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$ gilt
+\[
+F(x)=c+R(x-c)=Rx+(I-R)c.
+\]
+Weil $F(0)=(2,0)^T\ne0$, ist $F$ affin und besitzt keine gewöhnliche Darstellungsmatrix als lineare Abbildung.
+
+(c) Die Matrizen sind diagonal, daher
+\[
+\diag(1,1,-1)\diag(-1,-1,1)=-I_3.
+\]
+Wegen $(-I_3)^T(-I_3)=I$ ist die Abbildung orthogonal.
+\end{examtask}
+
+\begin{examtask}{PVK II 6.0: Eigenwerte von Transponierter und Inverser}
+\src{PVK II 6.0}\frage Für
+$A=\bigl(\begin{smallmatrix}2&1&3\\0&-1&5\\0&0&4\end{smallmatrix}\bigr)$
+bestimme die Eigenwerte von $A,A^T,A^{-1}$.\\
+\loes Als Dreiecksmatrix besitzt $A$ die Eigenwerte $2,-1,4$.
+Transponieren ändert das charakteristische Polynom nicht; bei der Inversen werden die Eigenwerte invertiert:
+\[
+\sigma(A^T)=\{2,-1,4\},\qquad
+\sigma(A^{-1})=\{1/2,-1,1/4\}.
+\]
+Da kein Eigenwert null ist, ist $A$ invertierbar.
+\end{examtask}
+
+\begin{examtask}{PVK II 6.1: ein doppelter Eigenwert kann genügen}
+\src{PVK II 6.1}\frage Für
+\[
+A=\begin{pmatrix}-3&4&-4\\0&5&-8\\0&4&-7\end{pmatrix}
+\]
+bestimme Eigenwerte, Eigenräume und eine Diagonalisierung.\\
+\loes
+\[
+\chi_A(\lambda)=(-3-\lambda)^2(1-\lambda).
+\]
+Direktes Lösen ergibt
+\[
+E_{-3}=\spn\{(1,0,0)^T,(0,1,1)^T\},\qquad
+E_1=\spn\{(1,2,1)^T\}.
+\]
+Der doppelte Eigenwert $-3$ liefert zwei unabhängige Eigenvektoren. Mit
+\[
+T=\begin{pmatrix}1&0&1\\0&1&2\\0&1&1\end{pmatrix},\qquad
+D=\diag(-3,-3,1)
+\]
+gilt $D=T^{-1}AT$. Alle Eigenwerte sind ungleich null, also ist $A$ invertierbar.
+\end{examtask}
+
+\begin{examtask}{PVK II 7.1: eindimensionale Orthogonalprojektion}
+\src{PVK II 7.1}\frage Projiziere $v=(1,4,3)^T$ auf
+$U=\spn\{w\}$ mit $w=(0,-2,1)^T$.\\
+\loes
+\[
+\operatorname{proj}_Uv=\frac{v^Tw}{w^Tw}w
+=\frac{-5}{5}w=(0,2,-1)^T.
+\]
+Der Rest $r=v-\operatorname{proj}_Uv=(1,2,4)^T$ erfüllt
+$r^Tw=0$ und bestätigt die Rechnung.
+\end{examtask}
+
+\section{MC-Schnelltests mit kurzer Begründung}
+
+\begin{examtask}{W24/S24 MC2: Unterraum in zehn Sekunden prüfen}
+\src{W24 MC2; S24 MC2}\frage Sind
+\[
+M_1=\{p\in P_3:p(1)=1\},\qquad
+M_2=\{(x,y,xy):x,y\in\R\}
+\]
+Unterräume?\\
+\loes $M_1$ enthält das Nullpolynom nicht. $M_2$ enthält zwar null, ist aber nicht unter Skalarmultiplikation abgeschlossen:
+$(1,1,1)\in M_2$, jedoch $(2,2,2)\notin M_2$, denn die dritte Komponente müsste $2\cdot2=4$ sein. Beide Mengen sind keine Unterräume.
+\end{examtask}
+
+\begin{examtask}{W24/S24 MC: Dimension eines DGL-Lösungsraums}
+\src{W24 MC5; S24 MC8--9}\frage Bestimme die Dimension bei
+(i) einer homogenen DGL vierter Ordnung,
+(ii) einer DGL dritter Ordnung mit zwei unabhängigen Anfangsbedingungen,
+(iii) einem System mit Ordnungen $2,1,2$.\\
+\loes Die Zahl der freien Konstanten ist die Summe der höchsten Ordnungen; jede unabhängige Anfangsbedingung reduziert sie um eins. Daher
+\[
+\text{(i) }4,\qquad \text{(ii) }3-2=1,\qquad \text{(iii) }2+1+2=5.
+\]
+\end{examtask}
+
+\begin{examtask}{W24 MC8: Darstellungsmatrix direkt aus Basisbildern}
+\src{14.02.2024 MC8}\frage Für $B=(e_1+e_2,e_2)$ sei
+\[
+F(1,1)=(0,2,2)^T,\qquad F(0,1)=(1,1,0)^T.
+\]
+Bestimme $[F]_{E\leftarrow B}$.\\
+\loes Die $i$-te Spalte ist das Bild des $i$-ten Basisvektors:
+\[
+[F]_{E\leftarrow B}
+=\bigl(F(e_1+e_2)\mid F(e_2)\bigr)
+=\begin{pmatrix}0&1\\2&1\\2&0\end{pmatrix}.
+\]
+Die Dimension $F:\R^2\to\R^3$ bestätigt das Format $3\times2$.
+\end{examtask}
+
+\begin{examtask}{S24 MC13: Matrix eines linearen Funktionals}
+\src{05.08.2024 MC13}\frage Für
+\[
+F:P_3\to\R,\qquad F(p)=\int_{-1}^{1}p(x)\,dx
+\]
+bestimme die Matrix bezüglich $(1,x,x^2,x^3)$.\\
+\loes Der Zielraum ist eindimensional und der Definitionsraum vierdimensional, also ist die Matrix $1\times4$. Wegen der Symmetrie
+\[
+F(1)=2,\quad F(x)=0,\quad F(x^2)=\frac23,\quad F(x^3)=0.
+\]
+Somit $[F]=(2,0,2/3,0)$.
+\end{examtask}
+
+\begin{examtask}{W24 MC13 / S24 MC7: Rang ohne Produktrechnung}
+\src{W24 MC13; S24 MC7}\frage (i) $A\in\R^{3\times4}$ und $\rank A=2$: bestimme $\dim\ker A$.
+(ii) $A\in\R^{4\times2}$, $B\in\R^{2\times4}$: schätze $\dim\im(AB)$ ab.\\
+\loes Nach Rang-Nullität wird von der Spaltenzahl abgezogen:
+\[
+\dim\ker A=4-2=2.
+\]
+Außerdem
+\[
+\rank(AB)\le\min(\rank A,\rank B)\le2,
+\]
+also $\dim\im(AB)\le2$.
+\end{examtask}
+
+\begin{examtask}{W24 MC15--16: Transponieren, Inverse und Eigenwert}
+\src{14.02.2024 MC15--16}\frage Vereinfache $((AB)^2)^T$. Was geschieht mit einem Eigenwert $\lambda$ beim Übergang zu $A^{-1}$?\\
+\loes Beim Transponieren eines Produkts kehrt sich die Reihenfolge um:
+\[
+((AB)^2)^T=(ABAB)^T=B^TA^TB^TA^T=(B^TA^T)^2.
+\]
+Aus $Av=\lambda v$ folgt bei invertierbarem $A$
+\[
+v=\lambda A^{-1}v\Rightarrow A^{-1}v=\lambda^{-1}v.
+\]
+Der Eigenvektor bleibt gleich, der Eigenwert wird invertiert.
+\end{examtask}
+
+\begin{examtask}{W25 MC14: Eigenraum eines doppelten Eigenwerts}
+\src{12.02.2025 MC14}\frage Für den doppelten Eigenwert $2$ reduziere sich
+$(A-2I)x=0$ auf $x_3=x_1$, während $x_2$ frei ist. Bestimme $E_2$.\\
+\loes Mit zwei freien Parametern erhält man
+\[
+E_2=\spn\{(1,0,1)^T,(0,1,0)^T\}.
+\]
+Also $\dim E_2=2$ und damit $m_g(2)=m_a(2)=2$; der doppelte Eigenwert verhindert die Diagonalisierung hier nicht.
+\end{examtask}
+
+\begin{examtask}{S24 MC10 / W25 MC10: Quadrik sofort klassifizieren}
+\src{S24 MC10; W25 MC10}\frage (i) Klassifiziere
+$q=x_1^2+x_2^2+4x_1x_2=c$.
+(ii) Bestimme die Lösungsmenge von
+$\frac23x_1^2+\frac15x_2^2=-2$.\\
+\loes Für (i)
+\[
+Q=\begin{pmatrix}1&2\\2&1\end{pmatrix},\qquad \det Q=-3<0.
+\]
+Die Eigenwerte haben verschiedene Vorzeichen, also ist ein nichtentartetes Niveau eine Hyperbel. In (ii) ist die linke Seite stets nichtnegativ; die Lösungsmenge ist daher leer.
+\end{examtask}
+
+\begin{examtask}{W24 MC17: welches ist kein Skalarprodukt?}
+\src{14.02.2024 MC17}\frage Auf $P_2$ stehen zur Auswahl
+\[
+\begin{aligned}
+(A)&\ p(1)q(1)+p(2)q(2)+p(3)q(3),\\
+(B)&\ \int_{-1}^{0}pq\,dx+\int_{1}^{2}pq\,dx,\\
+(C)&\ \int_{-1}^{1}p(x)q(x)e^{-x}\,dx,\\
+(D)&\ p(1)q(-1)+p(-1)q(1).
+\end{aligned}
+\]
+\loes Nur (D) ist kein Skalarprodukt. Für das nichttriviale Polynom
+$p=x^2-1$ gilt $p(1)=p(-1)=0$ und damit
+$\langle p,p\rangle_D=0$, obwohl $p\ne0$. Das verletzt positive Definitheit.
+\end{examtask}
+
+\begin{examtask}{W24 MC19: Linearität mit dem Nulltest}
+\src{14.02.2024 MC19}\frage Welche Abbildung ist linear?
+\[
+(A)\ x\mapsto x^2+x,\quad (B)\ A\mapsto A+I_2,
+\]
+\[
+(C)\ \begin{pmatrix}a&b\\c&d\end{pmatrix}\mapsto a,
+\quad (D)\ t\mapsto(t,t+1)^T.
+\]
+\loes Nur (C) ist linear: Ein fester Matrixeintrag ist ein lineares Funktional.
+(B) und (D) scheitern bereits an $F(0)\ne0$; (A) enthält einen quadratischen Term, etwa $F(2)=6\ne2F(1)=4$.
+\end{examtask}
+
+\begin{examtask}{W26 MC3: symmetrische Parametermatrix}
+\src{09.02.2026 MC3}\frage $A_k$ habe Diagonaleinträge $k+2$ und alle Nebendiagonaleinträge $1$. Wann ist $A_k$ singulär?\\
+\loes Der Vektor $(1,1,1)^T$ ist Eigenvektor zum Eigenwert $k+4$.
+Auf seinem orthogonalen Komplement wirkt $A_k$ mit Eigenwert $k+1$ und Vielfachheit $2$. Daher
+\[
+\det A_k=(k+4)(k+1)^2.
+\]
+Somit ist $A_k$ genau für $k=-4$ oder $k=-1$ singulär. In der ursprünglichen Auswahl war $k=-4$ die passende Antwort.
+\end{examtask}
+
+\begin{examtask}{W26 MC10: zwei Bilder bestimmen eine Matrix}
+\src{09.02.2026 MC10}\frage Es seien $Ax_1=v_1$ und $Ax_2=v_2$ für eine unbekannte Matrix $A\in\R^{2\times2}$ bekannt. Wann ist $A$ eindeutig bestimmt?\\
+\loes Genau dann, wenn $x_1,x_2$ eine Basis des Definitionsraums bilden.
+Sind in einer Auswahl $v_1,v_2$ als linear unabhängig gegeben, erzwingt dies auch die lineare Unabhängigkeit von $x_1,x_2$: Eine Relation zwischen den Eingaben würde durch Linearität dieselbe Relation zwischen ihren Bildern erzeugen. Dann sind die Bilder einer Basis bekannt und $A$ ist eindeutig.
+\end{examtask}
+
+\begin{examtask}{W26 MC8: Anfangswert als schnellste Kontrolle}
+\src{09.02.2026 MC8}\frage Löse
+\[
+Y'=AY,\qquad A=\begin{pmatrix}0&-1\\2&3\end{pmatrix},\qquad
+Y(0)=\binom10.
+\]
+\loes Die Eigenwerte sind $1,2$. Nach Einsetzen des Anfangswerts ergibt sich
+\[
+Y(t)=\binom{2e^t-e^{2t}}{-2e^t+2e^{2t}}.
+\]
+Zur MC-Kontrolle genügen oft bereits $Y(0)=(1,0)^T$ und
+$Y'(0)=AY(0)=(0,2)^T$; damit lassen sich falsche Optionen ohne vollständige Diagonalisierung streichen.
+\end{examtask}
+
+\begin{examtask}{W26 MC24: Langzeitverhalten bei rein imaginären Eigenwerten}
+\src{09.02.2026 MC24}\frage Ein reelles System $Y'=AY$ sei diagonalisierbar und habe nur ein rein imaginäres konjugiertes Eigenwertpaar. Wie verhalten sich Nichtnulllösungen?\\
+\loes Der Realteil aller Eigenwerte ist null. Die reellen Lösungen bestehen aus Sinus- und Kosinustermen, sind also beschränkt und periodisch. Sie konvergieren im Allgemeinen nicht zum Ursprung und wachsen auch nicht unbeschränkt. Ein Jordanblock würde zusätzliche Polynomfaktoren erzeugen; die Diagonalisierbarkeit schließt dies aus.
+\end{examtask}
+
+\begin{examtask}{Diagonalisierbarkeit: richtige und falsche Folgerungen}
+\src{S24 MC17; W25 MC20}\loes
+\begin{itemize}
+\item $n$ verschiedene Eigenwerte implizieren Diagonalisierbarkeit.
+\item Reelle symmetrische Matrizen sind orthogonal diagonalisierbar.
+\item Diagonalisierbarkeit impliziert weder Invertierbarkeit noch verschiedene Eigenwerte; $\diag(0,0,1)$ und $I$ sind Gegenbeispiele.
+\item Gleiche Eigenwerte zweier Matrizen implizieren weder eine gemeinsame Eigenbasis noch $AB=BA$.
+\end{itemize}
+\end{examtask}
+
+\begin{examtask}{Nilpotenz: Bild- und Kernketten}
+\src{Aufgabensammlung SC}\frage Was folgt aus $A^k=0$?\\
+\loes Jeder Eigenwert erfüllt $\lambda^k=0$, also ist $\lambda=0$. Trotzdem muss weder $A=0$ noch $\im A=\{0\}$ gelten; ein nilpotenter Jordanblock liefert ein Gegenbeispiel. Für alle $m\ge0$ gelten die monotonen Ketten
+\[
+\im A^{m+1}\subseteq\im A^m,\qquad
+\ker A^m\subseteq\ker A^{m+1}.
+\]
+\end{examtask}
+
+\begin{examtask}{Inhomogene DGL: affine Lösungsmenge}
+\src{Aufgabensammlung SC20}\frage $L_h$ sei der homogene Lösungsraum und $L_f$ die Lösungsmenge einer echten inhomogenen linearen DGL. Beschreibe $L_f$ und $L_f\cap L_h$.\\
+\loes Für eine partikuläre Lösung $Y_p$ gilt
+\[
+L_f=Y_p+L_h.
+\]
+Dies ist eine affine Menge und enthält die Nulllösung nicht. Daher
+$L_f\cap L_h=\varnothing$. Die Differenz zweier inhomogener Lösungen liegt dagegen stets in $L_h$.
+\end{examtask}
+
+\begin{examtask}{Zustandsdimension eines Systems zweiter Ordnung}
+\src{S24 MC9}\frage Wie viele Zustandsvariablen benötigt
+\[
+y''=-2y'+z',\qquad z''=-6y+3z?
+\]
+\loes Beide unbekannten Funktionen treten in zweiter Ordnung auf. Ein möglicher Zustand ist
+\[
+Y=(y,y',z,z')^T,
+\]
+also wird ein System erster Ordnung in Dimension $4$ benötigt. Die Reihenfolge der Zustände ist frei, solange jede Komponentenableitung durch die Zustände ausgedrückt werden kann.
+\end{examtask}
+
+\begin{examtask}{W25 MC4: Erzeugendensystem und lineare Unabhängigkeit}
+\src{12.02.2025 MC4}\frage Für $S_1\subset S_2$: Welche Eigenschaften werden vererbt?\\
+\loes Ist $S_1$ bereits ein Erzeugendensystem, dann ist auch die größere Menge $S_2$ erzeugend. Ist dagegen $S_2$ linear unabhängig, so ist jede Teilmenge, insbesondere $S_1$, linear unabhängig. Die Umkehrungen gelten nicht: Hinzufügen kann lineare Unabhängigkeit zerstören; Entfernen kann die Erzeugendeneigenschaft zerstören.
+\end{examtask}
+
+\begin{examtask}{W25 MC16: Determinante eines langen Produkts}
+\src{12.02.2025 MC16}\frage Für invertierbare $2\times2$-Matrizen vereinfache
+\[
+\det\left(\frac13AA^{-1}B^TAB A^{-1}\right).
+\]
+\loes Es werden keine Matrizen ausmultipliziert. Der Skalar liefert in Dimension $2$ den Faktor $1/9$. Außerdem
+$\det(B^T)=\det B$ und $\det(A^{-1})=1/\det A$. Alle $A$-Faktoren kürzen sich, sodass
+\[
+\det\left(\frac13AA^{-1}B^TAB A^{-1}\right)
+=\frac{(\det B)^2}{9}.
+\]
+Bei den Klausurdaten $\det B=6$ ergibt sich $4$.
+\end{examtask}
+
+\begin{examtask}{Hauptachse ohne Schnittpunkt}
+\src{Anhang 3D-Quadrik}\frage Für
+\[
+x_1^2+8x_1x_2+x_2^2+3x_3^2=4
+\]
+ist zu bestimmen, welche Hauptachse die Fläche nicht schneidet.\\
+\loes Die symmetrische Matrix besitzt die Eigenwerte $9,-7,3$. Auf einer Hauptachse mit Eigenwert $\lambda$ reduziert sich die Gleichung auf
+\[
+\lambda t^2=4.
+\]
+Nur für $\lambda=-7$ existiert keine reelle Lösung. Daher schneidet die Hauptachse zum Eigenwert $-7$ die Quadrik nicht.
+\end{examtask}
+
+\begin{examtask}{Summe und Schnitt zweier Unterräume}
+\src{offene Aufgabe 5}\frage Es gelte $V\subset U\subset\R^4$,
+$\dim U=3$, $\dim V=2$. Bestimme $\dim(U\cap V)$ und $\dim(U+V)$.\\
+\loes Aus $V\subset U$ folgen unmittelbar
+\[
+U\cap V=V,\qquad U+V=U.
+\]
+Also sind die Dimensionen $2$ und $3$. Dies stimmt mit
+\[
+\dim(U+V)=\dim U+\dim V-\dim(U\cap V)
+\]
+überein.
+\end{examtask}
+
+\begin{examtask}{S23 Aufgabe 22: diskretes Gram--Schmidt und Projektion}
+\src{16.08.2023 A22}\frage Auf $P_2$ sei
+\[
+\langle p,q\rangle=p(-1)q(-1)+p(0)q(0)+p(1)q(1).
+\]
+Führe Gram--Schmidt für $(1,x,x^2)$ durch und projiziere
+$p=x^2+x+1$ auf $U=\spn\{1,x\}$.\\
+\loes Zunächst $\|1\|^2=3$, also $e_1=1/\sqrt3$. Wegen der Symmetrie ist $\langle x,1\rangle=0$ und $\|x\|^2=2$, somit
+$e_2=x/\sqrt2$. Für den dritten Vektor
+\[
+u_3=x^2-\frac{\langle x^2,1\rangle}{\langle1,1\rangle}1
+=x^2-\frac23.
+\]
+Es gilt $\|u_3\|^2=2/3$, daher
+\[
+e_3=\sqrt{\frac32}\left(x^2-\frac23\right).
+\]
+Die ersten beiden Vektoren sind eine ONB von $U$. Aus
+$\langle p,1\rangle=5$ und $\langle p,x\rangle=2$ folgt
+\[
+\operatorname{proj}_Up
+=\frac{5}{3}\,1+\frac{2}{2}\,x
+=\frac53+x.
+\]
+\end{examtask}
+
+\begin{examtask}{Orthogonales Komplement und ONB des Gesamtraums}
+\src{Anhang Aufgabe 5}\frage Für
+\[
+U=\spn\{(1,0,1,0)^T,(2,2,2,1)^T\}\subset\R^4
+\]
+bestimme $U^\perp$ und beschreibe den Weg zu einer ONB von $\R^4$.\\
+\loes Aus $x^Tu_1=x^Tu_2=0$ erhält man
+\[
+U^\perp=\spn\{(1,0,-1,0)^T,(0,1,0,-2)^T\}.
+\]
+Man führt Gram--Schmidt getrennt in $U$ und $U^\perp$ durch. Da die beiden Unterräume orthogonal sind und ihre Dimensionen sich zu $4$ addieren, bildet die Vereinigung der beiden ONB eine ONB von $\R^4$. Für eine Projektion auf $U^\perp$ kann man außerdem
+$P_{U^\perp}x=x-P_Ux$ verwenden.
+\end{examtask}
+
+\end{document}
