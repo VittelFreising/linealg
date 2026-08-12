@@ -1,0 +1,470 @@
+d-mavt/d-matl                      lineare algebra i/ii                           ETH Zürich
+Prof. Dr. Hungerbühler           Prüfung - Sommer 2022                              FS 2022
+
+
+Single Choice Aufgaben
+
+Die Single-Choice Aufgaben 1-20 haben jeweils vier Antwortmöglichkeiten, von denen
+genau eine richtig ist. Für jede korrekte Antwort erhalten Sie 1 Punkt, für jede inkor-
+rekte oder nicht gegebene Antwort erhalten Sie 0 Punkte. Kreuzen Sie deshalb in jedem
+Fall immer eine Antwort an.
+
+
+                       
+  1. Sei A =     8 5
+                 7 6    . Dann ist die Determinante det(A121 − A120 ) gleich...
+
+   X (a) 0
+      (b) 1
+      (c) 120
+      (d) 121
+
+
+  2. Sei A ∈ R2×2 eine reelle Matrix. Falls die Matrix A die Eigenwerte 5 und 6 hat,
+     was sind dann die Eigenwerte von A2 ?
+
+      (a) 25 und 3
+      (b) 5 und 6
+      (c) 10 und 12
+   X (d) 25 und 36
+
+  3. Sei A ∈ Rn×n eine symmetrische Matrix. Die Eigenwerte von A sind dann immer:
+
+      (a) positiv
+   X (b) reell
+      (c) negativ
+      (d) komplex mit positivem Realanteil
+
+                                                           8
+  4. Ein Vektor v ∈ R2 hat bezüglich der Basis B := { −1
+                                                        3
+                                                           , 5 } die Koordinaten
+                 2
+     [v]B = 3 . Die Koordinaten von v bezüglich der Standardbasis sind dann
+     gleich...
+               
+      (a) 23
+                
+      (b) 25 7
+                
+   X (c) 30 13
+                
+      (d) 4812
+
+
+
+
+17. August, 2022                                                                        1/ 9
+d-mavt/d-matl                   lineare algebra i/ii                      ETH Zürich
+Prof. Dr. Hungerbühler         Prüfung - Sommer 2022                        FS 2022
+
+
+  5. Sei A ∈ R2×2 diagonalisierbar mit Eigenwerten λ1 und λ2 . Dann ist die Deter-
+     minante det(eA ) gleich...
+
+      (a) ln(λ1 ) ln(λ2 )
+      (b) eλ1 λ2
+   X (c) eλ1 +λ2
+      (d) λ1 λ2
+
+                                                          −2 0 0 
+  6. Welche der folgenden Matrizen ist die Inverse von     0 1 1      ?
+                                                           2 0 1
+             −1/2 0 0 
+      (a)      −1   1 1
+                1   0 −1
+             1/2 0 0 
+      (b)     −1 1 −1
+               1 0 1
+             −1/2 0 0 
+   X (c)       −1   1 −1
+                1   0 1
+             1/2 0 0 
+      (d)     1 −1 1
+              1 0 1
+
+
+
+  7. Welche der folgenden Aussagen gilt allgemein für eine reguläre Matrix A ∈ Rn×n ?
+
+   X (a) (A| )−1 = (A−1 )|
+      (b) (A| )| = (A−1 )|
+      (c) (A| )−1 = (A−1 )−1
+      (d) keine der obigen Aussagen ist richtig
+
+
+  8. Welche der folgenden Aussagen impliziert nicht, dass die Matrix A ∈ Rn×n diag-
+     onalisierbar ist?
+
+      (a) A| = A
+      (b) A besitzt n paarweise verschiedene Eigenwerte.
+   X (c) A ist regulär.
+      (d) A besitzt n linear unabhängige Eigenvektoren.
+
+
+
+
+17. August, 2022                                                                2/ 9
+d-mavt/d-matl                lineare algebra i/ii                          ETH Zürich
+Prof. Dr. Hungerbühler     Prüfung - Sommer 2022                             FS 2022
+
+                                                                                
+                                                                         2 1 0
+  9. Welcher der folgenden Vektoren ist ein Eigenvektor der Matrix       1 2 1       ?
+                                                                         0 1 2
+
+               1
+                     
+               √
+   X (a)     − 2
+               1
+            √ 
+               2
+      (b)     8
+              3
+             
+             0
+      (c)    1
+             0
+            √    2
+                      
+      (d)       √1
+                  2
+
+
+                                                                  1
+                                             0
+ 10. Was ist die Orthogonalprojektion von    6    auf den Vektor     1
+                                                                    −1
+                                                                          bezüglich des
+                                             3
+    euklidischen Skalarprodukts in R3 ?
+          1
+   X (a) −11
+          −1 
+     (b) −1
+             1
+          
+           0
+     (c) 6
+           3
+          
+           1
+     (d) 7
+                2
+
+
+
+ 11. Sei A ∈ Rm×n eine (m × n)-Matrix. Welche der folgenden Aussagen ist im
+     Allgemeinen wahr?
+
+   X (a) Die Spalten von A spannen das Bild von A auf.
+      (b) Die Spalten von A bilden eine Basis des Bilds von A.
+      (c) Die Spalten von A spannen den Kern von A auf.
+      (d) Die Spalten von A sind linear unabhängig.
+
+
+ 12. Sei 2A = B ∈ R2×2 eine Matrix mit charakteristischem Polynom
+
+                          pB (λ) = det(B − λI) = λ2 − 12λ + 8.
+
+     Welchen Wert hat Spur(A)?
+
+      (a) −12
+   X (b) 6
+      (c) −6
+      (d) 12
+
+
+
+17. August, 2022                                                                         3/ 9
+d-mavt/d-matl                 lineare algebra i/ii                     ETH Zürich
+Prof. Dr. Hungerbühler     Prüfung - Sommer 2022                         FS 2022
+
+                                           
+                                   1 a b+c
+ 13. Was ist die Determinante det 1 b c + a ?
+                                   1 c a+b
+
+   X (a) 0
+      (b) 1
+      (c) a + b + c
+      (d) 2a2 − 2c2 + 2ab − 2bc
+
+
+ 14. Welche der folgenden Mengen bildet eine orthonormale Basis von R3 ?
+         n −1     o
+                    1    0
+     (a)     1 , 1 , 0
+             0      0    1
+         n  1          o
+                         1
+     (b) √12 −1 , √12 1
+                0        0
+         n      o
+               1      0    0
+      (c) √12 1 , 1 , 0
+                0     0   1
+
+   X (d) Keine der obigen Mengen.
+
+ 15. Welche Dimension hat der Lösungsraum des folgenden Differentialgleichungs-
+     systems für z1 (x) und z2 (x)?
+
+                                  z100 = z1 ex +   z20
+                                  z2000 = z10 + sin(x)z2
+
+      (a) 2
+      (b) 4
+   X (c) 5
+      (d) 6
+
+
+                            Interpretation der linearen Abbildung dargestellt von
+ 16. Was ist die geometrische
+                    
+                      0 −2
+     der Matrix A = 2 0 ?
+
+      (a) Eine Rotation von π2 um den Ursprung gegen den Uhrzeigersinn, bei der die
+          Länge der Vektoren unverändert bleibt.
+   X (b) Eine Rotation von π2 um den Ursprung gegen den Uhrzeigersinn, bei der die
+          Länge der Vektoren sich verdoppelt.
+      (c) Eine Rotation von π2 im Uhrzeigersinn um den Ursprung, bei der die Länge
+          der Vektoren sich verdoppelt.
+      (d) Eine Rotation von π2 im Uhrzeigersinn um den Ursprung, bei der die Länge
+          der Vektoren unverändert bleibt.
+
+17. August, 2022                                                              4/ 9
+d-mavt/d-matl                   lineare algebra i/ii                      ETH Zürich
+Prof. Dr. Hungerbühler       Prüfung - Sommer 2022                          FS 2022
+
+
+ 17. Wenn für eine Matrix P gilt, dass P = P 2 , dann gilt für jeden Eigenwert λ
+     von P :
+
+      (a) λ ∈ R, λ ≤ 0
+      (b) λ ∈ C, mit |λ| = 1
+      (c) λ ∈ (0, 1)
+   X (d) λ = 1 oder λ = 0
+
+ 18. Die quadratische Form Q(x1 , x2 , x3 ) = 3x21 + 2x22 − 2x1 x2 ist:
+
+      (a) positiv definit
+      (b) negativ definit
+      (c) indefinit
+   X (d) positiv semidefinit
+
+ 19. Betrachten Sie zwei Matrizen A und B, so dass die Produkte AB und BA beide
+     definiert sind. Wenn nun A ∈ Rm×n ist, in welchem Raum befindet sich dann
+     die Matrix B?
+
+      (a) Rn×n
+      (b) Rm×m
+      (c) Rm×n
+   X (d) Rn×m
+
+ 20. Sei A ∈ R3×3 eine Matrix mit komplexen Eigenwerten a + ib, a − ib (mit b 6= 0)
+     und einem reellen Eigenwert λ. Welche Bedingung impliziert det A > 0 ?
+
+      (a) a > 0
+      (b) b > 0
+   X (c) λ > 0
+      (d) Die obigen Informationen reichen nicht aus, um die Frage zu beantworten.
+
+
+
+
+17. August, 2022                                                                5/ 9
+d-mavt/d-matl                  lineare algebra i/ii                          ETH Zürich
+Prof. Dr. Hungerbühler      Prüfung - Sommer 2022                              FS 2022
+
+
+     Textaufgaben
+     Die offenen Aufgaben 21 bis 23 sollen mit einem sauberen Lösungsweg dokumen-
+     tiert werden. Diese drei Aufgaben ergeben bei korrekter Lösung je 10 Punkte.
+
+ 21. Betrachten Sie die lineare Abbildung f : R2 → R2 , x 7→ Ax, gegeben durch die
+     Matrix                                     
+                                           1 −2
+                                     A=            ,
+                                           0 −1
+     bezüglich der Standardbasis E = {e1 , e2 }.
+
+      (a) [3 Punkte] Zeigen Sie, dass B := {2e1 − 5e2 , e1 + 3e2 } eine Basis von R2
+          bildet.
+      (b) [4 Punkte] Finden Sie die Übergangsmatrix T von B nach E und ihre In-
+          verse T −1 .
+      (c) [3 Punkte] Berechnen Sie die Darstellungsmatrix [f ]B von f bezüglich B.
+
+
+     Lösung:
+
+      (a) Wir haben x(2e1 − 5e2 ) + y(e1 + 3e2 ) = 0 genau dann, wenn
+                                             
+                                        2 1       x
+                                                     = 0.
+                                       −5 3       y
+
+          Die Determinante der entsprechenden Matrix ist 11 6= 0, also ist die einzige
+          Lösung x = 0, y = 0. Daher ist B linear unabhängig und somit eine Basis
+          von R2 .
+      (b) Die Übergangsmatrix T und Ihre Inverse T −1 sind
+                                                            
+                            2 1                   −1     1 3 −1
+                     T =               bzw.     T =              .
+                           −5 3                         11 5 2
+
+          Die Spalten von T sind die Elemente von B in E ausgedrückt.
+      (c) Die Darstellungsmatrix [f ]B von f bezüglich B ist
+                                                            
+                                        −1      1 31 −12
+                             [f ]B = T AT =                    .
+                                                11 70 −31
+
+ 22. Sei V der reelle Vektorraum, der von den Funktionen cos und sin aufgespannt
+     wird. B = {cos(x), sin(x)} ist eine Basis von V .
+
+      (a) [2 Punkte] Bestimmen Sie die Abbildungsmatrix [g]B der Abbildung
+
+                          g : V → V,    y(x) 7→ y 00 (x) − y 0 (x) − 2y(x)
+
+          bezüglich der Basis B.
+
+
+17. August, 2022                                                                   6/ 9
+d-mavt/d-matl                    lineare algebra i/ii                        ETH Zürich
+Prof. Dr. Hungerbühler         Prüfung - Sommer 2022                           FS 2022
+
+
+      (b) [3 Punkte] Bestimmen Sie mithilfe von (a) die Lösung y ∈ V von
+
+                                 y 00 (x) − y 0 (x) − 2y(x) = 10 cos(x).              (i)
+
+      (c) [3 Punkte] Verwandeln Sie die homogene Gleichung
+
+                                     y 00 (x) − y 0 (x) − 2y(x) = 0.                  (h)
+
+          in ein Differentialgleichungssystem 1. Ordnung und bestimmen Sie so die
+          allgemeine Lösung von (h).
+      (d) [2 Punkte] Wie lautet demnach die allgemeine Lösung von (i)?
+
+
+     Lösung:
+
+      (a) Wir berechnen
+
+                   g(cos(x)) = − cos(x) + sin(x) − 2 cos(x) = −3 cos(x) + sin(x),
+
+                   g(sin(x)) = − sin(x) − cos(x) − 2 sin(x) = − cos(x) − 3 sin(x).
+          Es folgt daraus, dass                           
+                                                      −3 −1
+                                         [g]B =              .
+                                                       1 −3
+      (b) Benutze Gauss oder                               
+                                                       −3 1
+                                        [g]−1  1
+                                           B = 10      −1 −3
+          um die partikuläre Lösung y(x) = −3 cos(x) − sin(x) zu finden.
+      (c) Mit y0 = y, y1 = y 0 erhalten wir
+                                      0         
+                                       y0     0 1   y0
+                                            =          .
+                                       y1     2 1   y1
+
+          Das charakteristische Polynom der entsprechenden Matrix ist gegeben durch
+          p(λ) = −λ(1 − λ) − 2 = (λ + 1)(λ − 2), also sind die Eigenwerte λ1 = −1
+          und λ2 = 2. Daher lautet die allgemeine Lösung von (h)
+
+                                        y(x) = c1 e−x + c2 e2x .
+
+      (d) Die allgemeine Lösung von (i) ist gegeben durch
+
+                             y(x) = −3 cos(x) − sin(x) + c1 e−x + c2 e2x ,
+
+          wobei c1 , c2 ∈ R.
+
+
+
+
+17. August, 2022                                                                     7/ 9
+d-mavt/d-matl                  lineare algebra i/ii                              ETH Zürich
+Prof. Dr. Hungerbühler      Prüfung - Sommer 2022                                  FS 2022
+
+
+ 23. Sei P2 der reelle Vektorraum der Polynome vom Grad ≤ 2 mit der Basis B = {1, x, x2 }.
+     Weiter sei das folgende Skalarprodukt gegeben für p, q ∈ P2 :
+                                            Z ∞
+                              hp, qi := 2         p(x)q(x)e−2x dx.
+                                            0
+
+      (a) [7 Punkte] Wenden Sie das Gram-Schmidt’sche Orthogonalisierungsver-
+          fahren auf B an, um eine Orthonormalbasis B 0 zu erhalten.
+                            R∞
+          Hinweis: Es gilt 2 0 xn e−2x dx = 2−n n! für alle n ∈ N, wobei wie
+          üblich 0! = 1.
+
+      (b) [3 Punkte] Bestimmen Sie alle Elemente von P2 , die auf p(x) := x2 − 1
+          orthogonal stehen.
+     Lösung:
+      (a) Es folgt unmittelbar aus dem Hinweis, dass
+                                                                     1   1
+                         
+                            h1, 1i h1, xi h1, x2 i
+                                                                           
+                                                       1             2   2
+                                                                          
+                                                                          
+                          hx, 1i hx, xi hx, x2 i  =  1            1   3
+                                                                            .
+                                                   2              2   4
+                                                                          
+                              2      2       2   2      1            3   3
+                           hx , 1i hx , xi hx , x i     2            4   2
+
+          Folglich ist also b̃1 = b1 = 1. Jetzt berechnen wir
+                                                           1
+                                    b̃2 = x − hx, 1i1 = x − ,
+                                                           2
+          und die Norm von b̃2 ist
+                                  Z ∞
+                                                          1 1 1 1
+                            2
+                      kb̃2 k2 = 2     (x − 12 )2 e−2x dx = − + = .
+                                   0                      2 2 4 4
+          Somit erhält man die normalisierte Version b2 = 2x − 1.
+
+          Im dritten Schritt ergibt sich
+                            b̃3 = x2 − hx2 , 1i1 − hx2 , 2x − 1i(2x − 1)
+                                = x2 − 12 − (2x − 1)
+                                = x2 − 2x + 12 ,
+
+          und man kann berechnen, dass kb̃3 k2 = 12 . Der dritte Basisvektor ist dann
+                                       b3 = 2x2 − 4x + 1.
+          Wir haben also die Orthonormalbasis
+                                 B 0 = {1, 2x − 1, 2x2 − 4x + 1}.
+
+17. August, 2022                                                                       8/ 9
+d-mavt/d-matl                 lineare algebra i/ii                         ETH Zürich
+Prof. Dr. Hungerbühler     Prüfung - Sommer 2022                             FS 2022
+
+
+      (b) Sei q(x) = ax2 + bx + c eine allgemeines Element von P2 . Dann ist
+                                Z ∞
+                     hp, qi = 2      (x2 − 1)(ax2 + bx + c)e−2x dx
+                                Z0 ∞
+                            =2       (ax4 + bx3 + (c − a)x2 − bx − c)e−2x dx
+                                0
+                           3   3   1         1           1   1
+                          = a + b + (c − a) − b − c = a + b − c.
+                           2   4   2         2           4   2
+          Insbesondere ist hp, qi = 0 genau dann, wenn c = 2a + 2b . Wir schließen
+          daraus, dass
+
+                         (x2 − 1)⊥ = {ax2 + bx + (2a + 2b ) | a, b ∈ R}.
+
+
+
+
+17. August, 2022                                                                 9/ 9
+

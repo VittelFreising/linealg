@@ -1,0 +1,823 @@
+\input{main_12pages_impl.tex}
+\endinput
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[8pt]{mpscheatsheet}
+\makeatletter
+\renewcommand{\@@colnum}{3}
+\makeatother
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \usepackage{xeCJK}
+  \setCJKmainfont[Scale=0.88,BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+  \setCJKsansfont[Scale=0.88,BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+  \setCJKmonofont[Scale=0.88]{Microsoft YaHei}
+  \XeTeXlinebreaklocale "zh"
+\else
+  \PackageError{LinAlg-Pruefungen}{请使用 XeLaTeX 编译}{运行 xelatex main.tex}
+\fi
+\usepackage[document]{ragged2e}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{setspace}
+
+\renewcommand{\baselinestretch}{0.91}
+\setlength{\columnsep}{7pt}
+\setlength{\abovedisplayskip}{1.5pt plus .5pt minus .5pt}
+\setlength{\belowdisplayskip}{1.5pt plus .5pt minus .5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\setlength{\jot}{1pt}
+\setlist[itemize]{topsep=.1em,parsep=0pt,partopsep=0pt,itemsep=0pt,leftmargin=1.25em}
+\setlist[enumerate]{topsep=.1em,parsep=0pt,partopsep=0pt,itemsep=0pt,leftmargin=1.35em}
+
+\definecolor{taskblue}{RGB}{11,93,174}
+\definecolor{softblue}{RGB}{232,242,252}
+\definecolor{warnred}{RGB}{165,28,48}
+\definecolor{solgreen}{RGB}{17,102,65}
+\newenvironment{taskbox}[1]{%
+  \par\noindent\begin{minipage}{\columnwidth}%
+  \begin{mdframed}[linecolor=black,linewidth=.45pt,backgroundcolor=white,
+  leftmargin=0pt,rightmargin=0pt,skipabove=1.5pt,skipbelow=1.5pt,
+  innertopmargin=2.2pt,innerbottommargin=2.2pt,innerleftmargin=3pt,innerrightmargin=3pt]
+  \textbf{#1}\par\vspace{1pt}%
+}{\end{mdframed}\end{minipage}\par}
+\newcommand{\src}[1]{\textcolor{gray}{\scriptsize[#1]}\;}
+\newcommand{\frage}{\textbf{题目：}}
+\newcommand{\loes}{\textcolor{solgreen}{\textbf{解：}}}
+\newcommand{\quick}{\textcolor{taskblue}{\textbf{Schnelltest：}}}
+\newcommand{\pit}{\textcolor{warnred}{\textbf{易错：}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\rank}{\operatorname{rang}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\begin{document}
+\lhead{LinAlg, erweitert 2026}
+\rhead{Runji Dong - Prüfungsaufgaben}
+\justifying
+\raggedcolumns
+
+\begin{center}
+{\large\textbf{LinAlg Prüfungsaufgaben · 近年/PVK 精选}}\\[-1pt]
+{\scriptsize 近年 Klausuren 2021--2026 + PVK；基于个人作答弱点筛选。题目压缩，步骤保留。}
+\end{center}
+
+\section{MC-Schnelltests I: 弱项优先}
+
+\begin{taskbox}{Unterraum: 先测 0}
+\src{24W MC2; 25W MC2}\frage 哪个集合是 Unterraum？如
+$U=\{p:p(1)=1\}$、$x+y+z=1$。\\
+\loes $0\notin U$，立即排除。齐次条件 $Ax=0$、$p(1)=0$、$\ker A$、$\spn(\cdots)$ 才是典型 Unterraum。\\
+\pit $xyz=0$ 虽含 0，但不对加法封闭：$(1,1,0)+(0,1,1)=(1,2,1)$。
+\end{taskbox}
+
+\begin{taskbox}{Erzeugend 与 LI 的包含关系}
+\src{25W MC4}\frage $S_1\subset S_2$ 时哪些性质能传递？\\
+\loes $S_1$ erzeugend $\Rightarrow S_2$ erzeugend；$S_2$ LI $\Rightarrow S_1$ LI。反方向均不保证。\\
+\quick “加向量”保生成、可能破坏 LI；“删向量”保 LI、可能破坏生成。
+\end{taskbox}
+
+\begin{taskbox}{Darstellungsmatrix: Basisvektor rein}
+\src{24W MC8}\frage $B=(e_1+e_2,e_2)$，求 $F$ 的矩阵。\\
+\loes 第 $j$ 列永远是 $[F(b_j)]_C$。题中
+\[
+F(1,1)=\begin{pmatrix}0\\2\\2\end{pmatrix},\quad
+F(0,1)=\begin{pmatrix}1\\1\\0\end{pmatrix}
+\Rightarrow [F]_{C\leftarrow B}=\begin{pmatrix}0&1\\2&1\\2&0\end{pmatrix}.
+\]
+\pit 不要先写一般 $(x,y)$，也不要误算 Gram-Matrix。
+\end{taskbox}
+
+\begin{taskbox}{Matrix 尺寸: 输出 $\times$ 输入}
+\src{24S MC13; 25W MC13}\frage $F:P_3\to\R$ 或 $P_1\to\R$ 的 Darstellungsmatrix 多大？\\
+\loes $\dim P_3=4$，故 $1\times4$；$\dim P_1=2$，故 $1\times2$。例如
+$p\mapsto\int_{-1}^1p(x)dx$ 给 $(2,0,2/3,0)$。\\
+\quick $F:\R^n\to\R^m\Rightarrow [F]\in\R^{m\times n}$。
+\end{taskbox}
+
+\begin{taskbox}{Basiswechsel: 三个矩阵别混}
+\src{PVK I 4.2; HS21 A22}\frage $C=(c_1,c_2,c_3)$，如何从标准坐标变为 $C$-坐标？\\
+\loes 先组成 $S=(c_1\ c_2\ c_3)$，它满足 $[v]_E=S[v]_C$；所以
+\[
+[v]_C=S^{-1}[v]_E,qquad [F]_C=S^{-1}[F]_E S.
+\]
+\pit “列是新 Basis 在旧 Basis 中的坐标”的矩阵是 $S:C\to E$，反向才是 $S^{-1}$。
+\end{taskbox}
+
+\begin{taskbox}{Rank-Nullität: 看 Spaltenzahl}
+\src{24W MC13}\frage $A\in\R^{3\times4}$ 且 $\rank A=2$，$\dim\ker A=?$\\
+\loes 输入维数是列数 4：
+$\dim\ker A=4-\rank A=2$。同时 $\dim\im A=\rank A=2$。\\
+\pit 不要用行数 3。
+\end{taskbox}
+
+\begin{taskbox}{乘积的 Rang 不必真的乘}
+\src{24S MC7}\frage $A\in\R^{4\times2},B\in\R^{2\times4}$，$\dim\im(AB)$ 上界？\\
+\loes $\rank(AB)\le\min(\rank A,\rank B)\le2$，所以 $\dim\im(AB)\le2$。
+\end{taskbox}
+
+\begin{taskbox}{DGL Dimension: 数状态变量}
+\src{24W MC5; 24S MC8--9}\frage 四阶齐次 DGL、三阶 DGL 加两个独立初值、以及两个二阶加一个一阶未知函数，解空间维数？\\
+\loes 分别为 $4$、$3-2=1$、$2+2+1=5$。\\
+\quick 齐次线性 DGL 的自由常数个数 = 各未知函数最高阶数之和；每个独立初值再减 1。
+\end{taskbox}
+
+\columnbreak
+\section{MC-Schnelltests II: 少算比会算更重要}
+
+\begin{taskbox}{Transpose / Inverse 遇到乘积要倒序}
+\src{24W MC15}\frage 化简 $((AB)^2)^T$。\\
+\loes $(ABAB)^T=B^TA^TB^TA^T=(B^TA^T)^2$。同理
+$(ABC)^{-1}=C^{-1}B^{-1}A^{-1}$。
+\end{taskbox}
+
+\begin{taskbox}{Inverse 的 Eigenwert}
+\src{24W MC16}\frage $Av=\lambda v$ 且 $A$ invertierbar，$A^{-1}$ 的 EW/EV？\\
+\loes $A^{-1}v=\lambda^{-1}v$：EV 不变，EW 取倒数。\\
+\pit “invertierbar 的每个 Eigenraum 都一维”错误；$A=I$ 即反例。
+\end{taskbox}
+
+\begin{taskbox}{W26 MC3: 参数矩阵何时 singular}
+\src{09.02.2026 MC3}\frage
+$A_k$ 的对角元全为 $k+2$、非对角元全为 $1$；给定选项中何时 singular？\\
+\loes $(1,1,1)^T$ 是 EW $k+4$ 的 EV；其正交补上 EW 为 $k+1$（二重）。故
+$\det A_k=(k+4)(k+1)^2$，选项中取 $k=-4$。\\
+\quick 常数行和先试全 $1$ 向量；形如 $aI+bJ$ 可直接读 EW。
+\end{taskbox}
+
+\begin{taskbox}{Diagonalisierbar 的真假蕴含}
+\src{24S MC17; 25W MC20}\loes
+\begin{itemize}
+\item $n$ 个不同 EW $\Rightarrow$ diagonalisierbar；
+\item symmetric $\Rightarrow$ orthogonal diagonalisierbar；
+\item diagonalisierbar 不推出 invertierbar，也不推出 EW 各不相同；
+\item 两矩阵有相同 EW 不推出 $AB=BA$：可能 Eigenbasis 不同。
+\end{itemize}
+\end{taskbox}
+
+\begin{taskbox}{Eigraum: 重根一定检查几何重数}
+\src{25W MC14}\frage Dreiecksmatrix对角为 $2,2,3$，如何快速辨认 $E_2$？\\
+\loes $E_2=\ker(A-2I)$；MC 中可把选项向量代入 $Av=2v$。\\
+\pit Eigenvektor 绝不可能是 $0$；若只得到零向量，计算必错。
+\end{taskbox}
+
+\begin{taskbox}{Skalarprodukt: symmetry 再 positivity}
+\src{24W MC17; 25W MC22}\frage 哪个双线性式是内积？\\
+\loes 先看交叉项系数是否对称，再令 $u=v$ 找非正反例。例如含 $-u_2v_2$ 时取 $u=v=e_2$ 即否。矩阵形式须 $G=G^T>0$。
+\end{taskbox}
+
+\begin{taskbox}{Orthogonalprojektion + 奇偶性}
+\src{25W MC23}\frage 在 $[-1,1]$ 上把 $f=\sin(\pi x)$ 投到 $\spn\{1,x\}$。\\
+\loes $1\perp x$，且 $f$ odd，故 $\langle f,1\rangle=0$；
+\[
+\operatorname{proj}f=\frac{\langle f,x\rangle}{\langle x,x\rangle}x=\frac3\pi x.
+\]
+\quick 对称区间先看 odd/even，可省一半积分。
+\end{taskbox}
+
+\begin{taskbox}{Quadrik: 先看 $\det A$/Definitheit}
+\src{24S MC10; 25W MC10}\frage $q=x_1^2+x_2^2+4x_1x_2=8$ 是什么？\\
+\loes $A=\bigl(\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\bigr)$，$\det A=-3<0$，故 Hyperbel。若 $A>0$ 而右端 $<0$，解集为空。\\
+\quick 二维 $\det A<0\Rightarrow$ indefinit $\Rightarrow$ Hyperbel。
+\end{taskbox}
+
+\begin{taskbox}{Determinante 长乘积拆开}
+\src{25W MC16}\frage 求 $\det(\frac13AA^{-1}B^TAB A^{-1})$。\\
+\loes 只用乘法性、$\det B^T=\det B$、$\det A^{-1}=1/\det A$。若为 $2\times2$，
+$\det(\frac13M)=(\frac13)^2\det M$。\\
+\pit 标量在 $n\times n$ 中贡献 $c^n$，不是 $c$。
+\end{taskbox}
+
+\begin{taskbox}{Parameter-LGS: “无穷多”要两边同时消失}
+\src{24S MC5 / PVK I 1.2}\frage
+$x+y+z=5, x+2y+z=9, x+y+(a^2-5)z=a$ 何时无穷多解？\\
+\loes 相减得 $y=4$ 与 $(a^2-6)z=a-5$。无穷多要求 $a^2-6=0$ 且 $a-5=0$，不可能，故无任何 $a$。\\
+\quick 行化简后要出现 $0=0$ 且至少一个自由变量。
+\end{taskbox}
+
+\columnbreak
+\section{LGS: LR 与 QR}
+
+\begin{taskbox}{W26 Aufgabe 26: LR-Zerlegung + 两次代入}
+\src{09.02.2026 A26}\frage
+$A=\bigl(\begin{smallmatrix}3&-1&2\\6&1&1\\-9&0&-4\end{smallmatrix}\bigr)$。
+(a) 求 $A=LR$。(b) 已知
+$L_0=\bigl(\begin{smallmatrix}1&0&0\\2&1&0\\-1&3&1\end{smallmatrix}\bigr)$、
+$R_0=\bigl(\begin{smallmatrix}1&2&-1\\0&1&3\\0&0&2\end{smallmatrix}\bigr)$，解 $L_0R_0x=(0,3,11)^T$。\\
+\loes 消元乘子直接填入 $L$：
+\[
+Z_2\leftarrow Z_2-2Z_1,\quad Z_3\leftarrow Z_3+3Z_1,
+\quad Z_3\leftarrow Z_3+Z_2,
+\]
+\[
+L=\begin{pmatrix}1&0&0\\2&1&0\\-3&-1&1\end{pmatrix},\quad
+R=\begin{pmatrix}3&-1&2\\0&3&-3\\0&0&-1\end{pmatrix}.
+\]
+(b) 先 $L_0y=b\Rightarrow y=(0,3,2)^T$，再
+$R_0x=y\Rightarrow x=(1,0,1)^T$。\\
+\pit $L$ 中放的是“减去的倍数”本身：$Z_3\leftarrow Z_3-(-3)Z_1$ 对应 $l_{31}=-3$。
+\end{taskbox}
+
+\begin{taskbox}{S25 Aufgabe 26: 给定部分 $Q$ 的 QR}
+\src{22.08.2025 A26}\frage
+$A=\bigl(\begin{smallmatrix}2&10&2\\-2&-1&7\\1&-4&1\end{smallmatrix}\bigr)$，
+$Q=\frac13\bigl(\begin{smallmatrix}2&2&1\\k&1&2\\1&-2&2\end{smallmatrix}\bigr)$。
+求 $k,R$；并解 $QR_0x=b$，其中
+$R_0=\bigl(\begin{smallmatrix}3&12&9\\0&3&-6\\0&0&-3\end{smallmatrix}\bigr)$、$b=(-5,-7,5)^T$。\\
+\loes $q_1^Tq_2=0\Rightarrow(4+k-2)/9=0\Rightarrow k=-2$。
+因 $Q^TQ=I$，
+\[
+R=Q^TA=\begin{pmatrix}3&6&-3\\0&9&3\\0&0&6\end{pmatrix}.
+\]
+解题时左乘 $Q^T$：$R_0x=Q^Tb=(3,-9,-3)^T$，回代得
+$x=(2,-1,1)^T$。\\
+\pit 已知 QR 后不要再解原 LGS；先旋转右端，再解上三角。
+\end{taskbox}
+
+\begin{taskbox}{W25 Aufgabe 26: LR 的完整数字模板}
+\src{12.02.2025 A26}\frage
+$A=\bigl(\begin{smallmatrix}-1&1&2\\3&4&1\\2&2&1\end{smallmatrix}\bigr)$，$b=(3,-2,5)^T$。\\
+\loes
+\[
+L=\begin{pmatrix}1&0&0\\-3&1&0\\-2&4/7&1\end{pmatrix},\quad
+R=\begin{pmatrix}-1&1&2\\0&7&7\\0&0&1\end{pmatrix}.
+\]
+$Ly=b\Rightarrow y=(3,7,7)^T$；$Rx=y\Rightarrow x=(5,-6,7)^T$。\\
+\quick 验算只需快速乘 $LR$ 的第一列和最后一行，能抓住乘子符号错。
+\end{taskbox}
+
+\columnbreak
+\section{Darstellungsmatrix, Basiswechsel, Kern/Bild}
+
+\begin{taskbox}{S25 Aufgabe 27(a--c): 你最需要固定的模板}
+\src{22.08.2025 A27}\frage $P_1$ 的 Basis $B=(1,x)$，
+$\langle p,q\rangle=\int_0^1pq$，
+\[
+L(p)=\binom{\langle p,1\rangle}{\langle p',x-c\rangle}.
+\]
+求 $[L]_{E\leftarrow B}$、$\dim\ker L$，并在 $c=1/2$ 求 $\dim\im L$。\\
+\loes 只代 Basis：
+\[
+L(1)=\binom10,\qquad L(x)=\binom{1/2}{1/2-c},
+\]
+\[
+M=[L]_{E\leftarrow B}=\begin{pmatrix}1&1/2\\0&1/2-c\end{pmatrix}.
+\]
+$\det M=1/2-c$。故
+\[
+\begin{gathered}
+c\ne\tfrac12:\ \dim\ker L=0,\\
+c=\tfrac12:\ \rank M=1,\ \dim\ker L=\dim\im L=1.
+\end{gathered}
+\]
+\pit $\bigl(\langle b_i,b_j\rangle\bigr)$ 是 Gram-Matrix，不是 Abbildungsmatrix。
+\end{taskbox}
+
+\begin{taskbox}{HS22 Aufgabe 21: Basiswechsel的完整链条}
+\src{PVK I 2.2}\frage
+$A=\bigl(\begin{smallmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{smallmatrix}\bigr)$，
+$B=(e_1+2e_2,\,2e_1+3e_2,\,e_1+2e_2+3e_3)$。求 $[f]_B$。\\
+\loes
+\[
+T=(b_1\ b_2\ b_3)=\begin{pmatrix}1&2&1\\2&3&2\\0&0&3\end{pmatrix},\quad
+T^{-1}=\begin{pmatrix}-3&2&-1/3\\2&-1&0\\0&0&1/3\end{pmatrix},
+\]
+\[
+[f]_B=T^{-1}AT=
+\begin{pmatrix}29/3&12&8/3\\-5&-6&-2\\-2/3&-1&1/3\end{pmatrix}.
+\]
+\pit 顺序必须是“先 $T$ 进标准坐标，再 $A$，再 $T^{-1}$ 回新坐标”。
+\end{taskbox}
+
+\begin{taskbox}{W26 Aufgabe 28: Polynom-Basis + Kern}
+\src{09.02.2026 A28}\frage $V=P_2$，
+$B_c=(x^2+x,\,x-2,\,x^2+c)$，$L(p)=p-p(1)x^2$。
+(a) 何时 $B_c$ 不是 Basis？(b) $c=1$ 求 $[L]_{B_1}$；(c) 求 $\ker L$。\\
+\loes 标准坐标列矩阵
+\[
+S_c=\begin{pmatrix}0&-2&c\\1&1&0\\1&0&1\end{pmatrix},\quad
+\det S_c=2-c,
+\]
+故 $c=2$ 时不是 Basis。对 $c=1$，先算
+$L(p_1)=x-x^2$、$L(p_2)=x^2+x-2$、$L(p_3)=1-x^2$，再解 $S_1\alpha=[L(p_i)]_E$：
+\[
+[L]_{B_1}=\begin{pmatrix}3&-1&2\\-2&2&-2\\-4&2&-3\end{pmatrix}.
+\]
+标准 Basis 下 $[L]=\bigl(\begin{smallmatrix}1&0&0\\0&1&0\\-1&-1&0\end{smallmatrix}\bigr)$，所以
+$\ker L=\spn\{x^2\}$；在 $B_1$ 坐标为 $\spn\{(-1,1,2)^T\}$。
+\end{taskbox}
+
+\begin{taskbox}{W26 MC10: 两个输入输出何时确定 Matrix}
+\src{09.02.2026 MC10}\frage 已知 $Ax_1=v_1,Ax_2=v_2$，何时唯一确定 $A\in\R^{2\times2}$？\\
+\loes 核心条件是 $x_1,x_2$ 构成 Basis。题目选项给 $v_1,v_2$ LI：这会强迫
+$x_1,x_2$ LI（否则其像也依赖），故足以唯一确定 $A$。\\
+\pit 真正进入矩阵列的是输入 Basis 的像；不要把“充分选项”误记成一般定义。
+\end{taskbox}
+
+\columnbreak
+\section{Eigenwert, 参数与 Diagonalisierbarkeit}
+
+\begin{taskbox}{W24 Aufgabe 21: 三角参数矩阵}
+\src{14.02.2024 A21}\frage
+$A_k=\bigl(\begin{smallmatrix}k&1&-1\\0&2&0\\0&3&k+2\end{smallmatrix}\bigr)$。
+求不可逆参数、对应 Kern，并判断何时可对角化。\\
+\loes 三角矩阵直接读
+$\chi=(\lambda-k)(\lambda-2)(\lambda-k-2)$，
+$\det A_k=2k(k+2)$。故
+\[
+\begin{gathered}
+k=0:\ \ker A_0=\spn\{(1,0,0)^T\},\\
+k=-2:\ \ker A_{-2}=\spn\{(1,0,-2)^T\}.
+\end{gathered}
+\]
+三个 EW 相撞仅在 $k=0$ 或 $k=2$。两者重复 EW 的 Eigenspace 均仅一维，故
+\[
+A_k\text{ diagonalisierbar}\iff k\notin\{0,2\}.
+\]
+\pit “不可逆参数”$\{0,-2\}$ 与“不可对角化参数”$\{0,2\}$ 不同。
+\end{taskbox}
+
+\begin{taskbox}{S25 Aufgabe 27(d--e): Eigenvektor 接到 DGL}
+\src{22.08.2025 A27}\frage
+$A_\alpha=\bigl(\begin{smallmatrix}4&\alpha\\1&4\end{smallmatrix}\bigr)$。
+当 $\alpha=3$ 解 $Y'=AY$；何时在 $\R$ 上可对角化？\\
+\loes $\lambda=4\pm\sqrt\alpha$。当 $\alpha=3$：
+\[
+v_-=\binom{-\sqrt3}{1},\quad v_+=\binom{\sqrt3}{1},
+\]
+\[
+Y(t)=C_1e^{(4-\sqrt3)t}v_-+C_2e^{(4+\sqrt3)t}v_+.
+\]
+$\alpha>0$ 有两个不同实 EW；$\alpha=0$ 时几何重数 1；$\alpha<0$ 无实 EW。因此
+$A_\alpha$ 在 $\R$ 上可对角化 $\iff\alpha>0$。\\
+\pit 求 EV 得到 $(0,0)$ 必错；令一个自由变量等于 1。
+\end{taskbox}
+
+\begin{taskbox}{W25 Aufgabe 27: 二阶 DGL 的参数判别}
+\src{12.02.2025 A27}\frage $y''=\beta y'+\alpha y$。转一阶系统并判断不可对角化条件。\\
+\loes 令 $Y=(y,y')^T$：
+\[
+Y'=\begin{pmatrix}0&1\\\alpha&\beta\end{pmatrix}Y,\quad
+\chi(\lambda)=\lambda^2-\beta\lambda-\alpha,\quad
+\Delta=\beta^2+4\alpha.
+\]
+若 $\Delta\ne0$，两个不同（在 $\C$）EW；若 $\Delta=0$，该 companion matrix 只有一维 Eigenspace，故不可对角化。\\
+当 $\alpha=4,\beta=1$，
+$\lambda_{1,2}=(1\pm\sqrt{17})/2$，可取 $v_i=(1,\lambda_i)^T$，
+$y=C_1e^{\lambda_1t}+C_2e^{\lambda_2t}$。
+\end{taskbox}
+
+\begin{taskbox}{W26 Aufgabe 27(b--e): symmetric 一步到 Hauptachsen}
+\src{09.02.2026 A27}\frage
+$B=\bigl(\begin{smallmatrix}3&4\\4&-3\end{smallmatrix}\bigr)$。判断 Definitheit，求 $P^TBP=D$。\\
+\loes $\chi=\lambda^2-25$，EW 为 $5,-5$，故 indefinit。
+\[
+P=\frac1{\sqrt5}\begin{pmatrix}2&1\\1&-2\end{pmatrix},\quad
+D=\diag(5,-5).
+\]
+列向量是对应 EW 的单位 EV，次序必须与 $D$ 一致。
+\end{taskbox}
+
+\columnbreak
+\section{Matrixrechnung 与 Determinante}
+
+\begin{taskbox}{S25 Aufgabe 28(a--c): Cayley-Hamilton 暗示}
+\src{22.08.2025 A28}\frage
+$A=\bigl(\begin{smallmatrix}1&2&0\\1&-1&1\\0&1&0\end{smallmatrix}\bigr)$，且
+$A^3-4A+I=0$。求特征多项式、$A^{-1}$，解 $Ax=(1,2,3)^T$。\\
+\loes 展开得
+$p_A(\lambda)=-\lambda^3+4\lambda-1$。把提示右乘 $A^{-1}$：
+\[
+A^2-4I+A^{-1}=0\Rightarrow A^{-1}=4I-A^2
+=\begin{pmatrix}1&0&-2\\0&0&1\\-1&1&3\end{pmatrix}.
+\]
+于是直接复用上一问：
+$x=A^{-1}b=(-5,3,10)^T$。\\
+\pit 不要重新解 LGS；你的原卷正是在重抄右端时把 3 写成 2。
+\end{taskbox}
+
+\begin{taskbox}{W26 MC9: scalar 对 determinant 的维数效应}
+\src{09.02.2026 MC9}\frage
+$A,B,C\in\R^{3\times3}$，$\det A=2,\det B=3,\det C=5$，求
+$\det(\frac12AA^TB^{-1}A^2C)$。\\
+\loes 标量作用于 $3\times3$ 整个矩阵，故贡献 $(1/2)^3$：
+\[
+\det M=\frac1{8}\frac{(\det A)^4\det C}{\det B}
+=\frac18\frac{16\cdot5}{3}=\frac{10}{3}.
+\]
+\end{taskbox}
+
+\begin{taskbox}{FS21 MC4: 5x5 Blocksatz}
+\src{PVK I 3.3}\frage
+\[
+A=\begin{pmatrix}
+0&1&4&0&0\\-1&0&3&0&0\\0&0&2&0&0\\
+0&0&0&1&-1\\0&0&0&1&4
+\end{pmatrix}.
+\]
+\loes $A=\diag(B,C)$，故 $\det A=\det B\det C$。
+上块沿第三行：$\det B=2\det\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)=2$；
+$\det C=5$。故 $\det A=10$。
+\end{taskbox}
+
+\begin{taskbox}{FS24 MC6: 用列变换还原已知 determinant}
+\src{PVK I 3.2}\frage 已知
+\[
+\det\begin{pmatrix}3&d&a+2d\\3&e&b+2e\\15&5f&5c+10f\end{pmatrix}=60,
+\]
+求 $\det\bigl(\begin{smallmatrix}a&b&c\\d&e&f\\1&1&1\end{smallmatrix}\bigr)$。\\
+\loes 对已知矩阵做 $C_3\leftarrow C_3-2C_2$，再提出行/列公因子并转置、换行。总缩放因子为 $-15$，故目标 determinant 为 $60/(-15)=-4$。\\
+\quick 只记录每一步对 det 的影响：加倍数不变；交换变号；提 $c$ 乘 $c$。
+\end{taskbox}
+
+\begin{taskbox}{Matrix polynomial 直接求 inverse}
+\src{旧题 / Augabensammlung}\frage $A^2-A-I=0$，求 $A^{-1}$。\\
+\loes $A(A-I)=I$，故 $A^{-1}=A-I$。一般若 $p(A)=0$ 且常数项非零，把含 $A$ 的部分因式分解成 $A\cdot q(A)$。
+\end{taskbox}
+
+\begin{taskbox}{Potenz / Bild-Kern 的稳定性}
+\src{Anhang SC}\frage 若 $A^k=0$，能推出什么？\\
+\loes 所有 EW 都是 0；但不必 $A=0$，也不必 $\im A=0$。且
+$\im A^{m+1}\subseteq\im A^m$、$\ker A^m\subseteq\ker A^{m+1}$。Jordan nilpotent block 是标准反例。
+\end{taskbox}
+
+\columnbreak
+\section{Skalarprodukt, Gram-Schmidt, Projektion}
+
+\begin{taskbox}{W24 Aufgabe 22: 离散 Skalarprodukt 上的投影}
+\src{14.02.2024 A22}\frage 在 $P_2$ 上
+$\langle p,q\rangle=p(-1)q(-1)+p(0)q(0)+p(1)q(1)$。
+$p=-1-x+2x^2$、$q=x+x^2$，把
+$r=5+5x+10x^2$ 投到 $U=\spn\{p,q\}$，并求 $(-3+5x^2)^\perp$。\\
+\loes 先验 $\langle p,q\rangle=0$，所以无需 GS：
+\[
+\langle r,p\rangle=15,\ \|p\|^2=5;\qquad
+\langle r,q\rangle=40,\ \|q\|^2=4,
+\]
+\[
+\operatorname{proj}_U r=3p+10q=-3+7x+16x^2.
+\]
+令 $s=a+bx+cx^2$，$\langle s,-3+5x^2\rangle=0\iff a+4c=0$，故
+\[
+(-3+5x^2)^\perp=\{a+bx-\tfrac14ax^2:a,b\in\R\}.
+\]
+\end{taskbox}
+
+\begin{taskbox}{W26 MC6: 加权 Skalarprodukt 的投影}
+\src{09.02.2026 MC6}\frage
+$\langle u,v\rangle=u_1v_1+2u_2v_2$，$a=(-1,5)^T,b=(2,-1)^T$，求
+$\operatorname{proj}_b a$。\\
+\loes 公式不变、内积要换：
+\[
+\langle a,b\rangle=-12,\quad \langle b,b\rangle=6,\quad
+\operatorname{proj}_b a=\frac{-12}{6}b=(-4,2)^T.
+\]
+\pit 不能偷偷改回标准点积；分母是 $\langle b,b\rangle$。
+\end{taskbox}
+
+\begin{taskbox}{FS14 Aufgabe 3: Gram-Schmidt 数字模板}
+\src{PVK II 7.2}\frage
+$v_1=(1,1,1)^T,v_2=(1,2,3)^T,v_3=(1,4,9)^T$，按此顺序求 ONB。\\
+\loes
+\[
+e_1=\frac1{\sqrt3}(1,1,1)^T,
+\quad u_2=v_2-\langle v_2,e_1\rangle e_1=(-1,0,1)^T,
+\]
+\[
+e_2=\frac1{\sqrt2}(-1,0,1)^T,
+\quad u_3=v_3-\langle v_3,e_1\rangle e_1-\langle v_3,e_2\rangle e_2=(1,-2,1)^T,
+\]
+\[
+e_3=\frac1{\sqrt6}(1,-2,1)^T.
+\]
+\pit 每一步都投到已经得到的 $e_1,\ldots,e_{j-1}$；不要把尚未正交的原向量直接拿来减。
+\end{taskbox}
+
+\begin{taskbox}{Polynomraum 的 Gram-Schmidt}
+\src{HS24 A23 / Anhang}\frage $P_2$ 上
+$\langle p,q\rangle=\int_{-1}^1pq$，从 $(1,x,x^2)$ 求 ONB，并投影 $3x^2$ 到 $\spn\{1,x\}$。\\
+\loes 奇偶性使 $1\perp x$、$x\perp x^2$。
+\[
+e_1=1/\sqrt2,\quad e_2=\sqrt{3/2}\,x,\quad
+u_3=x^2-\frac{\langle x^2,1\rangle}{\langle1,1\rangle}=x^2-\tfrac13,
+\]
+$\|u_3\|^2=8/45$，故
+$e_3=\frac{3\sqrt5}{2\sqrt2}(x^2-\frac13)$。
+投影中 $x$ 项为 0，常数项为
+$\frac{\langle3x^2,1\rangle}{\langle1,1\rangle}=1$，所以结果为 $1$。
+\end{taskbox}
+
+\begin{taskbox}{$U^\perp$ 与整空间 ONB}
+\src{Anhang A5}\frage $U=\spn\{(1,0,1,0)^T,(2,2,2,1)^T\}\subset\R^4$，求 $U^\perp$ 与 ONB。\\
+\loes 解 $x\cdot u_1=x\cdot u_2=0$：
+$U^\perp=\spn\{(1,0,-1,0)^T,(0,1,0,-2)^T\}$。
+先分别对 $U$、$U^\perp$ 做 GS，合并即可得 $\R^4$ 的 ONB。\\
+\quick 若只求投影到 $U$，可用 ONB $e_i$：$P_Ux=\sum\langle x,e_i\rangle e_i$；若求到 $U^\perp$，用 $x-P_Ux$。
+\end{taskbox}
+
+\columnbreak
+\section{Quadratische Formen 与 Hauptachsen}
+
+\begin{taskbox}{W26 Aufgabe 27: Hyperbel 的完整链条}
+\src{09.02.2026 A27}\frage $Q=x_1^2+6x_1x_2+x_2^2$；另给
+$B=\bigl(\begin{smallmatrix}3&4\\4&-3\end{smallmatrix}\bigr)$，将 $x^TBx=48$ 化主轴并描述图形。\\
+\loes $Q=x^TAx$ 中交叉项平分：
+$A=\bigl(\begin{smallmatrix}1&3\\3&1\end{smallmatrix}\bigr)$。
+对 $B$，
+\[
+P=\frac1{\sqrt5}\begin{pmatrix}2&1\\1&-2\end{pmatrix},\quad
+P^TBP=\diag(5,-5).
+\]
+令 $x=Py$：$5y_1^2-5y_2^2=48$，即
+\[
+\frac{y_1^2}{48/5}-\frac{y_2^2}{48/5}=1.
+\]
+Scheitel 距原点 $\sqrt{48/5}$；渐近线在 $y$ 坐标为 $y_2=\pm y_1$。主轴方向就是 $P$ 的列。
+\end{taskbox}
+
+\begin{taskbox}{W25 Aufgabe 28: Ellipse, 极值与轴长}
+\src{12.02.2025 A28}\frage $Q(x,y)=13x^2-8xy+7y^2$，求 Hauptachsen、单位圆上 max/min、$Q=45$ 的轴长。\\
+\loes
+\[
+B=\begin{pmatrix}13&-4\\-4&7\end{pmatrix},\quad
+\lambda_1=15,\ \lambda_2=5,
+\]
+\[
+T=\frac1{\sqrt5}\begin{pmatrix}-2&1\\1&2\end{pmatrix},\quad
+T^TBT=\diag(15,5).
+\]
+$\|v\|=1$ 时 Rayleigh 商给
+$\max Q=15$、$\min Q=5$。
+$15y_1^2+5y_2^2=45$，半轴长
+$\sqrt{45/15}=\sqrt3$ 与 $\sqrt{45/5}=3$。\\
+\pit 大 EW 对应短半轴，小 EW 对应长半轴。
+\end{taskbox}
+
+\begin{taskbox}{带线性项的 Quadrik: 先旋转再平移}
+\src{Anhang Quadratische Form A3}\frage
+$q(x)=2x_1^2+4x_1x_2+5x_2^2$，且
+$q(x)+(12,24)x=0$。化 Normalform。\\
+\loes $A=\bigl(\begin{smallmatrix}2&2\\2&5\end{smallmatrix}\bigr)$，EW 为 $1,6$；取
+$T=\frac1{\sqrt5}\bigl(\begin{smallmatrix}2&1\\-1&2\end{smallmatrix}\bigr)$，令 $x=Ty$。则
+\[
+y_1^2+6y_2^2+\frac{60}{\sqrt5}y_2=0.
+\]
+配方：$y_1^2+6(y_2+\sqrt5)^2=30$。再令
+$z_2=y_2+\sqrt5$：
+\[
+\frac{z_1^2}{30}+\frac{z_2^2}{5}=1.
+\]
+\pit 旋转后线性项也要乘 $T^Ta$，不能只对二次项变换。
+\end{taskbox}
+
+\begin{taskbox}{主轴不相交判别}
+\src{Anhang 3D Quadrik}\frage $q=x_1^2+8x_1x_2+x_2^2+3x_3^2=4$，哪条 Hauptachse 不与曲面相交？\\
+\loes 主轴特征值为 $9,-7,3$。在某主轴上只有 $\lambda t^2=4$；当 $\lambda<0$ 无实解。因此 EW $-7$ 的主轴不相交。
+\end{taskbox}
+
+\columnbreak
+\section{Extrema 与 Kleinste Quadrate}
+
+\begin{taskbox}{S25 Aufgabe 28(d--e): 梯度 + Hessian}
+\src{22.08.2025 A28}\frage
+$f(x,y)=x^3-\beta xy+ay^2$。
+(d) $\beta=3$ 求临界点；(e) $\beta=4$ 时，何时
+$P=(8/(3a),16/(3a^2))$ 是局部最小？\\
+\loes $\beta=3$：
+\[
+f_x=3x^2-3y=0\Rightarrow y=x^2,\quad
+f_y=-3x+2ay=0,
+\]
+故 $(0,0)$，以及 $a\ne0$ 时
+$(3/(2a),9/(4a^2))$。\\
+$\beta=4$：
+\[
+H_f=\begin{pmatrix}6x&-4\\-4&2a\end{pmatrix},\quad
+H_f(P)=\begin{pmatrix}16/a&-4\\-4&2a\end{pmatrix}.
+\]
+$\det H_f(P)=16>0$，局部最小还需首主子式 $16/a>0$，故 $a>0$。\\
+\pit 这里是 $\partial^2f/\partial x_i\partial x_j$，不是 $(df)^2/d^2x$。
+\end{taskbox}
+
+\begin{taskbox}{FS19: Ausgleichsgerade}
+\src{PVK II 9.0}\frage 对点 $(1,6),(2,5),(3,7),(4,10)$ 求最小二乘直线 $y=a+bx$。\\
+\loes
+\[
+M=\begin{pmatrix}1&1\\1&2\\1&3\\1&4\end{pmatrix},\quad
+y=\begin{pmatrix}6\\5\\7\\10\end{pmatrix},\quad
+M^TM\binom ab=M^Ty.
+\]
+即
+$\bigl(\begin{smallmatrix}4&10\\10&30\end{smallmatrix}\bigr)(a,b)^T=(28,77)^T$，解得
+$a=7/2,b=7/5$。
+\end{taskbox}
+
+\begin{taskbox}{FS21 Aufgabe 21: Normalgleichung与 Residuum}
+\src{PVK II 9.1}\frage
+$-x_1+x_2=1, -2x_1=2, x_1+x_2=3$。
+写 Normalgleichungen，并对 $\hat x=(-1/3,2)^T$ 求 $\|r\|$。\\
+\loes
+$A=\bigl(\begin{smallmatrix}-1&1\\-2&0\\1&1\end{smallmatrix}\bigr)$，$b=(1,2,3)^T$。
+\[
+A^TA\hat x=A^Tb,\qquad
+A^TA=\begin{pmatrix}6&0\\0&2\end{pmatrix},\quad A^Tb=\binom{-2}{4}.
+\]
+$\hat x=(-1/3,2)$ 正是最小二乘解。
+$r=A\hat x-b=(4/3,-4/3,-4/3)^T$，故 $\|r\|=4/\sqrt3$。
+\end{taskbox}
+
+\begin{taskbox}{FS16: 两参数 Modell}
+\src{PVK II 9.2}\frage $T(x,y)=Ax+By$，数据
+$x=(2,0,1,1,1)$、$y=(-2,2,-1,1,-1)$、$T=(4,-2,-3,-1,1)$。\\
+\loes 设计矩阵 $M=(x\ y)$。只需累加内积：
+\[
+M^TM=\begin{pmatrix}7&-5\\-5&11\end{pmatrix},\quad
+M^Tt=\binom5{-11}.
+\]
+解得 $A=0,B=-1$。因 $\det(M^TM)=52\ne0$，最小二乘解唯一。\\
+\quick 唯一性看 $M$ 是否满列秩，而不是原超定方程是否有精确解。
+\end{taskbox}
+
+\begin{taskbox}{二次回归: 先搭设计矩阵}
+\src{Anhang Kleinste Quadrate}\frage 对点 $(-1,0),(0,1),(1,3),(2,4)$ 拟合 $f(x)=ax^2+bx+c$。\\
+\loes 每一行是 $(x_i^2,x_i,1)$：
+\[
+M=\begin{pmatrix}1&-1&1\\0&0&1\\1&1&1\\4&2&1\end{pmatrix},\quad
+(M^TM)\theta=M^Ty.
+\]
+化简得 $a=0,b=7/5,c=13/10$。\\
+\pit 列顺序必须与参数向量 $(a,b,c)^T$ 一致。
+\end{taskbox}
+
+\columnbreak
+\section{DGL I: Operator 与高阶转一阶}
+
+\begin{taskbox}{W24 Aufgabe 23: Polynom-Operator + DGL}
+\src{14.02.2024 A23}\frage $V=P_3$，$G(f)=xf''+2f'+2f$。
+求 $[G]_B$，解 $G(f)=1+3x+x^2$；并解 $y''-4y'-5y=0$。\\
+\loes 对 $B=(1,x,x^2,x^3)$：
+\[
+G(1)=2,\ G(x)=2+2x,\ G(x^2)=6x+2x^2,\ G(x^3)=12x^2+2x^3,
+\]
+\[
+[G]_B=\begin{pmatrix}2&2&0&0\\0&2&6&0\\0&0&2&12\\0&0&0&2\end{pmatrix}.
+\]
+由 $G((1+x^2)/2)=1+3x+x^2$，一组解为 $f=(1+x^2)/2$。\\
+令 $Y=(y,y')^T$：
+$Y'=\bigl(\begin{smallmatrix}0&1\\5&4\end{smallmatrix}\bigr)Y$，EW $5,-1$，故
+$y=C e^{5x}+D e^{-x}$。
+\end{taskbox}
+
+\begin{taskbox}{HS23: 二阶 DGL 的齐次与非齐次系统}
+\src{PVK II 10.3}\frage
+$y''-y'-6y=0$。(a) 转一阶；(b) 解 $Y(0)=(1,1)^T$；(c) 解 $Y'=AY+(6,0)^T$。\\
+\loes 取 $Y=(y,y')^T$：
+$A=\bigl(\begin{smallmatrix}0&1\\6&1\end{smallmatrix}\bigr)$，EW $3,-2$，EV 可取 $(1,3)^T,(1,-2)^T$。
+\[
+Y_h=C_1e^{3x}\binom13+C_2e^{-2x}\binom1{-2}.
+\]
+$Y(0)=(1,1)$ 给 $C_1=3/5,C_2=2/5$。非齐次取常向量 $Y_p$，解
+$AY_p+(6,0)^T=0\Rightarrow Y_p=(1,-6)^T$，故 $Y=Y_h+Y_p$。
+\end{taskbox}
+
+\begin{taskbox}{W26 MC8: 先用 $Y(0)$ 解系数}
+\src{09.02.2026 MC8}\frage
+$Y'=AY,\ A=\bigl(\begin{smallmatrix}0&-1\\2&3\end{smallmatrix}\bigr)$，
+$Y(0)=(1,0)^T$。\\
+\loes EW 为 $1,2$；代入初值得
+\[
+Y(t)=\binom{2e^t-e^{2t}}{-2e^t+2e^{2t}}.
+\]
+\quick 选择题先代 $t=0$ 排除不满足初值者，再检查 $Y'(0)=AY(0)$。
+\end{taskbox}
+
+\begin{taskbox}{Inhomogene Lösung: 特解不是解空间}
+\src{Anhang SC20}\frage $S_h$ 为齐次解集，$S_f$ 为真正非齐次线性 DGL 的解集，交集如何？\\
+\loes $S_f=Y_p+S_h$ 是 affine Menge，不含零函数；因此 $S_f\cap S_h=\varnothing$。两个非齐次解之差属于 $S_h$。
+\end{taskbox}
+
+\begin{taskbox}{Operator 的 Darstellungsmatrix 仍然按列做}
+\src{Anhang A22}\frage $V=\spn\{1,e^x,e^{-x}\}$，$F(f)=f'-1$ 是否线性？\\
+\loes $F(0)=-1\ne0$，所以不线性，不能谈线性 Darstellungsmatrix。\\
+\pit 先做 $F(0)$ 测试，再开始列矩阵；旧题官方曾在这里设置错误/陷阱。
+\end{taskbox}
+
+\columnbreak
+\section{DGL II: 参数、复根与稳定性}
+
+\begin{taskbox}{S24 Aufgabe 28: 2x2 系统}
+\src{05.08.2024 A28}\frage
+$y_1'=3y_1+y_2, y_2'=2y_1+4y_2$，求一般解。\\
+\loes $A=\bigl(\begin{smallmatrix}3&1\\2&4\end{smallmatrix}\bigr)$，
+$\chi=\lambda^2-7\lambda+10$，EW $5,2$；EV 可取 $(1,2)^T,(-1,1)^T$。
+\[
+Y(t)=C_1e^{5t}\binom12+C_2e^{2t}\binom{-1}1.
+\]
+\quick 稳定性只看 EW 实部：这里都正，除零解外向前时间发散。
+\end{taskbox}
+
+\begin{taskbox}{复 EW 转实解}
+\src{Anhang DGL 23}\frage 若实矩阵有 $\lambda=\alpha+i\beta$、$v=u+iw$，如何写两组实解？\\
+\loes
+\[
+Y_1=e^{\alpha t}(u\cos\beta t-w\sin\beta t),\quad
+Y_2=e^{\alpha t}(u\sin\beta t+w\cos\beta t).
+\]
+\quick $\alpha<0$ 衰减螺旋，$\alpha=0$ 周期/中心，$\alpha>0$ 发散螺旋。
+\end{taskbox}
+
+\begin{taskbox}{W26 MC24: Langzeitverhalten}
+\src{09.02.2026 MC24}\frage 系统 $Y'=AY$ 的 EW 为纯虚共轭且可对角化，非零解长期行为？\\
+\loes 实部为 0，解由 $\sin/\cos$ 组成，范数有界且周期运动；不会收敛原点，也不会无界增长。
+\end{taskbox}
+
+\begin{taskbox}{三阶系统中的一个实根和共轭复根}
+\src{Anhang DGL}\frage $A$ 的 EW 为 $2,\,2\pm2i$，如何组织一般实解？\\
+\loes 对实根写 $C_1e^{2t}v_1$；对 $2+2i$ 的 $v=u+iw$ 写
+\[
+e^{2t}\{C_2(u\cos2t-w\sin2t)+C_3(u\sin2t+w\cos2t)\}.
+\]
+三个实常数对应三维解空间。
+\end{taskbox}
+
+\begin{taskbox}{重复 EW: 不能只数不同根}
+\src{W25 A27; Anhang}\frage companion matrix 出现判别式 $\Delta=0$。\\
+\loes 重根 $\lambda$ 的 algebraische Vielfachheit 为 2，但必须算
+$\dim\ker(A-\lambda I)$。若仅 1，则缺一个 EV，需要 Jordan/广义特征向量，不能写两份相同 $e^{\lambda t}v$。
+\end{taskbox}
+
+\begin{taskbox}{初值最快是解常数，不重解方程}
+\src{多套 A23/A28}\frage 已得 $Y(t)=\sum C_ie^{\lambda_it}v_i$，给 $Y(0)=y_0$。\\
+\loes 直接令 $t=0$：$(v_1\cdots v_n)C=y_0$。若 $T=(v_i)$ 已在对角化中算过，则 $C=T^{-1}y_0$。\\
+\pit 初值方程只解一次；不要重新求 EW/EV。
+\end{taskbox}
+
+\begin{taskbox}{二阶系统的状态维数}
+\src{24S MC9; Anhang}\frage
+$y''=-2y'+z'$、$z''=-6y+3z$，转一阶要几维？\\
+\loes 状态可取 $(y,y',z,z')$，所以 4 维。若另有一阶未知函数，再加 1。状态顺序任意，但必须使每个分量的一阶导能由状态线性表示。
+\end{taskbox}
+
+\columnbreak
+\section{Offene Aufgaben: Unterräume, Bild/Kern, Projektionen}
+
+\begin{taskbox}{PVK I 4.3: Inklusion, Dimension, ONB}
+\src{FS15 A2}\frage
+$U=\{x\in\R^4:x_1=x_2=x_3\}$，
+$V=\{x:x_1-2x_2+x_3=0\}$。
+证 $U\subset V$，求维数、$U$ 的 ONB，并补成 $V$ 的 Basis。\\
+\loes
+$U=\spn\{(1,1,1,0)^T,(0,0,0,1)^T\}$，故 $\dim U=2$；$V$ 是一个非零齐次方程的 Kern，故 $\dim V=3$。代入 $(a,a,a,b)$ 得 $a-2a+a=0$，所以 $U\subset V$。
+\[
+e_1=\frac1{\sqrt3}(1,1,1,0)^T,\quad e_2=(0,0,0,1)^T.
+\]
+补一个 $V\setminus U$ 向量，例如 $(2,1,0,0)^T$，即得 $V$ 的 Basis。
+\end{taskbox}
+
+\begin{taskbox}{Anhang: $U+V$、$U\cap V$ 的维数}
+\src{Offene Aufgabe 5}\frage 若 $V\subset U\subset\R^4$，$\dim U=3$、$\dim V=2$，求 $\dim(U\cap V)$、$\dim(U+V)$。\\
+\loes 因 $V\subset U$，$U\cap V=V$、$U+V=U$，故分别为 $2,3$。一般公式
+\[
+\dim(U+V)=\dim U+\dim V-\dim(U\cap V).
+\]
+\end{taskbox}
+
+\begin{taskbox}{参数 Matrix 的 Bild/Kern 分情况}
+\src{FS18 A21 / PVK I 2.3}\frage
+$A(a)=\bigl(\begin{smallmatrix}1&0&0&2\\0&1&0&0\\-1&0&1&0\\a&1&0&1\end{smallmatrix}\bigr)$，何时 singular？\\
+\loes 先用消元或展开得到 $\det A=1-2a$，故 $a=1/2$ singular。此类题之后必须按参数分支继续求 Kern/Bild；不要把在一般参数下做的除法带入使 pivot 为 0 的特殊值。
+\end{taskbox}
+
+\begin{taskbox}{由 Kern 构造 Matrix}
+\src{Anhang Offene Aufgabe}\frage 给 $U\subset\R^4$，要求矩阵 $A$ 满足 $\ker A=U$。\\
+\loes 若 $U$ 由齐次方程 $r_1x=0,\ldots,r_kx=0$ 描述，就把 $r_i^T$ 作为 $A$ 的行。若只给了 Basis，先求 $U^\perp$ 的 Basis，再把这些法向量作为行。\\
+\quick $\ker A=(\operatorname{row}A)^\perp$。
+\end{taskbox}
+
+\begin{taskbox}{由 Bild 构造 Matrix}
+\src{Anhang Offene Aufgabe}\frage 要求 $\im B=U$。\\
+\loes 把 $U$ 的一组 Basis 作为 $B$ 的 pivot 列；其余列可取 0 或这些列的线性组合。只需保证列空间恰好是 $U$。
+\end{taskbox}
+
+\begin{taskbox}{Projektion 的 EW、Kern、Bild}
+\src{Augabensammlung SC}\frage $P$ 是到 $U$ 的正交投影。\\
+\loes $P^2=P$，故 EW 只可能 $0,1$；
+$\im P=U$、$\ker P=U^\perp$。若 $\dim U=k$、空间维数 $n$，则
+$\dim E_1=k$、$\dim E_0=n-k$，且 $P=P^T$。
+\end{taskbox}
+
+\begin{taskbox}{几何 Abbildung: 看列向量和 $A^TA$}
+\src{PVK II 5.1; Augabensammlung}\frage 如何快速判断 Spiegelung/Rotation/Projektion？\\
+\loes
+\begin{itemize}
+\item $A^TA=I$：长度角度保持，orthogonal；$\det A=1$ 为 Rotation，$\det A=-1$ 含 Spiegelung；
+\item $A^2=A$ 且 $A=A^T$：Orthogonalprojektion；
+\item 第 $i$ 列是 $F(e_i)$，据此看坐标轴怎样被送走。
+\end{itemize}
+\end{taskbox}
+
+\end{document}

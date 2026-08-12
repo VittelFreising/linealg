@@ -1,0 +1,432 @@
+                                                            Lineare Algebra I/II
+                                                        Prof. Norbert Hungerbühler
+                                                                    5. August 2024
+
+
+                           D–MAVT/MATL
+
+           Prüfung Lineare Algebra I/II
+                  401-0171-00L/401-0172-00L
+
+
+
+Nachname              Vorname                          Legi-Nr.
+
+
+
+
+XX XX
+                                                       XX-000-000
+                                                       Prüfungs-Nr.
+
+                                                       000
+
+
+
+
+           Bitte noch nicht umblättern!
+             Beachten Sie die Hinweise auf dem Antwortheft.
+
+
+
+
+                                                                       Seite 1 von 13
+                                                                        Lineare Algebra I/II
+                                                                    Prof. Norbert Hungerbühler
+                                                                                5. August 2024
+
+
+                                          Aufgabe 1
+Single Choice-Aufgaben
+                                                                                  
+                                                                          1 2 0
+                                                                        1 1 1 ∈ R3×3 ?
+1.MC1 [1 Punkt] Welche der folgenden Matrizen ist die Inverse von A = 3       
+
+                                                                          2 0 3
+                               
+        1/3 −2/3 2/9
+  (A) −1/9 1/3 −1/9.
+                    
+
+        −2/9 4/9 −1/9
+                           
+         1  −2 2/3
+  (B) −1/3 0   1 .
+      
+
+        −2   2 −1/3
+                           
+         1   −2 2/3
+  (C) −1/3 1 −1/3.
+                    
+
+        −2/3 4/3 −1/3
+
+
+1.MC2 [1 Punkt] Welche der folgenden Mengen von R3 ist kein Untervektorraum?
+
+  (A) {s(1, 0, 0) + t(0, 0, 1) : s, t ∈ R}.
+  (B) {(x, y, z) ∈ R3 : 3x + 5y + z = 0}.
+  (C) {(x, y, xy) : x, y ∈ R}.
+
+
+
+1.MC3 [1 Punkt] Welche Aussage gilt im Allgemeinen?
+
+  (A) Eigenvektoren zu verschiedenen Eigenwerten sind orthogonal zu einander.
+  (B) Jede diagonalisierbare Matrix ist invertierbar.
+  (C) Die Inverse einer symmetrischen invertierbaren Matrix ist symmetrisch.
+
+
+
+1.MC4 [1 Punkt] Seien A ∈ R4×3 , B ∈ R3×3 . Welcher der folgenden Ausdrücke ist sinnvoll?
+
+  (A) B T A.
+  (B) BAT .
+  (C) A + B.
+
+
+
+
+Prüfungs-Nr.: 000                        XX-XX-XX-000-000                       Seite 2 von 13
+                                                                          Lineare Algebra I/II
+                                                                      Prof. Norbert Hungerbühler
+                                                                                  5. August 2024
+
+
+1.MC5 [1 Punkt] Für welchen Wert von a besitzt das folgende lineare Gleichungssystem unendlich
+  viele Lösungen?               
+                                 x + y + z = 5
+                                 
+                                 
+
+                                 
+                                   x + 2y + z = 9
+                                   x + y + (a2 − 5)z = a
+                                 
+                                 
+
+
+  (A) Das lineare Gleichungssystem hat für keinen Wert von a unendlich viele Lösungen.
+           √
+  (B) a = 6.
+            √
+  (C) a 6= ± 6.
+                                                                            
+                              3 d     a + 2d                        a b c
+1.MC6 [1 Punkt] Falls det  3 e       b + 2e  = 60. Dann ist det d e f  = ...
+                                                                
+
+                             15 5f 5c + 10f                         1 1 1
+  Hinweis: Verwenden Sie die Eigenschaften der Determinante, um die eine Matrix in die andere
+  umzuformen.
+
+  (A) −4.
+  (B) 4.
+  (C) −1.
+
+
+
+
+1.MC7 [1 Punkt] Sei A ∈ R4×2 und B ∈ R2×4 . Welche Aussage ist korrekt?
+
+  (A) Die Dimension des Bildes von AB ist höchstens 2.
+  (B) Falls der Kern von BA nur aus dem Nullvektor besteht, so gilt es auch für den Kern von B.
+  (C) Falls A den Rang 2 hat, so hat auch BA den Rang 2.
+
+1.MC8 [1 Punkt] Gegeben sei die folgende lineare Differentialgleichung:
+
+                                         y 000 − 2y 00 + y 0 = 0.                             (∗)
+
+  Welche Dimension hat der Raum {y : y löst (∗) und y(0) = 1, y 0 (0) = 0}?
+
+  (A) 0.
+  (B) 1.
+  (C) 2.
+
+
+
+
+Prüfungs-Nr.: 000                    XX-XX-XX-000-000                             Seite 3 von 13
+                                                                          Lineare Algebra I/II
+                                                                      Prof. Norbert Hungerbühler
+                                                                                  5. August 2024
+
+
+1.MC9 [1 Punkt] Welche Dimension hat der Lösungsraum des folgenden Differentialgleichungs-
+  systems?                         
+                                       00
+                                   y1 = y1 + y3
+                                   
+                                   
+
+                                   
+                                     y300 = y1
+                                    0
+                                     y2 = y10 + y30 .
+                                   
+
+
+  (A) 2.
+  (B) 3.
+  (C) 5.
+
+
+
+1.MC10 [1 Punkt] Betrachten Sie die quadratische Form q(x1 , x2 ) = x21 + x22 + 4x1 x2 . Der durch
+  q(x1 , x2 ) = 8 gegebene Kegelschnitt ist...
+
+  (A) eine Ellipse.
+  (B) eine Hyperbel.
+  (C) eine Parabel.
+
+
+                                             
+                              3 4 −2
+1.MC11 [1 Punkt] Es sei A = 0 −1 0 . Was sind die Eigenwerte von −A−1 ?
+                                    
+
+                              0 0 1/2
+
+  (A) −1/3, 1, −2.
+  (B) 1/3, 1, −2.
+  (C) −1/3, −1, −2.
+
+
+
+1.MC12 [1 Punkt] Sei V der Vektorraum der Polynome vom Grad ≤ 2. Betrachten Sie die
+  Abbildung f : V → V, p(x) 7→ p(x) − p0 (x) − 2p(0). Welche der folgenden Aussgen stimmt?
+  Hinweis: Betrachten Sie die Darstellungsmatrix von f bezüglich der Basis {1, x, x2 }.
+
+  (A) f ist keine lineare Abbildung.
+  (B) Die Eigenwerte von f sind 1 und −1.
+  (C) Die Inverse Abbildung von f bildet x2 zu x2 + 2x − 1.
+
+
+
+
+Prüfungs-Nr.: 000                     XX-XX-XX-000-000                             Seite 4 von 13
+                                                                              Lineare Algebra I/II
+                                                                          Prof. Norbert Hungerbühler
+                                                                                      5. August 2024
+
+
+1.MC13 [1 Punkt] Sei V der Vektorraum der Polynome vom Grad ≤ 3. Betracheten Sie die lineare
+  Abbildung f : V → R,                       Z        1
+                                          f : p 7−→        p(x)dx
+                                                      −1
+
+  Die zugehörige Darstellungsmatrix bezüglich der Basen {1, x, x2 , x3 } von V und {1} von R ist . . .
+                     
+  (A) 2 0 2/3 0 .
+        
+  (B) 2 .
+        2
+            
+       0 
+  (C)  .
+         
+      2/3
+        0
+
+                                         
+                          2 2 3
+1.MC14 [1 Punkt] Sei A = 1 2 1
+                         
+                                 . Welcher der folgenden Vektoren ist ein Eigenvektor der
+                          2 −2 1
+  Matrix A?
+
+  (A) (−2, 1, 2)T .
+  (B) (2, 5, 1)T .
+  (C) (−1, 0, 1)T .
+
+
+
+1.MC15 [1 Punkt] Sei f : Rn −→ Rm eine lineare Abbildung mit Darstellungsmatrix A. Welche
+  Aussage ist nicht korrekt?
+
+  (A) Falls der Kern von f nur aus dem Nullvektor besteht, so ist m ≥ n.
+  (B) Falls m < n, dann ist im(f ) = Rm .
+  (C) Falls rank A = n, dann sind die Spalten von A linear unabhängig.
+
+1.MC16 [1 Punkt] Seien A, B invertierbare 2 × 2 Matrizen mit det A = 27 und B 3 = AT . Dann
+  ist die Determinante von 2B −1 AB T A−1 B gleich . . .
+
+  (A) 12
+  (B) 3
+  (C) 273
+
+
+
+
+Prüfungs-Nr.: 000                      XX-XX-XX-000-000                                 Seite 5 von 13
+                                                                            Lineare Algebra I/II
+                                                                        Prof. Norbert Hungerbühler
+                                                                                    5. August 2024
+
+
+1.MC17 [1 Punkt] Seien A, B ∈ R2×2 diagonalisierbare Matrizen mit den Eigenwerten 1 und 2.
+  Welche der folgenden Aussagen ist dann im Allgemeinen falsch?
+
+  (A) Es existiert eine Matrix T ∈ R2×2 mit T BT −1 = A.
+  (B) Es gilt AB = BA.
+  (C) Es gilt Spur(A − B) = 0.
+
+
+                                                 
+1.MC18 [1 Punkt] Sei A = v1 v2 v3 v4 v5 eine 4 × 5 Matrix mit den Spalten v1 , . . . , v5 . Es
+  gelte v2 = v1 + v3 und 2v4 = v1 − v2 . Dann gilt...
+
+  (A) rank (A) ≤ 3 und dim ker A ≥ 2.
+  (B) rank (A) ≥ 2 und dim ker A ≤ 3.
+  (C) rank (A) ≥ 3 und dim ker A ≤ 2.
+
+
+                                             
+                           2               3
+1.MC19 [1 Punkt] v1 = 1 und v2 = −1
+                                      
+                                              bilden die Basis eines zweidimensionalen Unter-
+                           5               4
+                                                    
+                                                     1
+             3
+  raums von R . Wie lauten die Koordinaten von v = 3 bezüglich {v1 , v2 }?
+                                                    
+
+                                                     6
+
+  (A) (3, 1)T .
+  (B) (2, −1)T .
+  (C) v wird nicht von v1 und v2 aufgespannt.
+
+1.MC20 [1 Punkt] Sei A ∈ R2×2 mit reellen Eigenwerten λ1 6= λ2 . Welche Aussage gilt im
+  Allgemeinen?
+
+  (A) A ist diagonalisierbar.
+  (B) A ist symmetrisch.
+  (C) A ist invertierbar.
+
+
+
+1.MC21 [1 Punkt] Welche der folgenden Aussagen gilt im Allgemeinen für eine diagonalisierbare
+  Matrix A ∈ Rn×n ?
+
+  (A) Alle Eigenräume von A sind 1-dimensional.
+  (B) A hat n verschiedene Eigenwerte.
+  (C) Es existiert eine Basis für Rn , die aus Eigenvektoren von A besteht.
+
+
+
+
+Prüfungs-Nr.: 000                     XX-XX-XX-000-000                              Seite 6 von 13
+                                                                                       Lineare Algebra I/II
+                                                                                   Prof. Norbert Hungerbühler
+                                                                                               5. August 2024
+
+
+1.MC22 [1 Punkt] Welcher der folgenden Ausdrücke definiert kein Skalarprodukt auf dem Vek-
+  torraum P2 der reellen Polynome von Grad ≤ 2?
+
+  (A) hp, qi = p(1)q(1) + p(2)q(2) + p(3)q(3).
+  (B) hp, qi = p(0)q(0) + p(1)q(1).
+                 Z 0                  Z 3
+  (C) hp, qi =         p(x)q(x)dx +         p(x)q(x)dx.
+                  −2                   1
+
+
+
+
+1.MC23 [1 Punkt] Sei P1 der Vektorraum der reellen Polynome vom Grad ≤ 1, ausgestattet mit
+  dem Skalarprodukt                      Z                1
+                                               hp, qi =        p(x)q(x)dx.
+                                                          −1
+
+  Die Orthogonalprojektion von x auf den Vektor 1 bezüglich des Skalarprodukts ist . . .
+
+  (A) 21 .
+  (B) x.
+  (C) 0.
+                                                                                                 
+                                                      0         !    !−1
+                           3×2                   1             2
+1.MC24 [1 Punkt] Sei A ∈ R     eine Matrix mit A   = 2 und A    =  0 . Dann ist
+                                                                      
+                                                 0             3
+     !
+                                                      1                1
+    5
+  A    = ...
+    6
+                T
+  (A) −1, 2, 2
+                T
+  (B) −2, 2, 3
+                                                               !
+                                               5
+  (C) Diese Informationen genügen nicht, um A   zu berechnen.
+                                               6
+
+1.MC25 [1 Punkt] Seien v1 , v2 , v3 ∈ Rn drei Vektoren. Welche der folgenden Aussagen ist im
+  Allgemeinen wahr?
+
+  (A) Wenn v1 ⊥ v2 und v1 ⊥ v3 , dann ist v1 ⊥ (v2 − v3 ).
+  (B) Wenn v1 ⊥ v2 , dann ist v1 ⊥ (v1 − v2 ).
+  (C) Wenn v1 ⊥ (v2 + v3 ), dann ist v1 ⊥ (v2 − v3 ).
+
+
+
+
+Prüfungs-Nr.: 000                             XX-XX-XX-000-000                                   Seite 7 von 13
+                                                                                       Lineare Algebra I/II
+                                                                                   Prof. Norbert Hungerbühler
+                                                                                               5. August 2024
+
+
+                                          Aufgabe 2
+Textaufgaben für FS24
+26. Gegeben sei die Matrix
+                                                                        
+                                             b   a−b a+b
+                                      A= b
+                                        
+                                                  −b   b 
+                                                         
+                                          2b − a a − b b
+  mit zwei Parametern a, b ∈ R.
+
+  (a) [2 Punkte] Für welche reellen Werte a, b ist A nicht invertierbar?
+  (b) [4 Punkte] Finden Sie eine Basis für das Bild von A in Abhängigkeit der Parameter a und
+    b.
+  (c) [2 Punkte] Seien a = 1 und b = 0. Begründen Sie, warum A dann diagonalisierbar ist.
+  (d) [2 Punkte] Seien a = 2 und b = 1. Finden Sie eine Basis von Kern A.
+
+27. Sei V der von den Funktionen {1, x, ex } aufgespannte reelle Vektorraum mit dem Unterraum
+  U := span{1, ex }. Für zwei Funktionen f, g ∈ V sei das folgende Skalarprodukt definiert:
+
+                             hf, gi := f (0)g(0) + f 0 (0)g 0 (0) + f 00 (0)g 00 (0).
+
+  (a) [3 Punkte] Verifizieren Sie, dass h·, ·i tatsächlich ein Skalarprodukt definiert.
+  (b) [2 Punkte] Wenden Sie das Gram-Schmidt-Orthogonalisierungsverfahren auf die Basis B :=
+    {1, ex } von U an, um eine Orthonormalbasis Be von U zu erhalten.
+  (c) [3 Punkte] Vervollständingen Sie Be zu einer Orthonormalbasis Ce von V .
+  (d) [2 Punkte] Sei π : V −→ V die Orthogonalprojektion auf U . Sei C := {1, x, ex }. Was ist die
+    Darstellungsmatrix [π]C von π bezüglich der Basis C?
+
+28. Wir betrachten das Differentialgleichungssystem
+
+                                                y10 = 3y1 + y2
+                                                y20 = 2y1 + 4y2 .
+
+  (a) [3 Punkte] Schreiben Sie das System in der Form y 0 = Ay mit einer Matrix A ∈ R2×2 und
+     bestimmen Sie die Eigenwerte sowie die zugehörige Eigenvektoren von A.
+  (b) [2 Punkte] Bestimmen Sie die allgemeine Lösung des Systems y 0 = Ay für die Matrix A aus
+    (a).
+
+
+
+
+Prüfungs-Nr.: 000                        XX-XX-XX-000-000                                      Seite 8 von 13
+

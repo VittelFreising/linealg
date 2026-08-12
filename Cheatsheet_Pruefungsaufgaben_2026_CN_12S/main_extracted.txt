@@ -1,0 +1,688 @@
+LinAlg, erweitert 2026                                                                               Page 1 of 10                                                          Runji Dong - vollständige Prüfungswege
+                                                                         [09.02.2026 A26] 题目：                                                  (b) 左乘 Q ： T
+    LinAlg Prüfungsaufgaben - vollständige                                                                              
+                                                                                                   3           −1       2                                              R0 x = QT b = (3, −9, −3)T .
+                Rechenwege
+PVK schwer vollständig; mittel ausgewählt; Klausuren 2021–2026. 题干完整，步                         A= 6           1        1 .                   回代：
+                                                                                                  −9           0        −4
+                           骤可直接换数字复用。
+                                                                                                                                                    −3x3 = −3 ⇒ x3 = 1,             3x2 − 6x3 = −9 ⇒ x2 = −1,
+1 LGS, Gauss, LR und QR                                                  (a) 求 A = LR；(b) 已知
+                                                                                                                                                               3x1 + 12x2 + 9x3 = 3 ⇒ x1 = 2.
+                                                                                        1 0 0                        2         −1 2
+                                                                                                                                               故 x = (2, −1, 1)T 。
+[-1pt] PVK I 1.2 - Parameter-LGS (mittel)                                        L0 =  2 1 0  ,              R0 = 0         1 3 ,
+                                                                                       −1 3 1                        0         0 2
+[nach FS24 MC5] 题目：对 a ∈ R 解题并判断何时有无穷多解：                                                                                                       [-1pt] W25 Aufgabe 26 - LR 数字变化版
+   x + y + z = 5,    x + 2y + z = 9,      x + y + (a2 − 5)z = a.         解 L0 R0 x = (0, 3, 11)T 。                                             [12.02.2025 A26] 题目：对
+                                                                         解答流程：对 A：                                                                                       
+解答流程：第二式减第一式得 y = 4。第三式减第一式得                                                                                                                                       −1 1 2
+                                                                              Z2 ← Z2 − 2Z1 ,      Z3 ← Z3 + 3Z1 ,           Z 3 ← Z3 + Z2 .                  A =  3 4 1 ,               b = (3, −2, 5)T
+                         (a2 − 6)z = a − 5.
+                                                                         因此                                                                                     2 2 1
+若 a2 − 6 ̸= 0，则 z = (a − 5)/(a2 − 6)，再由 x = 1 − z ，所以唯                                 1        0 0                 3        −1   2
+                                                                                                                                               求 LR 并解 Ax = b。
+一解。无穷多解必须同一行化为 0 = 0：                                                              L= 2        1 0 ,         R = 0        3    −3 .
+                                                                                                                                               解答流程：与 PVK I 1.3 同型：
+                    a −6=0
+                     2
+                                   且   a − 5 = 0,                                     −3        −1 1                0        0    −1                                                              
+                                                                  √                                                                                           1  0               0            −1 1 2
+两条件不可能同时成立。因此没有任何 a 给出无穷多解；当 a = ± 6 (b) 先 L y = b：
+                                            0                                                                                                           L = −3 1                0 ,    R =  0 7 7 .
+时反而出现 0 = a − 5 ̸= 0，故无解。
+                                                                                        y1 = 0,      2y1 + y2 = 3 ⇒ y2 = 3,                                  −2 4/7              1             0 0 1
+
+[-1pt] PVK I 1.3 - LR-Zerlegung (schwer, vollständig)                                       −y1 + 3y2 + y3 = 11 ⇒ y3 = 2.                          Ly = b ⇒ y = (3, 7, 7)T ,            Rx = y ⇒ x = (5, −6, 7)T .
+[nach HS24 A26] 题目：                                                      再 R0 x = y ：                                                          照抄模板：考场先把“消去用的倍数”写在旁边，L 中保存倍数本身，
+                                                 
+                   −1 1 2                       3                                  2x3 = 2 ⇒ x3 = 1,       x2 + 3x3 = 3 ⇒ x2 = 0,              不保存行变换后的负号。
+              A =  3 4 1 ,              b = −2 .                                        2x1 − x2 + 2x3 = 0 ⇒ x1 = −1.                      2   Basiswechsel, Darstellungsmatrix, Kern und Bild
+                    2 2 1                       5
+                                                                         故 x = (−1, 0, 1)T 。
+(a) 求 A = LR，其中 L 为单位下三角；(b) 用它解 Ax = b。                                                                                                       [-1pt] PVK I 2.2 / PVK II 6.2 - Basiswechsel (mittel)
+解答流程：消元：
+                                                                         [-1pt] PVK II 9.3 / S25 Aufgabe 26 - QR (schwer)                      [nach HS22 A21] 题目：
+                                                            4                                                                                                        
+  Z2 ← Z2 + 3Z1 ,        Z3 ← Z3 + 2Z1 ,          Z 3 ← Z3 − Z2 .        [22.08.2025 A26] 题目：                                                        1        −1    0
+                                                            7                                                                              A = −1        2     −1 ,       B = (e1 +2e2 , 2e1 +3e2 , e1 +2e2 +3e3 ).
+消元倍数按原符号写入 L：                                                                           2       10 2              1 2          2 1
+                                                                               A = −2      −1 7 ,        Q = k           1 2 .               0        −1    1
+              1   0         0               −1 1 2                                                                3 1
+                                                                                        1       −4 1                           −2 2            (a) 求 EW 并判断 diagonal; (b) 求 TE←B 、T −1 及 [f ]B 。
+         L = −3 1          0 ,       R =  0 7 7 .
+              −2 4/7        1                0 0 1                       (a) 求 k 和 R；(b) 用                                                     解答流程：
+                                                                                                                                                                     χA (λ) = −λ(λ − 1)(λ − 3),
+先解 Ly = b：                                                                               3 12            9
+                                                                                   R0 = 0 3             −6 ,      b = (−5, −7, 5)T           故 EW 为 0, 1, 3。A = AT ，因此 orthogonal diagonalisierbar。把
+              y1 = 3,   −3y1 + y2 = −2 ⇒ y2 = 7,                                                                                               新 Basis 向量作为列：
+                                                                                         0 0             −3                                                                                               
+                        4                                                                                                                                                                  −3           −1/3
+                  −2y1 + y2 + y3 = 5 ⇒ y3 = 7.                           解 QR0 x = b。
+                                                                                                                                                          1        2     1                        2
+                        7                                                                                                                            T = 2        3     2 ,      T −1 =  2     −1     0 .
+                                                                         解答流程：Q 的列须正交：
+再解 Rx = y ：                                                                                                                                               0        0     3                  0     0     1/3
+                                                                                                   4+k−2
+              x3 = 7,    7x2 + 7x3 = 7 ⇒ x2 = −6,                                       q1T q2 =         = 0 ⇒ k = −2.                         相似变换顺序为“新坐标进标准坐标，再作用 A，再回新坐标”：
+                                                                                                     9                                                                                      
+                  −x1 + x2 + 2x3 = 3 ⇒ x1 = 5.                                 T
+                                                                         此时 Q Q = I ，故                                                                                           29/3 12 8/3
+                                                                                                                                                            [f ]B = T −1 AT =  −5 −6 −2  .
+故 x = (5, −6, 7)T 。最后可验算 LR = A、Ax = b。                                                                  3          6    −3                                                      −2/3 −1 1/3
+                                                                                             R = QT A = 0          9    3 .
+[-1pt] W26 Aufgabe 26 - 新 LR 题完整模板                                                                       0          0    6                     易错：若只换定义域 Basis 而值域仍用 E ，则是 AT ；两边都用 B
+                                                                                                                                               才是 T −1 AT 。
+LinAlg, erweitert 2026                                                                    Page 2 of 10                                                            Runji Dong - vollständige Prüfungswege
+
+[-1pt] PVK I 2.3 - Parameter, Inverse, EW (schwer)            [nach FS15 A2] 题目：                                                        故仅 c = 2 时不是 Basis。取 c = 1：
+[nach FS18 A21] 题目：                                           U = {x ∈ R4 : x1 = x2 = x3 },        V = {x ∈ R4 : x1 −2x2 +x3 = 0}.           L(p1 ) = x − x2 ,    L(p2 ) = x2 + x − 2,       L(p3 ) = 1 − x2 .
+                                                            (a) 证 U ⊂ V 并求维数；(b) 求 U 的 ONB；(c) 补成 V 的 Basis。 逐列解 S1 α = [L(pi )]E ，得
+                           1 0 0 2
+                                                                                                                                                                                         
+                          0 1 0 0                           解答流程：
+                                                                                                                                                                      3        −1       2
+                  A(a) = 
+                          −1 0 1 0
+                                     .
+                                                               U = {(a, a, a, b)T : a, b ∈ R} = span{(1, 1, 1, 0)T , (0, 0, 0, 1)T }.                       [L]B1 = −2        2        −2 .
+                           a 1 0 1                                                                                                                                   −4        2        −3
+                                                              代入 V 方程得 a − 2a + a = 0，故 U ⊂ V 且 dim U = 2。V 是一
+(a) 何时 singular？求 A(0)−1 ；(b) a = 8 求 EW 及 algebraische 个非零齐次方程的 Kern，故 dim V = 4 − 1 = 3。                                              若 p = a + bx + dx2 ，则
+Vielfachheit。                                                                     1
+解答流程：对第一列或消元可得                                                              e1 = √ (1, 1, 1, 0)T ,       e2 = (0, 0, 0, 1)T                                  L(p) = a + bx − (a + b)x2 .
+                                                                                   3
+                        det A(a) = 1 − 2a.                                                                                              令其为零，得 a = b = 0、d 自由：
+                                                              是 U 的 ONB。找一个满足 V 但不属于 U 的向量，例如 w =
+故 a = 1/2 singular，其余 regular。a = 0 时由 y = Ax 反解：             (2, 1, 0, 0)T 。于是                                                                                   ker L = span{x2 }.
+x2 = y2 , x4 = y4 − y2 , x1 = y1 − 2y4 + 2y2 , x3 = y3 + x1 .                               {e1 , e2 , w}                               在 B1 坐标中 x2 = −p1 + p2 + 2p3 ，故核由 (−1, 1, 2)T 张成。
+
+所以                                                            是 V 的 Basis（补入向量不要求归一化）                     。
+                                                                                                                                      [-1pt] S25 Aufgabe 27 - Darstellungsmatrix 与 Eigen-
+                                1 2 0 −2
+                             0 1 0 0                                                                                                  DGL
+                   A(0)−1 =                                  [-1pt] PVK II 5.2 - neue Basis (mittel)
+                                1 2 1 −2
+                                                       .                                                                                [22.08.2025 A27] 题目：P1 的 Basis B = (1, x)，
+                                0 −1 0 1
+                                                              [nach FS22 A21] 题目：                                                                        Z 1                                        
+                                                                                                                                                                                        ⟨p, 1⟩
+                                                                                1 −2                                                            ⟨p, q⟩ =     p(x)q(x) dx,     L(p) =                   .
+a = 8 时第三列只在对角元出现，特征多项式可拆为                                              A  =           ,      B = (2e1 − 5e2 , e1 + 3e2 ).                                                              ⟨p′ , x − c⟩
+                                                                               0 −1                                                                      0
+
+                  χ(λ) = (1 − λ) (1 − λ)2 − 16 ,                                                                                        (a) 求 [L]E←B  ；(b) 求 dim ker L；(c) c = 1/2 求 dim im L。另设
+                                                              证明 B 为 Basis，并求 T, T −1 , [f ]B 。
+                                                                                                                                        Aα = 41 α4 ：(d) α = 3 解 Y ′ = Aα Y ；(e) 何时在 R 上可对角化？
+故 EW 为 1, 5, −3，三者 algebraische Vielfachheit 均为 1。            解答流程：
+                                                                                                                                      解答流程：对 Basis 向量逐列：
+                                                                                           2 1                                                                                           
+                                                                         T = TE←B =                  ,      det T = 11 ̸= 0,                                     1                   1/2
+[-1pt] PVK I 4.2 - Übergangsmatrix (mittel)                                              −5 3                                                           L(1) =      ,     L(x) =               .
+                                                                                                                                                                 0                 1/2 − c
+[nach HS21 A22(a)] 题目：标准 Basis 为 E ，新 Basis
+                                                              故 B 为 Basis，且
+               C = ((1, 2, 0)T , (2, 1, 2)T , (1, 0, 1)T ).                                                                           故
+                                                                                                                                                                              
+                                                                                       −1      1 3 −1
+                                                                                     T =                       .                                                     1   1/2
+(a) 求把标准坐标变为 C 坐标的矩阵；(b) 求 v = (4, 3, −1)T 的 C                                                11 5 2                                          M = [L]E←B =                       ,       det M = 1/2 − c.
+                                                                                                                                                                     0 1/2 − c
+坐标。
+                                                              先算                                                                      若 c ̸= 1/2，则 rang M = 2, dim ker L = 0；若 c = 1/2，则
+解答流程：先设“列为新 Basis”的矩阵
+                                                                                                12 −5                                 rang M = 1，因此 dim ker L = 1, dim im L = 1。对 Aα ：
+                                                                                       AT =              ,
+                      1 2        1                                                                 5 −3                                                                        √
+          S = TE←C = 2 1        0 ,        det S = 1.                                                                                                                λ=4±        α.
+                      0 2        1                            再                                                                       α = 3 时可取
+                                                                                                   1        31 −12                                             √                   √ 
+                                                                              [f ]B = T −1 AT =                     .                                          − 3
+题目要求反方向：
+                                                                                                 11       70 −31                                                                      3
+                                                                                                                                                         v− =       ,           v+ =      ,
+                            1           0    −1                                                                                                                 1                      1
+                                                              最后用 tr 与 det 检查相似矩阵：二者都应与 A 相同。
+             TC←E = S −1 = −2          1    2 .                                                                                                                        √                   √
+                                                                                                                                                       Y (t) = C1 e(4− 3)t v− + C2 e(4+ 3)t v+ .
+                            4           −2   −3
+                                                              [-1pt] W26 Aufgabe 28 - Polynom-Basis 与 Kern                              在 R 上仅 α > 0 有两个不同实 EW，故可对角化 ⇐⇒ α > 0。
+因此                                                          [09.02.2026 A28] 题目：V = P2 (R)，
+                                      5                                                                                                  3    Eigenwerte und Diagonalisierung
+                  [v]C = S −1 [v]E = −7 .                   Bc = (p1 , p2 , p3 ) = (x2 +x, x−2, x2 +c),         L(p) = p−p(1)x2 .
+                                      13                      (a) 何时 Bc 不是 Basis？(b) c = 1 求 [L]B1 ；(c) 求 ker L。
+                                                                                                                                        [-1pt] PVK II 6.3 - Parameter-Diagonalisierung (schwer)
+                                                              解答流程：在标准 Basis E = (1, x, x2 ) 下列矩阵
+验算：5c1 − 7c2 + 13c3 = (4, 3, −1) 。T
+                                                                                                                                      [nach FS23 A21] 题目：
+                                                                                  0    −2 c                                                                                            
+                                                                                                                                                                       −9 k           3
+                                                                           S c = 1    1 0 ,           det Sc = 2 − c.
+[-1pt] PVK I 4.3 - Inklusion, Dimension, ONB (schwer)
+                                                                                  1    0 1                                                                       Ak =  0 k           0 .
+                                                                                                                                                                        3 0          −1
+LinAlg, erweitert 2026                                                                                     Page 3 of 10                                                              Runji Dong - vollständige Prüfungswege
+                                    −1
+(a) k = 0 求 orthogonal T 使 T A0 T diagonal；(b) 求所有可对 判别式                                             [-1pt] PVK II 7.3 - Matrizenraum 的 ONB (schwer)
+角化的 k 。                                                                 ∆ = β 2 + 4α.
+                                                                                                     [nach HS16 A5] 题目：在 R
+                                                                                                                           2×2
+                                                                                                                               上
+解答流程：特征多项式直接按第二行展开：
+                                                     若 ∆ ̸= 0，在 C 上有两个不同 EW；若 ∆ = 0，companion matrix                    ⟨A, B⟩ = Spur(AB T ).
+                 χAk (λ) = (k − λ)λ(λ + 10).         只有一个一维 Eigenspace，因此不可对角化。当 α = 4, β = 1：
+                                                                        √                            令 V = {A : Spur A = 0}，并给
+k = 0 时 EW 为 −10, 0, 0。一组单位正交 EV：                                    1 ± 17                                                                 
+        1                      1                                                           λ1,2 =                ,     vi = (1, λi )T .                                  1     0               1   1                    −1 0
+u−10 = √ (−3, 0, 1)T , u0,1 = √ (1, 0, 3)T ,                         T                                    2                                                      B1 =             , B2 =              , B3 =                 .
+                                                      u0,2 = (0, 1, 0) .                                                                                                 0     −1              0   −1                    1 1
+        10                     10                                     所以
+                                                                                                                                                           证明它们为 V 的 Basis，并按顺序求 ONB。
+令 T = (u−10 u0,1 u0,2 )，则                                                      Y = C 1 e λ1 t v 1 + C 2 e λ2 t v 2 ,       y = C 1 e λ1 t + C 2 e λ2 t .
+                                                                                                                                                           解 答 流 程：迹 是 线 性 映 射， 故 V = ker(Spur) 为 Unterraum。
+                     T T A0 T = diag(−10, 0, 0).                                                                                                           dim R2×2 = 4，迹条件非零，故 dim V = 3。三个 Bi 线性无
+一般 k 若不等于 0, −10，三 EW 不同，必可对角化。k = 0 已证可 [-1pt] 重复 EW 的完整检查模板                                                                                              关，因此构成 Basis。
+                                                                                                                                                                                                      
+对角化。k = −10 时重复 EW −10，解                        [W25 A27; W24 A21; PVK 6.3] 题目：已知 λ 为二重根，如何判断 diag-                                                                                  B1     1        0  1
+                                                                                                                                                                               E1 =       =√             .
+                 (A−10 + 10I)x = 0              onal？                                                                                                                               ∥B1 ∥    2      −1  0
+                                                解答流程：必须继续算                                                                                                                                               
+只得一维 Eigenspace span{(−3, 0, 1)T }，几何重数 1 < 2。故                                                                                                                                                      0 1
+                                                                                                       Eλ = ker(A − λI).                                       U2 = B2 − ⟨B2 , E1 ⟩E1 = B2 − B1 =           , E 2 = U2 .
+             Ak diagonalisierbar ⇐⇒ k ̸= −10.                                                                                                                                                        0 0
+                                                                      若 algebraische Vielfachheit ma (λ) = 2，但                                                                          √
+                                                                                                                                                                          ⟨B3 , E1 ⟩ = − 2, ⟨B3 , E2 ⟩ = 0,
+                                                                                                    mg (λ) = dim Eλ = 1,                                                                        
+[-1pt] W24 Aufgabe 21 - singular 与 diagonal 参数不同                                                                                                                                   √         0 0
+[14.02.2024 A21] 题目：
+                                                                      则不可对角化。若 mg = 2，才可为该重根提供两个 LI 的 EV。照抄                                                           U3 = B3 + 2E1 =              , E 3 = U3 .
+                                                                    模板：计算中若只得到零向量，不是“没有 EV”，而是你把自由变量                                                                                       1 0
+                               k    1     −1                          也设成了零；令一个自由变量为 1。                     所以 (E1 , E2 , E3 ) 为所求 ONB。
+                         Ak =  0   2     0 .
+                                0   3    k+2                             4    Skalarprodukt, Gram-Schmidt und Projektion
+                                                                                                                                                           [-1pt] W24 Aufgabe 22 - 离散 Skalarprodukt 投影
+求 singular 参数及 Kern，并判断何时 diagonalisierbar。
+                                                                                                                                                           [14.02.2024 A22] 题目：在 P2 上
+解答流程：三角矩阵：                                                            [-1pt] PVK II 7.2 - Gram-Schmidt (mittel, vollständig)
+                                                                      [nach FS14 A3] 题目：                                                                              ⟨p, q⟩ = p(−1)q(−1) + p(0)q(0) + p(1)q(1).
+   χ = (λ − k)(λ − 2)(λ − k − 2),           det Ak = 2k(k + 2).
+                                                                                v1 = (1, 1, 1)T ,
+                                                                                       v2 = (1, 2, 3)T , v3 = (1, 4, 9)T . p = −1−x+2x2 , q = x+x2 , r = 5+5x+10x2 。求 projspan{p,q} r，
+因此 k = 0, −2 singular。分别解：
+                                                                                                √ √ √           √ √ √      并求 (−3 + 5x2 )⊥ 。
+ ker A0 = span{(1, 0, 0)T },         ker A−2 = span{(1, 0, −2)T }.    (a) 按此顺序求 ONB；(b) 求 w = ( 3+ 6, 6−2 3, 3+ 6)T
+                                                                                                                                                           解答流程：先验
+                                                                      的范数。
+EW 相撞条件：                                                              解答流程：                                                                                                  ⟨p, q⟩ = 0,    ∥p∥2 = 5,       ∥q∥2 = 4,
+           k=2       (k = 2),       k = 0 (k + 2 = 2).                                                 v1      1                                           所以无需再做 GS：
+                                                                                                 e1 =       = √ (1, 1, 1)T .
+对 k = 0 与 k = 2，重复 EW 的 Eigenspace 都仅一维，因此不可                                                          ∥v1 ∥     3
+                                                                                                                                                                              ⟨r, p⟩ = 15, ⟨r, q⟩ = 40.
+对角化；其余三个 EW 不同。故                                                                                                                     1
+                                                                             u2 = v2 − ⟨v2 , e1 ⟩e1 = (−1, 0, 1) ,     T
+                                                                                                                               e2 = √ (−1, 0, 1)T .              projU r =
+                                                                                                                                                                           15       40
+                                                                                                                                                                               p + q = 3p + 10q = −3 + 7x + 16x2 .
+                                      / {0, 2}.
+             Ak diagonalisierbar ⇐⇒ k ∈                                                                                               2                                     5        4
+易错：singular 集 {0, −2} 与不可对角化集 {0, 2} 不同。                                           u3 = v3 − ⟨v3 , e1 ⟩e1 − ⟨v3 , e2 ⟩e2 = (1, −2, 1)T ,                   令 s = a + bx + cx2 ，则
+                                                                                                           1                                                              ⟨s, −3 + 5x2 ⟩ = 0 ⇐⇒ a + 4c = 0.
+[-1pt] W25 Aufgabe 27 - 二阶 DGL 的参数判别                                                                 e3 = √ (1, −2, 1)T .
+[12.02.2025 A27] 题目：对
+                                                                                                            6                                              故
+                               ′′    ′                                故 (e1 , e2 , e3 ) 为 ONB。对 w ：                                                                   (−3 + 5x2 )⊥ = {a + bx − 41 ax2 : a, b ∈ R}.
+                            y = βy + αy                                                            √        √          √     √
+转为一阶系统，判断重复根时的 Diagonalisierbarkeit，并在 α =        ∥w∥2 = 2( 3 +                                                 6)2 + ( 6 − 2 3)2 = 36,
+4, β = 1 时写一般解。                            所以 ∥w∥ = 6。                                                                                                     [-1pt] W26 MC6 - 加权内积投影
+解答流程：令 Y = (y, y ′ )T ：                                                                                                                                    [09.02.2026 MC6] 题目：
+                          
+                     0    1                                                                                                                                     ⟨u, v⟩ = u1 v1 + 2u2 v2 ,     a = (−1, 5)T ,     b = (2, −1)T .
+          Y′ =              Y,      χ(λ) = λ2 − βλ − α.
+                     α    β
+LinAlg, erweitert 2026                                    Page 4 of 10   Runji Dong - vollständige Prüfungswege
+求 projb a。
+解答流程：
+             ⟨a, b⟩ = −1 · 2 + 2 · 5 · (−1) = −12,
+                     ⟨b, b⟩ = 22 + 2(−1)2 = 6.
+                     ⟨a, b⟩
+         projb a =          b = −2(2, −1)T = (−4, 2)T .
+                     ⟨b, b⟩
+LinAlg, erweitert 2026                                                                 Page 5 of 10                                                             Runji Dong - vollständige Prüfungswege
+ 5 Quadratische Formen, Hauptachsen und Extrema             [-1pt] W26 Aufgabe 27 - Hyperbel 的完整链条                                 故为平移并旋转后的 Ellipse。
+                                                            [09.02.2026 A27] 题目：
+                                                                                                                                 [-1pt] S25 Aufgabe 28(d-e) - Gradient 与 Hessian
+[-1pt] PVK II 8.2 - Hauptachsentransformation (mittel)                                                                3   4
+                                                                  Q(x1 , x2 ) = x21 + 6x1 x2 + x22 ,       B=                  .   [22.08.2025 A28] 题目：
+[nach HS13 A4] 题目：                                                                                                    4   −3
+                               √                                                                                                    f (x, y) = x3 − βxy + ay 2 .
+                 q(x) = x21 + 4 2 x1 x2 + 3x22 .            (a) 写 Q = xT Ax；(b) 判 B definit；(c) 求 P T BP = D；(d) 变
+                                                            换 xT Bx；(e) 描述 xT Bx = 48。                             (d) 令 β = 3，求临界点；(e) 令 β = 4，对 P = (8/(3a), 16/(3a2 ))，
+(a) 求 A 使 q = xT Ax；(b) 求 Hauptachsen 与 Normalform。                                                                何时为局部最小？
+                                                            解答流程：                          
+解答流程：交叉项平分：                                                                                                        解答流程：
+                                    √                                            A=
+                                                                                         1 3
+                                                                                              .
+                                1
+                                √   2 2                                                  3 1                                   fx = 3x2 − 3y,      fy = −3x + 2ay.
+                       A=                .
+                                2 2  3                                                                                              2
+                                                            对 B：                                                   由 fx = 0 得 y = x ；代入第二式：
+            χA (λ) = λ2 − 4λ − 5 = (λ − 5)(λ + 1).                        χB (λ) = λ2 − 25,   λ = 5, −5,                                 x(−3 + 2ax) = 0.
+单位 EV 可取                                                    故 B indefinit。单位 EV 可取                                                 故临界点为                                        
+               1   √                       1  √                             1                          1                                                                 3 9
+        u5 = √ (1, 2)T ,            u−1 = √ (− 2, 1)T .               u5 = √ (2, 1)T ,          u−5 = √ (1, −2)T .                                   (0, 0),              ,            (a ̸= 0).
+                3                           3                                5                          5                                                               2a 4a2
+                                                                                   
+令 T = (u5 u−1 )，x = T y ，则                                                1 2 1                                                    对 (e) 要改用 β = 4。Hessian：
+                                                                     P =√              ,       P T BP = diag(5, −5).
+           T AT = diag(5, −1),
+             T
+                                         q = 5y12 − y22 .                  5 1 −2                                                                                                      
+                                                                                                                                                                              6x     −4
+                                                            令 x = P y：                                                                                      Hf (x, y) =                   .
+一正一负，所以 q indefinit。                                                                                                                                                          −4     2a
+                                                                                   xT Bx = 5y12 − 5y22 .
+                                                                                                                                   在题给 P ：
+[-1pt] PVK II 8.3 / W25 A28 - Ellipse (schwer)              所以                                                                                                   
+                                                                                                y12         y22                                      16/a      −4
+[12.02.2025 A28] 题目：                                                      xT Bx = 48 ⇐⇒                −                             Hf (P ) =                      ,    det Hf (P ) = 32 − 16 = 16 > 0.
+                                                                                                                  = 1.                                −4       2a
+                                                                                               48/5        48/5
+                 Q(x, y) = 13x2 − 8xy + 7y 2 .                                           p                              局部最小还需首主子式 16/a > 0，故 a > 0；若 a < 0 则为局部最
+                                                           这是 Hyperbel；顶点距原点 48/5，渐近线在 y 坐标为 y2 = ±y1 ，
+(a) 写矩阵；(b) 求 orthogonal T diagonalisiert；(c) 在 ∥v∥ = 1                                                                 大。
+                                                           再用 P 的列转回原坐标方向。
+上求 max/min；(d) 描述 Q = 45。
+                                                                                                                         6 Determinante, Inverse und Cayley-Hamilton
+解答流程：
+                                                         [-1pt] 带线性项 Quadrik - 先旋转再平移
+              13 −4
+       B=                 ,      χB (λ) = (λ − 15)(λ − 5). [Anhang Prüfungsaufgaben, Quadratische Form A3] 题目：          [-1pt] PVK I 3.2 - determinant 变换 (mittel)
+              −4 7
+                                                                         q(x) = 2x21 + 4x1 x2 + 5x22 + (12, 24)x.       [nach FS24 MC6] 题目：已知
+对应单位 EV 可取                                                                                                                                                     
+                   1                         1             化为 Normalform 并判断曲线。                                                                3    d   a + 2d
+           u15 = √ (−2, 1) ,          u5 = √ (1, 2) .                                                                                    det  3        b + 2e  = 60,
+                               T                     T
+                                                           解答流程：                                                                                    e
+                    5                         5                                                                  
+                                                                           2 2                            1     2 1                           15 5f 5c + 10f
+故                                                                 A=             , λ = 1, 6, T = √                  .               
+                                                                           2 5                             5   −1 2             a b c
+                1 −2 1                                                                                                  求 det d e f 。
+         T =√                   , T T BT = diag(15, 5).    令  x =  T y 。线性项也必须变：                                                1 1 1
+                 5    1     2
+                                                                                                                    解答流程：对已知矩阵做
+                                                                                       12            0
+Rayleigh 商给                                                                      TT         =         √ .                                        C3 ← C3 − 2C2 ,
+                                                                                       24         60/ 5
+             max Q(v) = 15,           min Q(v) = 5.                                                                     det 不变，得到第三列 (a, b, 5c)T 。从第一列提出 3，第二列保持，再
+             ∥v∥=1                   ∥v∥=1                 于是
+                                                                                                     60                 从第三行提出 5，并把列按目标顺序重排。总缩放因子为 15；从列顺
+令 x = T y ，则                                                                      q = y12 + 6y22 + √ y2 .               序 (1, d, a) 转为 (a, d, 1) 交换一次，产生负号。故
+                                                                                                       5                                                         
+                                       y12   y22                                                                                                          a b c
+             15y1 + 5y2 = 45 ⇐⇒
+                 2      2
+                                           +     = 1.      配方：                                    √
+                   √
+                                        3     9                                q = y12 + 6(y2 + 5)2 − 30.                                  60 = −15 det d e f  ,
+故为 Ellipse，半轴 3（大 EW 方向）与 3（小 EW 方向）。                                                       √                                                             1 1 1
+                                                           若方程 q = 0，再令 z2 = y2 + 5：
+                                                                                                                        所以目标 determinant 为 −4。
+                                                                                       y12    z2
+                                                                                           + 2 = 1,
+                                                                                       30      5
+LinAlg, erweitert 2026                                                                         Page 6 of 10                                              Runji Dong - vollständige Prüfungswege
+
+[-1pt] PVK I 3.3 - 5x5 Blocksatz (schwer)                        解答流程：标量乘整个 3 × 3 matrix，故贡献 (1/2) ：                     3        所以      (
+                                                                               3                                                            7A − 5B = 5
+[nach FS21 MC4] 题目：                                                            1                                                                                       ⇒ A = 0,        B = −1.
+                                                                    det M =      det A det AT det B −1 det(A2 ) det C.                      −5A + 11B = −11
+                     0           1       4   0    0                            2
+                   −1           0       3   0    0
+                                                                                 1        1
+                                                                                 = ·2·2· ·4·5=
+                                                                                                       10                         det(M T M ) = 52 ̸= 0，故最小二乘解唯一。
+                 A= 0           0       2   0    0 .                                                    .
+                   0            0       0   1    −1                              8        3           3
+                     0           0       0   1    4                                                                               [-1pt] FS19 - Ausgleichsgerade 完整数字模板
+                                                                 [-1pt] Matrixpolynom 求 inverse 的通用流程                             [PVK II 9.0] 题目：对点
+求 det A。
+                                                                 [Augabensammlung, Matrixrechnung] 题目：已知
+解答流程：A = diag(B, C)，因此                                                                                                                               (1, 6), (2, 5), (3, 7), (4, 10)
+                       det A = det B det C.                                                   A2 − A − I = 0,                     求最小二乘直线 y = a + bx。
+上方 3 × 3 块沿第三行展开：                                                求 A−1 ，并推广到一般 p(A) = 0。                                          解答流程：
+                                                                                                                                                                              
+                                                                 解答流程：                                                                                  1     1                  6
+                                0 1                                                 A − A = I ⇒ A(A − I) = I.
+                                                                                      2
+                                                                                                                                                     1       2               5
+                 det B = 2 det                        = 2.                                                                                       M =
+                                                                                                                                                              3
+                               −1 0                                                                                                                              ,         y =  .
+                                                                                                                                                        1                        7
+                                                                 方阵有右逆即有逆，因此
+下方块                                                                                                                                                   1     4                 10
+                                      1      −1                                                A−1 = A − I.                                                                       
+                  det C = det                         = 5.                                                                                              4     10                     28
+                                      1      4                   一般若                                                                          MT M =               ,          T
+                                                                                                                                                                            M y=        .
+                                                                                                                                                       10     30                     77
+故 det A = 2 · 5 = 10。                                                      c0 I + c1 A + · · · + cm Am = 0,         c0 ̸= 0,
+                                                                                                                                  Normalgleichungen：
+                                                                 则                                                                                               
+[-1pt] S25 Aufgabe 28(a-c) - Cayley-Hamilton 暗示                                −1      1                                                               4 10      a   28
+                                                                           A        = − (c1 I + c2 A + · · · + cm Am−1 ).                                          =    .
+[22.08.2025 A28] 题目：                                                                   c0                                                              10 30     b   77
+                           
+               1       2 0                                       照抄模板：先把常数项单独放一边，再提出一个 A；不要真的去算高 第一式 2a + 5b = 14；与第二式消元得 b = 7/5，再得 a = 7/2。故
+          A = 1       −1 1 ,               A3 − 4A + I = 0.    次矩阵后再 Gauss。                                         7 7
+               0       1 0                                                                                                                                  y=        + x.
+                                                                 7   Kleinste Quadrate und Ausgleich                                                              2    5
+                            −1                               T
+(a) 求特征多项式；(b) 求 A               ；(c) 解 Ax = (1, 2, 3) 。
+解答流程：直接展开：                                                                                                                        [-1pt] FS21 - Normalgleichung 与 Residuum
+                                                                 [-1pt] PVK II 9.2 - lineare Ausgleichsrechnung (mittel)          [PVK II 9.1] 题目：
+       pA (λ) = det(A − λI) = −λ + 4λ − 1.        3
+                                                                 [nach FS16 A5] 题目：模型 T (x, y) = Ax + By ，数据
+由提示右乘 A−1 ：                                                                                                                                −x1 + x2 = 1,       −2x1 = 2,       x1 + x2 = 3.
+                                                                           x = (2, 0, 1, 1, 1),     y = (−2, 2, −1, 1, −1),
+       A2 − 4I + A−1 = 0 ⇒ A−1 = 4I − A2 .                                                                                        (a) 写 Normalgleichungen；(b) 对 x̂ = (−1/3, 2)T 求 ∥r∥。
+                                                                                          t = (4, −2, −3, −1, 1).                 解答流程：
+计算                                                                                                                                                                  
+                           1 0                   −2              写超定方程、Normalgleichungen 并求 A, B 。                                                    −1 1               1
+                   A−1 =  0 0                   1 .            解答流程：设计矩阵列为两个特征：                                                               A = −2 0 ,       b = 2 .
+                          −1 1                                                                                                                       1 1               3
+                                                 3                                    2        −2
+                                                                                                                                                                      
+因此不必重新 Gauss：                                                                       0         2                                                      6 0                 −2
+                                                                                                         A                             AT A =          ,    AT b =       .
+                                                                                M = 1         −1 ,      M       ≈ t.                                 0 2                  4
+                            1     −5                                                1         1              B
+                   x = A−1 2 =  3  .                                              1        −1                                 因此 AT Ax̂ = AT b 给 x̂ = (−1/3, 2)T 。残差按题目约定取
+                            3     10                                                                                                                                     
+                                                                 Normalgleichungen：                                                                                  4/3
+验算 Ax = b。                                                                                                                                         r = Ax̂ − b = −4/3 .
+                                                                                           T   A
+                                                                                          M M     = M T t.                                                           −4/3
+                                                                                               B
+[-1pt] W26 MC9 - scalar 对 det 的 n 次方                                                                                                                         r
+[09.02.2026 MC9] 题 目：A, B, C ∈ R
+                                    3×3
+                                        ，det A = 2, det B = 累加内积：                                                                                                 16    4
+                                                                                                                                                  ∥r∥ = 3 ·      =√ .
+3, det C = 5，求                                                             7                    −5                       5                                         9     3
+                                                               MT M =                              ,     MT t =             .
+                          1                                               −5                    11                      −11
+                    det     AAT B −1 A2 C .
+                          2
+LinAlg, erweitert 2026                                                                    Page 7 of 10                                                           Runji Dong - vollständige Prüfungswege
+
+[-1pt] 二次回归 - 设计矩阵列顺序                                          A 的 EW 为 3, −2，EV 为 (1, 3) , (1, −2) ，故
+                                                                                                  T                 T                               t          2t
+                                                                                                                                        设 Y = C1 e v1 + C2 e v2 。初值给
+                                                                                                    
+[Anhang, Kleinste Quadrate] 题目：用点                                                       1              1                                                C1 + C2 = 1,           −C1 − 2C2 = 0,
+                                                                           Yh = C1 e3t     + C2 e−2t     .
+                       (−1, 0), (0, 1), (1, 3), (2, 4)                                  3             −2                                故 C1 = 2, C2 = −1：
+                                                                                                                                                                                       
+拟合 f (x) = ax2 + bx + c。                                       初值得                                                                                                           2et − e2t
+                                                                              C1 + C2 = 1,         3C1 − 2C2 = 1,                                             Y (t) =                     .
+解答流程：参数向量取 θ = (a, b, c)T ，每行必须为 (x2i , xi , 1)：                                                                                                                            −2et + 2e2t
+                                                           所以 C1 = 3/5, C2 = 2/5。非齐次取常向量 Yp = (u, v)T ：
+                   1 −1 1                            0                                                                                  照抄模板：选择题先代 t = 0，再算 Y ′ (0) 是否等于 AY (0)，常能不
+                                                                                                                                 
+                 0 0 1                           1                    6                                                       1     求 EW 就排除。
+             M =
+                   1 1 1
+                            ,                 y =  .             AYp +     = 0 ⇒ v = −6,          6u + v = 0 ⇒ Yp =               .
+                                                     3                    0                                                      −6
+                   4 2 1                             4                                                                                  [-1pt] 复 EW 转两组实解
+                                                           故                                           
+                  18 8 6                               19                                                                               [Anhang DGL 23] 题目：实矩阵有 λ = α + iβ 、v = u + iw ，写两组
+                                                                                           3t 1         −2t  1
+         M T M =  8 6 2 ,                   M T y = 11 .                Y = Yp + C 1 e
+                                                                                              3
+                                                                                                 + C2 e
+                                                                                                             −2
+                                                                                                                .                       实解。
+                   6 2 4                               8                                                                                解答流程：从 e(α+iβ)t (u + iw) 取实部与虚部：
+
+解 (M T M )θ = M T y 得                                          [-1pt] PVK II 5.3 / W24 A23 - Operator 与 DGL                                                Y1 = eαt (u cos βt − w sin βt),
+                                                               (schwer)                                                                                    Y2 = eαt (u sin βt + w cos βt).
+                      7     13                                                                                  2   3
+        a = 0,     b= ,  c=    .                               [14.02.2024 A23; PVK 5.3] 题目：V = P3 ，B = (1, x, x , x )，
+                      5     10                                                                                                          稳定性直接看 α = Re λ：
+                                                                                   G(f ) = xf ′′ + 2f ′ + 2f.
+易错：若参数顺序写成 (c, b, a)，设计矩阵也必须同步换列。                                                                                                            α < 0 : 衰减螺旋,          α = 0 : 中心/周期,          α > 0 : 发散螺旋.
+                                                               (a) 求 [G]B ；(b) 解 G(f ) = 1 + 3x + x2 ；(c) 解 y ′′ − 4y ′ − 5y = 0。
+ 8 Lineare Differentialgleichungen                             解答流程：对 Basis 逐个代入：
+                                                                      G(1) = 2,    G(x) = 2 + 2x,             G(x2 ) = 6x + 2x2 ,       [-1pt] 三阶系统：一个实根与一对共轭复根
+[-1pt] PVK II 10.2 / S24 A28 - 2x2 System (mittel)                                        3           2         3                       [Anhang DGL] 题目：A 的 EW 为 2 与 2 ± 2i。实根 EV 为 v1 ，复
+                                                                                      G(x ) = 12x + 2x .
+[05.08.2024 A28] 题目：
+                                                                                                                                        根 EV 为 u + iw ，写一般实解。
+                                                               所以                                                                     解答流程：实根贡献一个实常数，复根贡献两个：
+              y1′ = 3y1 + y2 ,          y2′ = 2y1 + 4y2 .                                  2      2       0     0
+                                                                                                                                        Y (t) = C1 e2t v1 +e2t [C2 (u cos 2t − w sin 2t) + C3 (u sin 2t + w cos
+写成 Y ′ = AY 并求一般解。                                                                        0      2       6     0
+                                                                                   [G]B = 
+                                                                                                               12
+                                                                                                                    .                   三个实常数对应三维解空间。若给初值 Y (0) = y0 ，只需令 t = 0 解
+解答流程：                                                                                      0      0       2
+                                                                                         0      0       0     2                       一次系数：
+                   3     1
+          A=               ,        χA (λ) = λ2 − 7λ + 10.                                                                                                   C 1 v 1 + C 2 u + C 3 w = y0 .
+                   2     4                                     令 f = a0 + a1 x + a2 x2 + a3 x3 ，解上三角方程
+故 EW 为 5, 2。对应 EV 可取                                                         [G]B (a0 , a1 , a2 , a3 )T = (1, 3, 1, 0)T                  9   Kern, Bild, Unterraum und geometrische Abbil-
+               v5 = (1, 2) ,   T
+                                        v2 = (−1, 1) .   T     得 a3 = 0, a2 = 1/2, a1 = 0, a0 = 1/2，故                                        dungen
+因此                                                                                  f = (1 + x2 )/2.
+                               1            −1                 对 DGL，特征方程                                                               [-1pt] 由 Kern 构造 Matrix
+               Y (t) = C1 e5t     + C2 e2t     .
+                               2             1                                                                                          [Anhang offene Prüfungsaufgabe] 题 目： 给 定         U ⊂ Rn ， 构 造 A 使
+                                                                              λ − 4λ − 5 = (λ − 5)(λ + 1) = 0,
+                                                                               2
+                                                                                                                                        ker A = U 。
+两个 EW 实部均为正，所以除零解外，向前时间均发散。                                    故                                                                        解答流程：若 U 已由齐次方程
+                                                                                      y = C1 e5t + C2 e−t .
+                                                                                                                                                               r1 x = 0, . . . , rk x = 0
+[-1pt] PVK II 10.3 - 齐次、初值、非齐次 (schwer)
+[nach FS23 A23] 题目：
+                                                                                                                                        描述，就把 ri 作为 A 的行。此时 ker A 正是这些方程的公共解。若
+                                                               [-1pt] W26 MC8 - 初值选择题快速双检                                               只给 U 的 Basis，先解出 U ⊥ 的 Basis n1 , . . . , nn−dim U ，再令
+                            y ′′ − y ′ − 6y = 0.               [09.02.2026 MC8] 题目：
+                                                                                                                                                                                    
+                                                                                                                                                                           nT1
+(a) 转一阶；(b) 求一般解并满足 Y (0) = (1, 1)T ；(c) 解 Y ′ =                        0 −1                  1                                                                               ..
+                                                       ′                                                                                                        A=          .
+           T
+AY + (6, 0) 。                                         Y = AY, A =                , Y (0) =       .                                                                               .
+                                                                        2   3                 0
+解答流程：令 Y = (y, y ′ )T ：                                                                                                                                            nTn−dim U
+                                               求解。
+               ′        0 1                      解答流程：χA (λ) = (λ − 1)(λ − 2)。可取                                                        应检查 rang A = n − dim U ；否则 ker A 会比 U 大。
+              Y =             Y =: AY.
+                        6 1
+                                                          v1 = (1, −1)T ,     v2 = (1, −2)T .
+LinAlg, erweitert 2026                                               Page 8 of 10   Runji Dong - vollständige Prüfungswege
+
+[-1pt] 由 Bild 构造 Matrix
+[Anhang offene Prüfungsaufgabe] 题目：给定 U = span{u1 , . . . , uk } ⊂
+R ，构造 B 使 im B = U 。
+  m
+
+解答流程：直接把 U 的一组 Basis 作为 pivot 列：
+                   B = (u1 · · · uk 0 · · · 0).
+其余列也可取这些 ui 的任意线性组合。只需保证：
+                     span{B 的所有列} = U.
+若题目还规定定义域维数 n，则 B 必须有 n 列；若 n < dim U ，则
+不可能。
+LinAlg, erweitert 2026                                                                  Page 9 of 10                                                 Runji Dong - vollständige Prüfungswege
+
+[-1pt] Orthogonalprojektion 的 EW, Kern, Bild [-1pt] S24 Aufgabe 26 - Parameter-Matrix 全部分支                                     还要验证“等号只对零函数成立”。写 f = a + bx + cex ；若范数为
+                                                                                                                               零，则
+[Augabensammlung SC] 题目：P 是到 U 的正交投影，求其基本结构。 [05.08.2024 A26] 题目：给定
+解答流程：投影两次不变：
+                                                                                                                                         a + c = 0, qquadb + c = 0, qquadc = 0,
+                                                                    b   a−b a+b
+                         P 2 = P.                     A(a, b) =  b      −b   b ,   a, b ∈ R.                                 从而 a = b = c = 0。故 positiv definit。
+                                                                 2b − a a − b b                                                (b) 因 ∥1∥ = 1 且 ⟨ex , 1⟩ = 1，先减投影：
+若 P v = λv ，则
+                                                             (a) 何时不可逆？(b) 按参数给出 Bild A 的一组 Basis；(c) a =                                    u2 = ex − ⟨ex , 1⟩1 = ex − 1, qquad∥u2 ∥2 = 2.
+             λ2 v = P 2 v = P v = λv ⇒ λ ∈ {0, 1}.
+                                                             1, b = 0 时说明可对角化；(d) a = 2, b = 1 时求 ker A 的 Basis。 所以                                                             
+并且                                                           解答流程：        (a) 先只算 determinant：                                                                            ex − 1
+              E1 = im P = U,                      ⊥
+                                   E0 = ker P = U .                                                                                                          Be  =    1,    √
+                                                                              det A = −a2 b + 2ab2 = ab(2b − a).                                                              2
+若 dim U = k 、环境维数 n：
+                                                             所以                                                                  是 U 的 ONB。
+                  dim E1 = k,     dim E0 = n − k.                         A singular ⇐⇒ a = 0 或 b = 0 或 a = 2b.                  (c) 取 x ∈  / U ，继续 Gram-Schmidt：
+                                                                                                                                                                                   
+                         T          2               T
+正交投影还满足 P = P 。反之，P = P 且 P = P 即为某子空 (b) Bild 的 Basis 从原矩阵的 pivot columns 取，必须按参数分支：                                                                                        ex − 1 ex − 1
+间的正交投影。                                                                                                                                          v  = x −  ⟨x, 1⟩1 −     x,    √        √ .
+                                                                             条件            rang A 一组 Basis von Bild A                                                            2         2
+                                                                       ab(2b − a) ̸= 0        3             {c1 , c2 , c3 }      这里 ⟨x, 1⟩ = 0，⟨x, e − 1⟩ = 1，故
+                                                                                                                                                           x
+[-1pt] 几何 Abbildung 的矩阵识别                                               a = 0, b ̸= 0         2               {c1 , c2 }                                        ex − 1                  1
+[PVK II 5.1; Augabensammlung] 题目：如何辨别 Rotation、Spiegelung、              b = 0, a ̸= 0         2               {c1 , c3 }                             v =x−              ,       ∥v∥2 = .
+Projektion？                                                              a = 2b ̸= 0          2               {c1 , c2 }                                           2                    2
+解答流程：第 j 列始终是 F (ej )。然后检查：                                               a=b=0               0                   ∅              因此                                                     
+                                                                                                                                                   e         ex − 1 √              ex − 1
+             A A = I ⇒ A orthogonal，长度角度保持.
+               T
+                                                             这里 ci 表示 A 的第 i 列。考试写法：先 row-reduce 找 pivot 位置，                                       C =    1,   √     ,    2   x −
+                                                                                                                                                                 2                    2
+在R ： 2                                                       再回原矩阵拿对应列；不可拿化简后矩阵的列作 Bild-Basis。
+                                                             (c) 代 a = 1, b = 0：                                                 是 V 的 ONB。
+     det A = 1 ⇒ Rotation,        det A = −1 ⇒ Spiegelung.                                                                     (d) Matrix 的列依次是 [π(1)]C , [π(x)]C , [π(ex )]C 。显然 π(1) =
+                                                                                 0 1 1
+若                                                                             0 0 0 ,                                          1, π(ex ) = ex 。由 x = v + (ex − 1)/2 且 v ⊥ U ，
+                           2             T                              A  =                          χA (λ) = −λ(λ2 + 1).
+                         A = A, A = A ,                                         −1 1 0                                                                    ex − 1          1               1
+                                                                                                                                                 π(x) =            = − · 1 + 0 · x + ex .
+                                       2
+则为 Orthogonalprojektion。若只有 A = A，是一般斜投影。绕非 在 C 上有三个不同 EW 0, i, −i，故可对角化。注意：在 R 上不能用                                                                         2            2               2
+原点的旋转是 aﬀine Abbildung：                                      实 diagonal matrix 对角化。                                              所以                                                
+                                                                                                                                                                     1 −1/2 0
+               F (x) = c + R(x − c) = Rx + (I − R)c,         (d) a = 2, b = 1 时，Gauss 得等价方程
+                                                                                                                                                      [π]C = 0           0      0 .
+因此通常不是线性映射。                                                                               1 1 3                                                                      0 1/2 1
+                                                                                        0 0 0 x = 0.
+[-1pt] Unterraum 与维数公式                                                                    0 1 1
+                                                                                                                                 [-1pt] S23 Aufgabe 22 - 离散内积下完整 Gram-Schmidt
+[Anhang offene Aufgaben] 题 目： 已 知 V ⊂ U ⊂ R ，dim U = 令 x3 = t，则 x2 = −t, x1 = −2t，所以
+                                                    4
+                                                                                                                                 [16.08.2023 A22] 题目：在 P2 上定义
+3, dim V = 2，求 dim(U ∩ V ), dim(U + V )。                                          ker A = span{(−2, −1, 1)T }.
+解答流程：因 V ⊂ U ：
+                                                                                                                                              ⟨p, q⟩ = p(−1)q(−1) + p(0)q(0) + p(1)q(1).
+                                                                                                                                 (a)  证明 3x2 − 2 与 x + 1 orthogonal；(b) 对 Basis B = (1, x, x2 )
+                     U ∩ V = V,     U + V = U.
+                                                             [-1pt] S24 Aufgabe 27 - Skalarprodukt, ONB, Projektion 做 Gram-Schmidt；(c) 将 p = x2 + x + 1 投影到 U = span{1, x}。
+故维数分别为 2, 3。一般必须使用                                           [05.08.2024 A27] 题目：                                                解答流程：(a) 只代三个采样点：
+          dim(U + V ) = dim U + dim V − dim(U ∩ V ).                       V = span{1, x, e },x
+                                                                                                        U = span{1, e },   x
+                                                                                                                                             ⟨3x2 − 2, x + 1⟩ = 1 · 0 + (−2) · 1 + 1 · 2 = 0.
+                                                                                                                                                           √                    √
+若没有包含关系，只能由                                                              ⟨f, g⟩ = f (0)g(0) + f ′ (0)g ′ (0) + f ′′ (0)g ′′ (0). (b) 第一向量：∥1∥ = 3，故 e1 = 1/ 3。又
+max(0, dim U + dim V − n) ≤ dim(U ∩ V ) ≤ min(dim U, dim V ) (a) 验证这是 Skalarprodukt；(b) 从 B = (1, ex ) 得到 U 的 ONB；                                                     √                      √
+                                                                                                                                           ⟨x, e1 ⟩ = (−1 + 0 + 1)/ 3 = 0, qquad∥x∥ = 2,
+给范围，不能擅自相加。                                                  (c) 扩充为 V 的 ONB；(d) 对 π : V → V ，orthogonal projection                              √
+                                                             auf U ，求其关于 C = (1, x, ex ) 的 Darstellungsmatrix。                   所以 e2 = x/ 2。第三步：
+ 10 Weitere vollständige Klausuraufgaben                     解答流程：(a) 每一项都对两变量线性，交换 f, g 不变，故 bilinear                                                                                       2
+                                                             且 symmetrisch。并且
+                                                                                                                                              ee3 = x2 − ⟨x2 , e1 ⟩e1 − ⟨x2 , e2 ⟩e2 = x2 − .
+                                                                                                                                                                                             3
+                                                                             ⟨f, f ⟩ = f (0)2 + f ′ (0)2 + f ′′ (0)2 ≥ 0.
+LinAlg, erweitert 2026                                                                     Page 10 of 10                                              Runji Dong - vollständige Prüfungswege
+这里第二个投影为零（odd symmetry），且                                      尺寸双检：F : R → R ，Matrix 必须为 3 × 2。
+                                                                               2       3
+                                                                                                                               [-1pt] S24 MC17 - 同 EW 不代表 commute
+                              1 4 1     2                                                                                      [05.08.2024 MC17] 题目：A, B 均可对角化且 EW 都是 1, 2。是否必有
+                ∥x2 − 2/3∥2 = + + = .
+                              9 9 9     3                      [-1pt] S24 MC13 - Funktional 的 Matrix 尺寸                        AB = BA？
+因此                                                                                                                             解答流程：不一定。相同 EW 只说明二者分别 similar to D =
+                              r        !                     [05.08.2024 MC13] 题目：
+                                                                                                           Z 1
+                 ′     1 x      3     2                                                                                        diag(1, 2)，不说明使用同一 Eigenbasis。例如
+               B = √ ,√ ,         x −
+                                   2
+                                                                            F : P3 → R, qquadF (p) =             p(x) dx,                                            
+                        3   2   2     3                                                                                                                1 0          1 1
+                                                                                                            −1                                    A=         , B=
+是 ONB。
+                                                                                                                                                       0 2          0 2
+                                                               求关于 (1, x, x2 , x3 ) 的 Darstellungsmatrix。
+(c) U 的前两个向量已构成 ONB，故                                          解答流程：输出是一维、输入四维，所以 Matrix 是 1 × 4。逐个代 都有两个不同 EW，故均可对角化；但直接算得 AB ̸= BA。看到
+                 projU p = ⟨p, e1 ⟩e1 + ⟨p, e2 ⟩e2 .           Basis：                                     “im Allgemeinen”，优先找 0, I, diagonal 或三角矩阵作反例。
+三个点上 p 的值为 1, 1, 3，所以                                                                                      2
+                                                                         F (1) = 2, F (x) = 0, F (x2 ) =     , F (x3 ) = 0.
+                           5                 √                                                             3                   [-1pt] W25 MC23 - Polynom 投影与奇偶性
+               ⟨p, e1 ⟩ = √ , qquad⟨p, e2 ⟩ = 2.               故                                                               [12.02.2025 MC23] 题目：在 [−1, 1] 的积分内积下，将 f (x) = sin(πx)
+                            3
+                                                                                       [F ] = (2, 0, 2/3, 0).                  投影到 U = span{1, x}。
+最终                                                                                                                             解答流程：因 ⟨1, x⟩ = 0，Basis 已 orthogonal：
+                                      5                        对称区间先看奇偶性：odd function 的积分为 0。
+                         projU p = x + .                                                                                                                     ⟨f, 1⟩    ⟨f, x⟩
+                                      3                                                                                                          projU f =          1+        x.
+                                                            [-1pt] W24 MC13 / S24 MC7 - Rang 不要真的乘                                                           ⟨1, 1⟩    ⟨x, x⟩
+ 11   反复失分的 Single Choice - 完整短解
+                                                            [14.02.2024 MC13; 05.08.2024 MC7] 题目：(i) A ∈ R     ，已知 rang A = f 是 odd，故第一项为 0。分部积分得
+                                                                                                           3×4
+
+                                                            2，求 dim ker A。(ii) A ∈ R , B ∈ R ，估计 dim Bild(AB)。
+                                                                                           4×2        2×4                                         Z 1
+                                                                                                                                                                      2            2
+[-1pt] W24 MC2 / S24 MC2 - Unterraum 10 秒测试                 解答流程：Rank-Nullität 中减的是输入维数，即 Spaltenzahl：                                  ⟨f, x⟩ =       x sin(πx)dx = , ⟨x, x⟩ = .
+                                                                                                                                                   −1                 π            3
+[14.02.2024 MC2; 05.08.2024 MC2] 题目：判断集合是否为 Unterraum：                              dim ker A = 4 − 2 = 2.
+                                                                                                                            所以
+    M1 = {p ∈ P3 : p(1) = 1}, M2 = {(x, y, xy) : x, y ∈ R}. 对乘积只用                                                                                                  3
+                                                                                                                                                         projU f = x.
+解答流程：M1 不含零多项式，因为 0(1) = 0 ̸= 1；故不是 Un-                                   rang(AB) ≤ min(rang A, rang B) ≤ 2,                                                      π
+terraum。M2 虽含零向量，但不对标量乘封闭：(1, 1, 1) ∈ M2 ，而
+2(1, 1, 1) = (2, 2, 2) ∈/ M2 ，因为第三分量应为 2 · 2 = 4。快判：先 故 dim Bild(AB) ≤ 2。                                                   [-1pt] S24 MC10 / W25 MC10 - Quadrik 秒判
+测 0；再找 = 1 等非齐次条件或 xy, x2 等非线性条件。                                                                                                                                           2    2
+                                                                                                                            [05.08.2024 MC10; 12.02.2025 MC10] 题目：(i) q = x1 + x2 + 4x1 x2 = c
+                                                            [-1pt] W24 MC15-16 - Transpose, Inverse 与 EW                    是 Ellipse 还是 Hyperbel？(ii) q = x1 + x2 = −2 的解集？
+                                                                                                                                                                   2 2   1 2
+[-1pt] W24/S24 MC - DGL Lösungsraum 的 Dimension [14.02.2024 MC15-16] −1          题目：(i) 化简 ((AB)2 )T ；(ii) 若 Av = λv 且 解答流程：(i) 交叉项系数要减半放入 3Matrix5：
+[W24 MC5; S24 MC8-9] 题目：(i) 四阶齐次线性 DGL 的 Lösungsraum
+                                                            A invertierbar，A 对同一 v 的 EW 是什么？                                                             
+                                                                                                                                                     1 2
+维数？(ii) 三阶齐次 DGL 再加两个独立 Anfangsbedingungen 后 解答流程：先展开再倒序：                                                                                    Q=             ,    det Q = −3 < 0.
+                                                                                                                                                     2 1
+维数？(iii) 一个耦合系统中 y1 , y3 最高二阶，y2 最高一阶，维数？                          ((AB)2 )T = (ABAB)T = B T AT B T AT = (B T AT )2 .
+解答流程：不必求 characteristic polynomial：                                                                                         故 eigenvalues 异号，q indefinit，非退化水平集是 Hyperbel。(ii)
+                          X                                 对 (ii)，左乘 A−1 ：
+                                                                                                                            左边恒 ≥ 0，不可能等于 −2，故解集为 ∅。
+               dim L =       (未知函数yi 的最高阶数).                                    v = λA−1 v ⇒ A−1 v = λ−1 v.
+                         i
+                                                               EV 不变，EW 取倒数；可逆还保证 λ ̸= 0。                                   [-1pt] W25 MC16 - determinant 长乘积
+所以 (i) 4；(ii) 3 − 2 = 1；(iii) 2 + 1 + 2 = 5。每个独立初值条件
+                                                                                                                            [12.02.2025 MC16] 题目：对 2 × 2 可逆矩阵，化简
+消去一个自由常数。                                                                                                                                                             
+                                                               [-1pt] W25 MC14 - 重根 Eigraum 快速算                                                       1    −1 T     −1
+                                                               [12.02.2025 MC14] 题目：某 Dreiecksmatrix 的对角元为 2, 2, 3，且                            det     AA   B  ABA      .
+[-1pt] W24 MC8 - Darstellungsmatrix 直接塞 Basis                                                                                                         3
+                                                               (A − 2I)x = 0 化为 x3 = x1 、x2 frei。求 E2 并判断该重根是否已
+[14.02.2024 MC8] 题目：设 B = (e1 + e2 , e2 )，线性映射满足
+                                                               提供两个独立 EV。                                                   解答流程：不乘矩阵，只拆 det；特别注意 scalar 对 2 × 2 matrix
+    F (1, 1) = (0, 2, 2)T , qquadF (0, 1) = (1, 1, 0)T .       解答流程：令两个自由参数分别为 1, 0 与 0, 1：                                 贡献平方：                         
+                                                                                                                                                        1       1
+求关于输入 Basis B 、输出标准 Basis 的 Matrix。                                    E2 = span{(1, 0, 1) , (0, 1, 0) }, qquad dim E2 = 2.
+                                                                                          T           T                                          det      M = 2 det M.
+                                                                                                                                                        3       3
+解答流程：第 i 列就是第 i 个输入 Basisvektor 的像：
+                                                             所以 mg (2) = 2 = ma (2)。MC 中若选项给了 vector，可直接代入                            −1                   T
+                                             0 1                                                                            再用 det A       = 1/ det A、det B = det B ，逐项约分即可。原卷数
+                                                                   ?
+                                                               Av = 2v ，但零向量永远不是 Eigenvektor。
+     [F ]E←B = F (e1 + e2 ) | F (e2 ) = 2 1 .                                                                             据代入得 4。自检：n × n 中 det(cM ) = cn det M ，不是 c det M 。
+                                             2 0
+

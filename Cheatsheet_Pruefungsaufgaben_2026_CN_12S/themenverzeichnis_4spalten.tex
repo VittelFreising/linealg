@@ -1,0 +1,49 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[9pt,columns=4]{mpscheatsheet}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \usepackage{xeCJK}
+  \setCJKmainfont[Scale=.90,BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+  \setCJKsansfont[Scale=.90,BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\else
+  \PackageError{Themenverzeichnis}{请使用 XeLaTeX 编译}{运行 xelatex themenverzeichnis_4spalten.tex}
+\fi
+\usepackage{tabularx}
+\usepackage{xcolor}
+
+\title{LinAlg, erweitert 2026}
+\author{}
+\setlength{\columnsep}{7pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{document}
+
+% 前三栏刻意留空；目录只放在第四栏顶部。
+\null\columnbreak
+\null\columnbreak
+\null\columnbreak
+
+\vspace*{0.32\textheight}
+
+\section*{Themenverzeichnis}
+\scriptsize
+\begin{tabularx}{\columnwidth}{@{}>{\bfseries}p{1.7em}X@{}}
+1 & LGS, Gauss, LR/QR; Basiswechsel \tabularnewline
+2 & Basiswechsel, Darstellungsmatrix, Kern/Bild, Unterraum \tabularnewline
+3 & Eigenwerte, Diagonalisierung; Skalarprodukt, Gram--Schmidt, Projektion \tabularnewline
+4 & Quadratische Formen, Ellipse/Hyperbel, Hauptachsen, Gradient/Hessian, Extrema \tabularnewline
+5 & Determinante, Inverse, Cayley--Hamilton; Kleinste Quadrate \tabularnewline
+6 & Ausgleich/Normalgleichungen; lineare Differentialgleichungen \tabularnewline
+7 & Kern, Bild, Rang, Unterraum, geometrische Abbildungen; 综合题 \tabularnewline
+8 & Basiswechsel, Polynomoperator, Operator-Eigenwerte, DGL-System, Gram--Schmidt \tabularnewline
+9 & 高阶/非齐次 DGL; Gauss--LR--LGS; 加权积分内积 \tabularnewline
+10 & S21: Ausgleich, Operator, komplexe Eigenwerte; PVK 短题 \tabularnewline
+11 & PVK Reserve: Inverse, Projektion, Kern/Rang; Single Choice \tabularnewline
+12 & Single Choice: DGL-Dimension, EW, Rang, Skalarprodukt, Quadrik, Determinante
+\end{tabularx}
+
+\end{document}

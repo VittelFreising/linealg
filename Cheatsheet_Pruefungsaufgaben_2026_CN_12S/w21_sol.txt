@@ -1,0 +1,531 @@
+ETH Zürich                           Basisprüfung, Gruppe A                            09.02.2020
+D-MAVT                                Lineare Algebra I/II                  Prof. N. Hungerbühler
+
+    Die Single Choice Aufgaben 1-20 bieten vier Aussagen an, von denen jeweils genau eine
+richtig ist. Für jede korrekte Antwort erhalten Sie 1 Punkt, für jede inkorrekte oder nicht gegebene
+Antwort erhalten Sie 0 Punkte. Insbesondere lohnt es sich zu raten!
+  1. Welche der folgenden Aussagen ist falsch?
+                                  ∫π
+      (a) (Richtig) ⟨f, g⟩ := −π f (x) · g(x) dx ist ein Skalarprodukt auf dem Vektorraum der
+          stetigen reellen Funktionen C(R, R).
+                                  ∫π
+      (b) (Falsch) ⟨f, g⟩ := −π f (x) · g(x) dx ist ein Skalarprodukt auf P , dem Raum der
+          Polynome.
+                                 ∫1
+      (c) (Falsch) ⟨f, g⟩ := −1 2 · f (x) · g(x) dx ist ein Skalarprodukt auf P3 , dem Raum der
+          Polynome vom Grad ≤ 3.
+                    ( ) ( )
+      (d) (Falsch) ⟨ xx12 , yy12 ⟩ = x1 y1 + 2x2 y2 ist ein Skalarprodukt auf R2 .
+
+  2. Welche der folgenden Teilmengen des Vektorraums von reellen Funktionen F (R, R) :=
+     {f : R → R} ist kein Untervektorraum?
+
+       (a) (Falsch) {f : R → R : f (1) = 0}
+
+       (b) (Richtig) {f : R → R : f (0) = 1}
+
+       (c) (Falsch) F (R, R)
+
+       (d) (Falsch) {f : R → R : f ist von der Form f (x) = ax2 + bx + c mit a, b, c ∈ R}
+
+  3. Sei A ∈ R3×3 eine Matrix mit charakteristischem Polynom
+
+                                 pA (λ) = det(A − λI) = −λ3 + 2λ2 + 1.
+
+     Welche Aussage gilt für det(A)?
+
+       (a) (Richtig) det(A) = 1
+
+       (b) (Falsch) det(A) = 2
+
+       (c) (Falsch) det(A) = −1
+
+       (d) (Falsch) det(A) = −2
+ETH Zürich                            Basisprüfung, Gruppe A                   09.02.2020
+D-MAVT                                 Lineare Algebra I/II         Prof. N. Hungerbühler
+
+  4. Sei                                              
+                                             3 2  7  1
+                                      A := −1 −2 −1 1  .
+                                             3 7  4 −3
+     Welche der folgenden Mengen ist eine Basis für ker(A).
+                      
+                       1     −2 
+                   
+                             
+                       1   −2
+      (a) (Falsch)   ,  
+                   
+                      −1      2  
+                                  
+                        2     −4
+                     
+                        1 
+                     
+                           
+                         1
+      (b) (Richtig)  −1
+                    
+                           
+                           
+                         2
+                        
+                    1      0     0 
+      (c) (Falsch) 0 , 1 , 0
+                                     
+                       0    0     1
+
+      (d) (Falsch) Die leere Menge.
+                                                        {( 1 ) (3)}              ()
+  5. Ein Vektor v ∈ R2 habe bezüglich der Basis B := −1       , 5 die Koordinaten 11 . Die
+     Koordinaten von v bezüglich der Standardbasis sind dann . . .
+                   ( )
+                    1
+      (a) (Falsch)
+                    1
+                   ( )
+                    2
+      (b) (Falsch)
+                    2
+                   (5)
+      (c) (Falsch) 81
+                      8
+                    ( )
+                     4
+      (d) (Richtig)
+                     4
+
+  6. Welcher Vektor ergänzt die Menge
+                                                
+                                    1   1
+                                               1
+                                                   1 
+                                      √ 1 , √ −1
+                                    3          2    
+                                         1         0
+
+     zu einer Orthonormalbasis von R3 ?
+
+      (a) (Falsch) √12 (0, −1, 1)T
+
+      (b) (Richtig) √16 (1, 1, −2)T
+
+      (c) (Falsch) √13 (1, 1, −1)T
+
+      (d) (Falsch) (1, 0, 0)T
+ETH Zürich                            Basisprüfung, Gruppe A                       09.02.2020
+D-MAVT                                 Lineare Algebra I/II             Prof. N. Hungerbühler
+                                                                         
+                                                                    1 1 0
+  7. Welcher der folgenden Vektoren ist ein Eigenvektor der Matrix 1 0 1?
+                                                                    0 1 1
+
+      (a) (Falsch) (−2, 1, 1)T
+
+      (b) (Falsch) (0, 3, 2)T
+
+      (c) (Richtig) (1, −2, 1)T
+
+      (d) (Falsch) (0, 1, 1)T
+
+  8. Sei A die Matrix                                
+                                               1 −6 0
+                                          A = −6 1 0 .
+                                               0  0 3
+    und qA die quadratische Form von A. Welche Aussage ist dann falsch?
+
+      (a) (Falsch) Die quadratische Form qA ist indefinit.
+                                                
+                                     −2 0 0
+      (b) (Falsch) Die Matrix B =  0 3 0  hat dieselbe Signatur wie die Matrix A.
+                                      0 0 100
+
+      (c) (Falsch) Es gilt max qA (x) = 7.
+                            ∥x∥2 =1
+
+      (d) (Richtig) qA (x) = x21 − 6x1 x2 + x22 + 3x23 .
+
+  9. Für welchen Wert von a ∈ R ist die Matrix
+                                                 
+                                           0 1 0
+                                         1 0 a 
+                                           1 0 −a
+
+    orthogonal?
+
+      (a) (Falsch) −1
+                   √
+      (b) (Falsch) 2
+
+      (c) (Falsch) 1
+
+      (d) (Richtig) Es gibt kein a ∈ R so, dass die Matrix orthogonal ist.
+                                                         
+                                                       1       1 
+ 10. Sei V ⊂ R der Untervektorraum mit der Basis
+               3                                            
+                                                         1 , −3 . Was ist die Orthogonal-
+                                                                   
+                                                         0      0
+     projektion des Vektors (1, 2, 3)T auf V bezüglich des Standardskalarprodukts auf R3 ?
+                   (            )T
+                     √1 √2
+      (a) (Falsch)     5
+                         , 5, 0
+
+      (b) (Falsch) (0, 2, 0)T
+
+      (c) (Richtig) (1, 2, 0)T
+
+      (d) (Falsch) (1, 2, 3)T
+ETH Zürich                           Basisprüfung, Gruppe A                         09.02.2020
+D-MAVT                                Lineare Algebra I/II               Prof. N. Hungerbühler
+
+ 11. Sei U := {A ∈ R3×3 : A = AT und spur(A) = 0}. Welche der folgenden Aussagen is wahr?
+
+      (a) (Falsch) dim U = 6
+
+      (b) (Richtig) dim U = 5
+
+      (c) (Falsch) dim U = 3
+
+      (d) (Falsch) Die Menge U ist kein Untervektorraum von R3×3 .
+
+ 12. Was ist
+                                              √         
+                (      )  1  √e  4   −1 0  0    8 −   3 e      0
+                  0 1 0 √0    2 1  0 −1 0  7   3   −1
+                                                        √
+                                                             0
+                          17 π 7      0 0 −1    1   2     2    1
+                     √
+      (a) (Falsch)       2
+                     √
+      (b) (Falsch)       2+e
+
+      (c) (Richtig) 0
+                             √      √
+      (d) (Falsch) −e2 +         2−π 2
+
+ 13. Sei A ∈ Rn×n mit n > 1 eine quadratische Matrix. Welche der folgenden Aussagen ist im
+     Allgemeinen falsch?
+
+      (a) (Falsch) Wenn A symmetrisch ist, dann ist für jeden Eigenwert von A die geometrische
+          Vielfachheit gleich der algebraischen Vielfachheit.
+
+      (b) (Falsch) Falls n ungerade ist hat A einen reellen Eigenwert.
+
+      (c) (Falsch) Wenn die Anzahl verschiedener reeller Nullstellen des charakteristischen Po-
+          lynoms von A gleich n ist, dann ist A diagonalisierbar.
+
+      (d) (Richtig) Falls n gerade ist hat A einen reellen Eigenwert.
+
+ 14. Sei n > 1. Welche der folgenden Aussagen gilt nicht allgemein für A, B ∈ Rn×n ?
+
+      (a) (Falsch) det(AB) = det(BA).
+
+                                  −1 ) falls det(A) ̸= 0.
+                                1
+      (b) (Falsch) det(A) = det(A
+
+      (c) (Richtig) det(det(A)B) = det(A) det(B).
+
+      (d) (Falsch) det(AB) = det(AT ) · det(B)
+ETH Zürich                        Basisprüfung, Gruppe A                09.02.2020
+D-MAVT                             Lineare Algebra I/II      Prof. N. Hungerbühler
+                                               
+                                         −1 0 0
+ 15. Welches ist die Inverse der Matrix  0 1 2?
+                                          0 0 1
+
+      (a) (Falsch)                                  
+                                              −1 0 0
+                                              0 1 1
+                                                   2
+                                               0 0 1
+
+      (b) (Falsch)                                 
+                                             −1 0 0
+                                            0  1 0
+                                             0 −2 1
+
+      (c) (Richtig)                                
+                                             −1 0 0
+                                             0 1 −2
+                                              0 0 1
+
+      (d) (Falsch)                                 
+                                             1 0  0
+                                            0 −1 2 
+                                             0 0 −1
+
+ 16. Für welches a ∈ R ist die Matrix             
+                                             1 0 3
+                                            2 0 6
+                                             3 0 a
+    halbeinfach, aber nicht einfach?
+
+      (a) (Falsch) a = 0
+
+      (b) (Richtig) a = 9
+
+      (c) (Falsch) a = 1
+
+      (d) (Falsch) a = 6
+                                                              
+                                                   −1 −1 −1 −1
+                                                  0  1 −1 0 
+ 17. Welchen Wert hat die Determinante der Matrix 
+                                                  0
+                                                               ?
+                                                      2   2  3
+                                                    1 0   2  0
+
+      (a) (Falsch) 3
+
+      (b) (Falsch) −4
+
+      (c) (Falsch) −3
+
+      (d) (Richtig) 4
+ETH Zürich                         Basisprüfung, Gruppe A                          09.02.2020
+D-MAVT                              Lineare Algebra I/II                Prof. N. Hungerbühler
+
+ 18. Betrachten Sie die Abbildung f : R3 → R3 definiert durch
+                                      1               
+                               x1        √   − √12 0     x1     1
+                             x2  7→                   
+                                           2
+                                        √12  √1
+                                                2
+                                                    0   x 2  + 2
+                               x3         0    0    1    x 3    3
+
+    Welche der folgenden Aussagen ist wahr?
+
+      (a) (Falsch) Die Abbildung f beschreibt eine Translation mit dem Vektor (1, 2, 3)T gefolgt
+          von einer Drehung um 45 Grad um die x3 -Achse
+
+      (b) (Falsch) Die Abbildung f ist linear.
+
+      (c) (Richtig) Die Abbildung f beschreibt eine Rotation um 45 Grad um die x3 -Achse
+          gefolgt von einer Translation mit den Vektor (1, 2, 3)T .
+
+      (d) (Falsch) Die Abbildung f beschreibt eine Spiegelung an der x1 x2 -Ebene gefolgt von
+          einer Translation mit dem Vektor (1, 2, 3)T .
+
+ 19. Sei A ∈ R4×4 eine Matrix, die ähnlich zu
+                                                             
+                                               2   1    0   0
+                                             0    2    0   0
+                                        B := 
+                                             0
+                                                              
+                                                   0    1   0
+                                               0   0    0   1
+
+    ist, das heisst, A = T −1 BT für eine reguläre Matrix T . Welche der folgenden Aussagen ist
+    im Allgemeinen falsch?
+
+      (a) (Falsch) A ist nicht diagonalisierbar.
+
+      (b) (Falsch) spur(A) = 6.
+
+      (c) (Richtig) A hat die gleichen Eigenvektoren wie B.
+
+      (d) (Falsch) A hat die gleichen Eigenwerte wie B.
+
+ 20. Sei A ∈ Rm×n , sodass Ax = 0 nur die triviale Lösung hat. Welche Aussage ist dann sicher
+     korrekt?
+
+      (a) (Falsch) Für das Bild gilt: dim(im A) = 0.
+
+      (b) (Falsch) Für den Kern gilt: dim(ker A) = m.
+
+      (c) (Falsch) Es gilt: dim(im A) + dim(ker A) = mn.
+
+      (d) (Richtig) Für das Bild gilt: dim(im A) = n.
+ETH Zürich                            Basisprüfung, Gruppe A                            09.02.2020
+D-MAVT                                 Lineare Algebra I/II                  Prof. N. Hungerbühler
+
+     Die Handaufgaben 21 bis 23 sollen mit einem sauberen Lösungsweg dokumentiert werden.
+     Diese drei Aufgaben ergeben bei korrekter Lösung je 10 Punkte.
+
+ 21. (10 Punkte) Betrachten Sie für α ∈ R mit α ̸= − 14 die Differentialgleichung
+
+                                               y ′′ = αy + y ′ .                                 (1)
+
+     (a) (2 Punkte) Überführen Sie (1) durch Substitution in ein Differentialgleichungssystem
+         1. Ordnung der Form z ′ = Az, wobei A ∈ R2×2 .
+    (b) (2 Punkte) Bestimmen Sie die Eigenwerte der in Teilaufgabe (a) gefundenen Matrix
+        A.
+        Bemerkung: Falls Sie die Matrix A in (a) nicht bestimmen konnten, rechnen Sie mit
+                                               (       )
+                                                  0 1
+                                          A=             .
+                                                 4α 2
+
+     (c) (3 Punkte) Bestimmen Sie, in Abhängigkeit von α, die allgemeine Lösung von (1).
+         Bemerkung: Falls Sie die Eigenwerte
+                                       √
+                                                in Teil (b) nicht bestimmen konnten, verwenden
+         Sie als Eigenwerte λ1,2 = 41 ± 4+16α
+                                         2    .
+    (d) (3 Punkte) Bestimmen Sie die Lösung von (1) mit α = 2 und der Anfangsbedingung
+        y(0) = 1, y ′ (0) = −1.
+
+     Lösung:
+
+     (a)                                    ( ′) (      )( )
+                                             y      0 1   y
+                                                  =
+                                             y ′′   α 1   y′
+
+    (b) Das charakteristische
+                  √
+                              Polynom ist pA (λ) = λ2 − λ − α. Seine Nullstellen
+                                                                          √
+                                                                                    sind also
+        λ1,2 = 2 ± 2 . Für die alternative Matrix erhalten wir λ1,2 = 1 ±
+               1    1+4α                                                    4+16α
+                                                                             2    .
+     (c) In allen Fällen (eigentliche Aufgabe und Ersatzwerte) ergibt sich
+                                                                                 1
+                                                                           ̸ −
+                                y(t) = C1 exp(λ1 t) + C2 exp(λ2 t) falls α =
+                                                                                 4
+
+                                                                   √
+    (d) In der eigentlichen Aufgabe ergibt sich λ1,2 = 21 ± 1+8
+                                                            2   = 21 ± 32 . Für die Ersatzmatrix aus
+        (b) ergibt sich λ1,2 = 1 ± 3 und für die Ersatzeigenwerte aus (c) ergibt sich λ1,2 = 14 ± 3.
+        Wir erhalten als Bedingungen
+
+                                                    C1 + C2 = 1
+                                              C1 λ1 + C2 λ2 = −1
+
+           Es ergibt sich
+                                                      1 + λ2
+                                                 C1 =
+                                                      λ2 − λ1
+                                                      1 + λ1
+                                                 C2 =
+                                                      λ1 − λ2
+
+           Es ergibt sich für die eigentliche Aufgabe: C1 = 0 und C2 = 33 = 1. Für die Matrix aus
+                                                                                                   7
+           (b) ergibt sich C1 = 61 und C2 = 56 . Für die Ersatzeigenwerte aus (c) ergibt sich C1 = 24
+           und C2 = 1724 .
+ETH Zürich                           Basisprüfung, Gruppe A                              09.02.2020
+D-MAVT                                Lineare Algebra I/II                    Prof. N. Hungerbühler
+
+ 22. (10 Punkte) Betrachten Sie die Abbildung F : R3 → R3 , x 7→ Ax, gegeben durch die
+     Matrix                                       
+                                            1 0 1
+                                     A := 1 2 1
+                                            0 0 0
+    bezüglich der Standardbasis E = (e1 , e2 , e3 ).
+
+    a) (3 Punkte) Finden Sie die Eigenwerte von A sowie die zugehörigen Eigenvektoren. Ist
+       A diagonalisierbar? Begründen Sie Ihre Antwort.
+    b) (2 Punkte) Bestimmen Sie eine Basis vom Bild im A und Kern ker A.
+    c) (3 Punkte) Gegeben sei die Basis B = (e1 + 2e2 , −e3 , e2 + e3 ) von R3 . Finden Sie
+       die Übergangsmatrix T von B nach E (d.h. die Matrix T ∈ R3×3 , welche Koordinaten
+       bezüglich B auf Koordinaten bezüglich E abbildet) und ihre Inverse T −1 .
+    d) (2 Punkte) Berechnen Sie die Darstellungsmatrix [F ]B von F bezüglich B.
+
+    Lösung:
+
+     (a) Das charakteristische Polynom von A ist pA (λ) = −λ3 + 3λ2 − 2λ. Die Nullstellen sind
+         λ1 = 0, λ2 = 1, λ3 = 2. Die zugehörigen Eigenvektoren sind für α ∈ R \ {0}:
+
+                                             λ1 = 0 :α · (1, 0, −1)T
+                                             λ2 = 1 :α · (1, −1, 0)T
+                                             λ3 = 2 :α · (0, 1, 0)T
+
+         A ist diagonalisierbar, da alle Eigenwerte algebraische Vielfachheit 1 haben (alternativ:
+         die gefundenen Eigenvektoren sind linear unabhängig).
+     (b) Eine Basis des Bilds ist {(1, 1, 0)T , (0, 2, 0)T }. Dies ist eine Basis, da das Bild Dimension
+         2 hat (da der Kern Dimension 1 hat), alle Vektoren im Bild liegen (als Spalten von A)
+         und linear unabhängig sind. Eine Basis des Kerns ist {(1, 0, −1)T } (Eigenvektor zum
+         EW 0).
+     (c) Es gilt                                         
+                                                   1 0 0
+                                              T = 2 0 1 
+                                                   0 −1 1
+         Die Spalten von T sind die Elemente von B in E ausgedrückt. Die Inverse ist
+                                                         
+                                                1 0 0
+                                       T −1 = −2 1 −1 .
+                                               −2 1 0
+
+     (d) Die Darstellungsmatrix [F ]B von F bezüglich B ist
+                                                             
+                                                       1 −1 1
+                                   [F ]B = T −1 AT = 3 1 1 .
+                                                       3 1 1
+
+ 23. (10 Punkte) Auf dem Vektorraum V = R2×2 der reellen 2 × 2-Matrizen sei folgendes
+     Skalarprodukt gegeben:
+
+                                ⟨A, B⟩ := spur(AT B) für A, B ∈ R2×2 .
+                 √
+    Sei ∥A∥ :=    ⟨A, A⟩ die von diesem Skalarprodukt induzierte Norm.
+
+    (a) (2 Punkte) Verifizieren Sie, dass für jede Matrix M ∈ R2×2 gilt, dass ∥M ∥ = ∥M T ∥.
+ETH Zürich                         Basisprüfung, Gruppe A                               09.02.2020
+D-MAVT                              Lineare Algebra I/II                     Prof. N. Hungerbühler
+
+    (b) (4 Punkte) Sei S ⊂ V der Unterraum der reellen symmetrischen 2 × 2-Matrizen. Die
+        Menge                     {(      ) (        ) (     )}
+                                      1 0     1 0        1 1
+                             B :=          ,           ,
+                                      0 0     0 −1       1 0
+        ist eine Basis von S. Berechnen Sie aus B mit Hilfe des Gram-Schmidt-Orthogonali-
+        sierungsverfahrens eine Orthonormalbasis von S.
+                                                                            (     )
+                                                                              1 2
+    (c) (4 Punkte) Berechnen Sie die Orthogonalprojektion der Matrix A =            auf den
+                                                                              4 3
+        Unterraum S.
+        Bemerkung: Falls Sie Teil (b) nicht lösen konnten, verwenden Sie statt S den Raum
+        S ′ ⊂ V mit der Orthonormalbasis
+                                    {(     ) (      )      (     )}
+                                ′      1 0      0 0     1    0 1
+                              B :=           ,        ,√             .
+                                       0 0      0 1      2 −1 0
+
+    Lösung:
+
+    (a) Direkt, oder mit Zykel-Invarianz der Spur.
+    (b)
+                                       (    )
+                                        1 0
+                                 v1 =
+                                        0 0
+                                       (      ) (     ) (     )
+                                        1 0       1 0     0 0
+                                 vˆ2 =         −       =
+                                        0 −1      0 0     0 −1
+                                 v2 = vˆ2
+                                            (    )
+                                       1     0 1
+                                 v3 = √
+                                        2    1 0
+
+    (c) Für die eigentliche Aufgabe erhalten wir:
+                                                                   (         )     (    )
+                                                                       0 1          1 3
+                   ⟨A, v1 ⟩v1 + ⟨A, v2 ⟩v2 + ⟨A, v3 ⟩v3 = v1 − 3v2 + 3           =
+                                                                       1 0          3 3
+
+          Für die Ersatzbasis erhalten wir
+           ⟨ (        )⟩ (      ) ⟨ (          )⟩ (     ) ⟨      (     )⟩    (     )
+                  1 0      1 0             0 0      0 0       1    0 1    1    0 1
+             A,                   + A,                   + A, √           √
+                  0 0      0 0             0 1      0 1         2 −1 0      2 −1 0
+              (     ) (        ) (          ) (       )
+                1 0       0 0         0 1         1 1
+            =         +          −           =
+                0 0       0 3        −1 0        −1 3
+

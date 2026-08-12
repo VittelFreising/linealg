@@ -1,0 +1,2133 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[9pt]{mpscheatsheet}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \usepackage{xeCJK}
+  \setCJKmainfont[Scale=0.90,BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+  \setCJKsansfont[Scale=0.90,BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+  \setCJKmonofont[Scale=0.90]{Microsoft YaHei}
+  \XeTeXlinebreaklocale "zh"
+\else
+  \PackageError{LinAlg-CN}{请使用 XeLaTeX 编译中文版本}{运行 xelatex main.tex}
+\fi
+\usepackage[document]{ragged2e}
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{color}
+\usepackage{graphicx}
+
+
+\usepackage{xcolor}
+\usepackage{setspace}
+
+% 紧凑版：中文按视觉高度缩放，并减小行距与公式上下留白。
+\renewcommand{\baselinestretch}{0.98}
+
+
+
+\begin{document}
+
+\setlist[enumerate]{topsep=0.18em,parsep=0.08em,partopsep=0em}
+\setlist[itemize]{topsep=0.18em,parsep=0.08em,partopsep=0em}
+\setlength{\abovedisplayskip}{2.5pt plus 0.8pt minus 0.8pt}
+\setlength{\belowdisplayskip}{2.5pt plus 0.8pt minus 0.8pt}
+\setlength{\abovedisplayshortskip}{1.5pt plus 0.5pt minus 0.5pt}
+\setlength{\belowdisplayshortskip}{1.5pt plus 0.5pt minus 0.5pt}
+\setlength{\jot}{1.5pt}
+
+
+\lhead{LinAlg, erweitert 2026}
+\rhead{Runji Dong}
+\begin{center}
+    \textbf{LinAlg ZF 2026}
+    \newline
+    \footnotesize
+    Runji Dong basiert auf Julian Weber und Robin Frauenfelder\\
+    \tiny 
+    
+    模板 \textit{"mpscheatcheat"}：\textit{Micha Bosshart}、\textit{Marlin Strub}。\\
+    内容基于 \textit{N. Hungerbühler} 的课程、\textit{robinfr} 的 Cheatsheet 以及 \textit{"Formeln, Tabellen und Begriffe"}。部分内容为原文摘录。\\
+\end{center}
+ 
+\normalsize
+%Blocksatz
+\justifying
+
+    \section{Lineare Gleichungssysteme}
+        \subsection{Gaussalgorithmus}
+            任意 LGS 都可通过以下操作化为 Zeilenstufenform：
+            
+            \begin{enumerate}
+                \item 交换两行
+                \item 将一行的倍数加到另一行
+                \item 用非零标量乘某一行
+            \end{enumerate}
+        \subsection{Lösungen}
+        \begin{itemize}
+            \item $n$：未知数个数
+            \item $m$：方程个数
+            \item $r$：Rang，即 Zeilenstufenform 中非零行的个数
+        \end{itemize}
+        
+\iffalse
+        \begin{center}
+            \small
+            图示尚待调整
+            \begin{tabular*}{\textwidth/5}{ @{\extracolsep{\fill}} c c c c c c c | c}
+                        $x_{1}$ & $x_{2}$ & $x_{3} $ & $\cdots$ & $x_{j}$ & $\cdots$ & $x_{n}$ & 1 \\
+                        \hline
+                        $\otimes$ & $\times$ & $\times$ & $\cdots$ & $\times$ & $\cdots$ & $\times$ & $b_{1}$\\
+                        0 & 0 & $\otimes$ & $\cdots$ & $\times$ & $\cdots$ & $\times$ & $b_{2}$\\
+                        0 & 0 & 0 & $\cdots$ & $\times$ & $\cdots$ & $\times$ & $b_{3}$\\
+                        $\vdots$ & $\vdots$ & $\vdots$ &  & $\vdots$ &  & $\vdots$ & $\vdots$\\
+                        0 & 0 & 0 & $\cdots$ & $\otimes$ & $\cdots$ & $\times$ & $b_{r}$\\
+                        0 & 0 & 0 & $\cdots$ & 0 & $\cdots$ & 0 & $b_{r+1}$\\
+                        $\vdots$ & $\vdots$ & $\vdots$ &  & $\vdots$ &  & $\vdots$ & $\vdots$\\
+                        0 & 0 & 0 & $\cdots$ & 0 & $\cdots$ & 0 & $b_{m}$\\
+             \end{tabular*}
+             \normalsize
+         \end{center}
+\fi      
+            \footnote{来源：N. Hungerbühler 课程讲义，\textit{Zeilenstufenform}}
+            \begin{center}\includegraphics[width=\textwidth/5,keepaspectratio]{Zeilenstufenform.JPG}\end{center}
+        
+        
+        \begin{tabular}[h]{ll}
+            \textbf{无解：} & $\exists i>r:\ \tilde b_i\neq0$ \\
+            
+            \textbf{唯一解：} & 相容且 $r=n$ \\
+            
+            \textbf{无穷多解：} & $r<n$, $\tilde b_i=0\ \forall i>r$ \\ & 自由参数个数：$n-r$ \\ \\
+            
+            \textbf{$Ax=b$ 对任意 $b$}  & 满行秩：$r = m$；\\ 
+            \textbf{均可解} & 若 $m=n$，等价于 $Ax=0$  \\
+            & 只有平凡解，\\
+            & $detA \neq 0$ \\
+            
+            \textbf{$Ax=b$ 对任意 $b$} & $r=m=n$，\\
+            \textbf{均有唯一解} & $det A \neq 0$
+        
+        \end{tabular}
+        \textbf{MC-Schnelltest mit Rängen:} 令 $r=rang(A)$、
+        $\tilde r=rang(A|b)$，则
+        \begin{center}
+        \begin{tabular}{c|c}
+            $r<\tilde r$ & 无解\\
+            $r=\tilde r=n$ & 唯一解\\
+            $r=\tilde r<n$ & 无穷多解，$n-r$ 个参数
+        \end{tabular}
+        \end{center}
+        恒有 $r\leq\min\{m,n\}$；$r=$ Pivot 的个数。
+        \subsection{Homogenes LGS}
+        当 $b=0$ 时，LGS $Ax=b$ 称为 \textbf{homogen}。
+            \begin{itemize}
+                \item 总有平凡解 $\underline{x}=\underline{0}$。
+                \item 当 $det(A)\neq0$、$r=n$ 时，\textbf{只有}平凡解。
+                \item 当 $det(A)=0$、$rang(A)<n$ 时存在非平凡解。
+            \end{itemize}
+            \textbf{直观：} 解集就是 $ker(A)$，必经过原点。$rang(A)<n$ 表示输入方向中至少有一个被 $A$ 压到 0，因此出现非零解。
+         
+            
+    \section{Matrizen}
+        一个 $m\times n$ Matrix 有 $m$ 行、$n$ 列。
+        \begin{center}
+            \textit{"\textcolor{red}{Z}eilen \textcolor{red}{z}uerst, \textcolor{blue}{S}palten \textcolor{blue}{s}päter"}
+          % \\ \tiny \textit{- Norbert Hungerbühler, 2021 - } \normalsize
+        \end{center}
+
+        \begin{equation*}
+            \tiny
+            A =
+            \begin{pmatrix}
+            a_{11} & a_{12} & \cdots & a_{1n} \\
+            a_{21} & a_{22} & \cdots & a_{2n} \\
+            \vdots & \vdots &  & \vdots \\
+            a_{m1} & a_{m2} & \cdots & a_{mn}
+            \end{pmatrix}
+             \in \mathbb{R}^{m\times n} 
+        \end{equation*}
+        \normalsize
+        
+        \textbf{Notation:} $a_{ij}=(A)_{ij}$ 表示第 $i$ 行第 $j$ 列。\\
+        $a^{(i)}$ 表示 $A$ 的第 $i$ 个 Spaltenvektor，\\
+        $a^{[i]}$ 表示第 $i$ 个 Zeilenvektor。
+    \subsection{LGS in Matrixschreibweise}
+        LGS 可写成 Matrixform：$A\cdot x=b$。
+        \begin{equation*}
+            \footnotesize
+            \begin{tabular}[h]{ll}
+                \begin{tabular}[h]{l c|r}
+                    $x_{1}$ & $x_{2}$ & 1 \\
+                    \hline
+                    $a_{11}$ & $a_{12}$ & $b_{1}$\\
+                    $a_{21}$ & $a_{22}$ & $b_{2}$\\
+                    $a_{31}$ & $a_{32}$ & $b_{3}$\\
+                \end{tabular}
+                & $\leftrightarrow$
+                $\underbrace{
+                    \begin{pmatrix}
+                        a_{11} & a_{12} \\
+                        a_{21} & a_{22}  \\
+                        a_{31} & a_{32}  \\
+                    \end{pmatrix}
+                }_{A}$
+                $\cdot$ 
+                $\underbrace{
+                    \begin{pmatrix}
+                        x_{1} \\ x_{2}
+                    \end{pmatrix}
+                }_{x}$
+                =
+                $\underbrace{
+                    \begin{pmatrix}
+                        b_{1} \\ b_{2} \\ b_{3}
+                    \end{pmatrix}
+                }_{b}$
+            \end{tabular}
+        \end{equation*}
+        \normalsize
+    \subsection{Rechenregeln}
+        Multiplikation：
+        \begin{equation*}
+            A \cdot B = C \to c_{ik} = \sum_{j=1}^n a_{ij} \cdot b_{jk}
+        \end{equation*}
+        \begin{center}
+        按下图顺序相乘并求和。\footnote{来源：http://www.mathematrix.de/matrixmultiplikation/}
+            \includegraphics[width=\textwidth/5,keepaspectratio]{matrixmul2.png}
+        \end{center}
+        
+        
+        \textbf{Assoziativ- und Distributivgesetz:}
+        \begin{itemize}
+            \item $A + B = B + A$ 
+            \item $(A + B) + C = A + (B + C)$ 
+            \item $(A \cdot B) \cdot C=A(B \cdot C)$ 
+            \item $A \cdot (C + D) = A \cdot C + A \cdot D$ 
+        \end{itemize}
+        对 $\lambda,\mu\in\mathbb{R}$ 还成立：
+        \begin{itemize}
+            \item $\lambda  (A+B) = \lambda  A + \lambda  B$
+            \item $ \lambda  (\mu  A) = (\lambda  \mu) \cdot A$
+        \end{itemize}
+        一般\textbf{不满足} Kommutativ，即 $A\cdot B\neq B\cdot A$。
+        
+    
+    
+    \subsection{Diagonal- und Dreiecksmatrizen}
+            \textbf{Diagonalmatrix} 是仅 Hauptdiagonale 上元素可以非零的方阵 $(n\times n)$。
+            \tiny
+            \begin{equation*}
+                diag(d_{11},d_{22},\cdots,d_{nn}) = 
+                \begin{pmatrix}
+                 d_{11} & 0 & \cdots & 0 \\
+                 0 & d_{22} &\cdots&0\\
+                 && \ddots \\
+                 0 & 0 & \cdots & d_{nn}
+                \end{pmatrix}
+            \end{equation*}
+            \normalsize
+
+            \textbf{Dreiecksmatrix} 在 Hauptdiagonale 下方（Rechtsdreiecksmatrix）或上方（Linksdreiecksmatrix）全为零。
+            \tiny 
+            \begin{equation*}
+                R = 
+                \begin{pmatrix}
+                 r_{11} & r_{12} & \cdots & r_{1n} \\
+                 0 & r_{22} & \cdots & r_{2n} \\
+                 & & \ddots & \\
+                 0 & 0 & \cdots & r_{nn}\\
+                \end{pmatrix}
+                , L =
+                \begin{pmatrix}
+                  l_{11} & 0 & 0 & \cdots & 0 \\
+                  l_{21} & l_{22} & 0 & \cdots & 0 \\
+                  & & & \ddots \\
+                  l_{n1} & l_{n2} & l_{n3} & \cdots & l_{n n}\\
+                \end{pmatrix}
+            \end{equation*}
+            \normalsize
+            
+            特殊情形 \textbf{Einheitsmatrix：}
+            \begin{equation*}
+                \mathbb{I} = diag(1,\cdots,1) \in \mathbb{R}^{n \times n}
+            \end{equation*}
+            
+            Rechenregeln: $A^{m\times n} \cdot \mathbb{I}_{n} = \mathbb{I}_m \cdot A^{m \times n} = A^{m \times n}$\\
+            
+            \textbf{Kronecker-Symbol:}
+            \begin{equation*}
+                \delta_{ij} :=
+                \left\{
+                \begin{tabular}[h]{c c}
+                    1 & 若 $i=j$ \\
+                    0 & 若 $i\neq j$
+                \end{tabular}
+                \right.
+            \end{equation*}
+            特别地，$(\mathbb{I})_{ij}=\delta_{ij}$。\\
+            \textbf{对 Diagonal- und Dreiecksmatrizen：}
+            \begin{itemize}
+                \item $det(A)= a_{11} \cdot a_{22} \dots a_{nn}$
+                \item $eig(A) = \{ a_{11} , a_{22} , \dots , a_{nn} \}$
+                \item Diagonalmatrizen 两两可交换
+            \end{itemize}
+    \subsection{Transponierte}
+        将矩阵关于 Hauptdiagonale 镜像即可得到 Transponierte：
+        \begin{equation*}
+            (A^T)_{ij} := (A)_{ji}
+        \end{equation*}
+        \textbf{Bsp:}
+        \footnotesize
+        \begin{equation*}
+            \begin{pmatrix}
+              a & b & c \\
+              d & e & f \\
+            \end{pmatrix}^T
+            =
+            \begin{pmatrix}
+              a & d \\
+              b & e \\
+              c & f \\
+            \end{pmatrix}
+        \end{equation*}
+        \normalsize
+        \begin{itemize}
+            \item 若 $A^T=A$，则 $A$ 称为 \textbf{symmetrisch}；
+            \item 若 $A^T=-A$，则称为 \textbf{anti-/schiefsymmetrisch}。
+        \end{itemize}
+        \textbf{Rechenregeln}
+        
+        \begin{tabular}[h]{c|c}
+            $(A^T)^T = A$  &  $(AB)^T = B^T A^T$\\
+            $(A+B)^T = A^T + B^T$ &  $(A^T)^{-1} = (A^{-1})^T$\\
+            $(c \cdot A)^T = c \cdot A^T$ & $rang(A) = rang(A^T)$\\
+            $det(A^T) = det(A)$ & $eig(A^T) = eig(A)$\\
+            $spur(A^T)=spur(A)$
+        \end{tabular}
+
+    \subsection{Inverse Matrix}
+        对 $n\times n$-Matrix $A$，若存在 $n\times n$-Matrix $X$ 使 $AX=\mathbb{I}_n$，则称 $A$ \textbf{invertierbar} 或 \textbf{regulär}，$X$ 称为 $A$ 的 \textbf{Inverse}，记为 $A^{-1}$。\\
+        \textbf{成立：}
+        \begin{equation*}
+            A^{-1} A = A A^{-1} = \mathbb{I}
+        \end{equation*}
+        
+        \begin{itemize}
+            \item 非 \textbf{regulär} $\Rightarrow$ \textbf{singulär}
+            \item 若可逆，则 Inverse 唯一
+            \item $Ax = b \leftrightarrow x = A^{-1}b$
+            \item 只有方阵可能 invertierbar
+            \item $A$ invertierbar $\Longleftrightarrow Ax=b$ 对任意 $b$ 可解
+            \item $A$ invertierbar $\Longleftrightarrow Ax=0$ 只有平凡解
+            \item $A$ invertierbar $\leftrightarrow$ $det\,A \neq 0$
+            \item $A$ invertierbar $\Longleftrightarrow A^T$ invertierbar
+            \item $A$ symmetrisch $\Longleftrightarrow A^{-1}$ symmetrisch
+            \item $A$ invertierbar $\Longleftrightarrow$ 不存在 EW $\lambda=0$
+            \item $A,B$ 均 invertierbar $\Longleftrightarrow AB$ invertierbar
+        \end{itemize}
+        
+        \textbf{用 Gauss-Jordan 求 $A^{-1}$} \\
+        左边写待求逆矩阵，右边写 Einheitsmatrix；使用 \textit{1.1} 的行变换，直到左边成为 Einheitsmatrix，此时右边即为 Inverse。
+
+        \textbf{$2\times2$-Formel:}
+        \footnotesize
+        \begin{equation*}
+            \begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}
+            =\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix},\qquad ad-bc\neq0
+        \end{equation*}
+        \normalsize
+        
+        
+        \tiny
+        \begin{equation*}
+            \left(
+                \begin{array}{ccc|ccc}
+                1 & 2 & 0 & 1 & 0 & 0 \\
+                2 & 3 & 0 & 0 & 1 & 0\\
+                3 & 4 & 1 & 0 & 0 & 1\\
+                \end{array}
+            \right) 
+            \rightarrow
+            \left(
+            \begin{array}{ccc|ccc}
+                1 & 0 & 0 & -3 & 2 & 0 \\
+                0 & 1 & 0 & 2 & -1 & 0 \\
+                0 & 0 & 1 & 1 & -2 & 1 \\
+                \end{array}
+            \right)
+        \end{equation*}
+        \normalsize
+        \textbf{Rechenregeln: } \\
+        \footnotesize
+        \begin{tabular}[h]{c | c}
+            $A^{-1} A = \mathbb{I}$ & $(A^{-1})^{-1} = A$\\
+            $(AB)^{-1} = B^{-1} A^{-1}$ & $(A^T)^{-1} = (A^{-1})^T$\\
+            $\mathbb{I}^{-1} = \mathbb{I}$ & $(A^k)^{-1} = (A^{-1})^k$\\
+            $(c \cdot A)^{-1} = c^{-1} \cdot A^{-1}$ & $rang(A) = rang(A^{-1})$\\
+            $det(A^{-1}) = \frac{1}{det(A)}$ & $eig(A^{-1}) = \{\lambda^{-1}:\lambda\in eig(A)\}$
+        \end{tabular}
+        \normalsize
+
+    \subsection{Orthogonale Matrizen}
+        若满足下式，$n\times n$-Matrix 称为 \textbf{orthogonal}：
+        \begin{equation*}
+            A^T A = \mathbb{I}_n 
+        \end{equation*}
+        
+        即各 Spaltenvektor 长度为 1 且两两正交。与 orthogonale Matrix 相乘只旋转或反射向量，不改变长度。
+        
+        \textbf{性质：}
+        
+        \begin{itemize}
+            \item $A$ invertierbar，且 $A^{-1}=A^T$
+            \item $A$ orthogonal $\Longleftrightarrow A^{-1}$ orthogonal
+            \item $A,B$ orthogonal $\Rightarrow AB$ orthogonal
+            \item $\mathbb{I}_n$ orthogonal
+            \item $A$ orthogonal $\Longleftrightarrow$ 各行/列长度为 1 且两两正交\\
+            \item 所有 EW $\lambda$ 满足 $|\lambda|=1$
+            \item 不同 EW 对应的 EV 正交
+            \item $\parallel A \parallel = 1$
+            \item $|det(A)| = 1$
+            \item $\langle Ax,Ay\rangle=\langle x,y\rangle$ 且 $\|Ax\|_2=\|x\|_2$
+        \end{itemize}
+        在 $\mathbb{R}^2$ 中：$det(A)=1$ 保持定向（Drehung），
+        $det(A)=-1$ 反转定向（Spiegelung）。若 $A$ 还 symmetrisch，则
+        $A^2=I$ 且 $eig(A)\subset\{-1,1\}$。
+        \textbf{Drehung/Spiegelung:}
+        \begin{gather*}
+            R(\alpha)=\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix},\\
+            H=\mathbb{I}-2nn^T\quad (\|n\|_2=1)
+        \end{gather*}
+    \subsection{Symmetrische Matrizen}
+    若满足下式，$A\in\mathbb{R}^{n\times n}$ 称为 \textbf{symmetrisch}：
+    \begin{equation*}
+        A^T=A
+    \end{equation*}
+    则：
+    \begin{itemize}
+        \item $A$ 的所有 EW 均为实数
+        \item $A^TA$ 与 $AA^T$ 总是 symmetrisch
+        \item 若 $x$ 是 EW $\lambda$ 的 EV，则 $\overline{x},\operatorname{Re}(x),\operatorname{Im}(x)$ 也对应同一 EW（向量非零时）
+        \item 不同 EW 对应的 EV 正交
+        \item $A$ halbeinfach，因此 diagonalisierbar
+        \item $A$ 有一组 orthonormale Eigenbasis
+        \item 存在 orthogonale Matrix $T$，使 $T^{-1}AT=T^TAT$ 为对角阵
+    \end{itemize}
+    \subsection{LR-Zerlegung}
+        \textbf{问题：} 对不同的 $b$，如何高效求解 $Ax=b$？思路：
+        \begin{equation*}
+            A = LR
+        \end{equation*}
+        用 \textbf{Gaussalgorithmus}（\textbf{不交换行}）将 $A$ 分解为 Linksdreiecksmatrix $L$ 与 Rechtsdreiecksmatrix $R$ 的乘积。
+        
+        \textbf{然后：} 按以下两步求解 $Ax=b$：
+       \begin{enumerate}
+           \item 用 Vorwärtseinsetzen 解 $Ly=b$
+           \item 用 Rückwärtseinsetzen 解 $Rx=y$
+       \end{enumerate}
+       因而：
+       \begin{equation*}
+           Ax=LRx=Ly=b
+       \end{equation*}
+       \textbf{步骤：}
+       \tiny
+       \begin{center}
+           \textbf{Bsp:} 使用 $A$ 的 LR-Zerlegung 求解 $Ax=b$，其中 $A=
+           \begin{pmatrix}
+             2 & 5 \\
+             4 & 12
+           \end{pmatrix}$
+        \end{center}
+       \normalsize
+       \begin{enumerate}
+           \item 对 $A$ 作 Gauss 消元。每产生一个零，就在\textbf{该位置}记录被减行的倍数。
+           \tiny
+           \begin{equation*}
+               \begin{pmatrix}
+                 2 & 5\\
+                 4 & 12\\
+               \end{pmatrix}
+               \to
+               \begin{pmatrix}
+                 2 & 5 \\
+                 \fbox{2} & 2
+               \end{pmatrix}
+           \end{equation*}
+           \begin{center}
+               \fbox{2}：第 \textcircled{2} 行减去第 \textcircled{1} 行的 \textbf{2} 倍
+           \end{center}
+           \normalsize
+           \item 确定 $L,R$。$L$ 的 Hauptdiagonale 为 1，并填入步骤 1 记录的倍数；$R$ 是消元后的矩阵，记录位置改为 0。
+           \tiny
+           \begin{equation*}
+               \begin{pmatrix}
+                 2 & 5 \\
+                 \fbox{2} & 2
+               \end{pmatrix}
+               \to
+               L=
+               \begin{pmatrix}
+                 1 & 0\\
+                 \fbox{2} & 1 \\
+               \end{pmatrix}
+               \: R=
+               \begin{pmatrix}
+                 2 & 5\\
+                 \textbf{0} & 2\\
+               \end{pmatrix}
+           \end{equation*}
+           \normalsize
+           \item 解 $Ly=b$
+           \item 解 $Rx=y$
+       \end{enumerate}
+       \subsubsection{LRP-Zerlegung mit Permutationsmatrix}
+       
+       \footnotesize
+       \textbf{Def:} 若 $P$ 可由 $\mathbb{I}_n$ 交换行得到，则 $n\times n$-Matrix $P$ 称为 \textbf{Permutationsmatrix}。\\
+       \normalsize 
+       \begin{equation*}
+           P A = LR
+       \end{equation*} \\
+       若 LR-Zerlegung 中必须交换行，则把交换记录在 $P$ 中：在 $A$ 左侧写 Einheitsmatrix，并对两者执行相同的行交换。
+       \tiny
+       \begin{equation*}
+            \left(
+                \begin{array}{cc|cc}
+                1 & 0 & 1 & 2 \\
+                0 & 1 & 3 & 4 \\
+            \end{array}
+            \right) 
+            \rightarrow
+            \left(
+            \begin{array}{cc|cc}
+                0 & 1 & 3 & 4 \\
+                1 & 0 & 1 & 2 \\
+            \end{array}
+            \right)
+        \end{equation*}
+        \normalsize
+        \textbf{求解步骤：}
+        \begin{enumerate}
+            \item 求 LR-Zerlegung $PA=LR$。
+            \item 用 Vorwärtseinsetzen 解 $Ly=Pb$。
+            \item 用 Rückwärtseinsetzen求 $Rx=y$ 的解集。
+        \end{enumerate}
+    \section{Determinante}
+        \textbf{Determinante} 为每个 $n\times n$-Matrix 对应一个数。
+        \begin{center}
+            Notation：$det\,A$ 或 $|A|$
+        \end{center}
+        \footnotesize 几何上，Determinante 表示线性变换对向量张成面积或体积的有向缩放倍数。\\
+        \normalsize
+        \textbf{Zeilen-/Spalteneigenschaften}
+        \begin{enumerate}
+            \item 交换 $A$ 的两行或两列，Determinante 变号。
+            \item 将一行或一列的倍数加到另一行或列，Determinante 不变。
+
+        \end{enumerate}
+        \textbf{Zeileneigenschaften:}\footnote{来源：N. Hungerbühler 课程讲义，Determinanten}\\
+        \includegraphics[width=\textwidth/7,keepaspectratio]{Zeilensatz-removebg-preview.png}\\
+        \textbf{Spalteneigenschaften:}\\
+        \includegraphics[width=\textwidth/5,keepaspectratio]{Zeilensatz2-removebg-preview.png}
+        
+        \textbf{Folgerungen}
+        \begin{enumerate}
+            \item 若 $A$ 有两行相同，则 $det\,A=0$
+            \item 若 $A$ 有零行，则 $det\,A=0$
+            \item $det(\alpha \cdot A^{n \times n}) = \alpha^n \cdot det\,A$
+            
+        \end{enumerate}
+    \subsection{Rechenregeln}
+    \begin{center}
+        \begin{tabular}{c}
+             $det \,A = det \, A^T$\\
+             $det(AB) = det\, A \, det\,B$ \\
+             $det(A^k)=det(A)^k,\quad det(A^TA)=det(A)^2$\\
+             $det \, A^{-1} = \frac{1}{det \, A}$\\
+             $det(diag(d_{1},d_{2},\cdots,d_{n})) = d_{1}\cdot d_{2} \cdot \cdots d_{n}$\\
+             $det(Dreiecksmatrix) =d_{1}\cdot d_{2} \cdot \cdots d_{n}$\\
+             $det(\mathbb{I}) = 1$
+        \end{tabular}
+    \end{center}
+        对 $n\times n$-Matrizen：
+    \begin{center}
+        \begin{tabular}{c}
+             $det(\lambda A) = \lambda^n (detA)$\\
+             $det(AB) = det(BA)$\\
+        \end{tabular}
+    \end{center}
+    若 $A\in\mathbb{R}^{n\times n}$ 且 $PA=LR$ 是其 LR-Zerlegung，则：
+    \begin{equation*}
+        det(A) = det(P)\cdot det(R)
+    \end{equation*}
+
+    \subsection{Zusammenhänge}
+    对 $n\times n$-Matrix $A$，以下条件等价：
+    \begin{itemize}
+        \item $A$ invertierbar
+        \item $det \, A \neq 0$
+        \item $Rang(A) = n$
+        \item 对每个 $b$，LGS $Ax=b$ 都可解
+        \item LGS $Ax=b$ 有唯一解
+        \item HLGS $Ax=0$ 只有平凡解
+        \item $A$ 的行/列 linear unabhängig
+        \item $A$ 的列 $v_1,\ldots,v_n\in\mathbb{R}^n$ 构成 $\mathbb{R}^n$ 的 Erzeugendensystem
+    \end{itemize}
+    \begin{center}
+    
+        \begin{tabular}{|c|c|c|c|}
+            \hline
+            $rang(A)$ & $det\,A$ & LGS & 结论 \\
+            \hline
+             $=n$ & $\neq 0$ & $Ax=0$ & 只有平凡解\\
+             \hline
+             $<n$ & $=0$ & $Ax=0$ & 无穷多解\\
+             \hline
+             $=n$ & $\neq 0$ & $Ax=b$ & 对每个 $b$ 有唯一解\\
+             \hline
+             $<n$ & $=0$ & $Ax=b$ & 依 $b$ 而定：无解\\
+             & & & 或无穷多解\\
+             \hline
+        \end{tabular}
+    \end{center}
+    \subsection{MC-Schnelltest: $det(A)=0$}
+    对 $A\in\mathbb{R}^{n\times n}$，以下条件等价：
+    \small
+    \begin{equation*}
+    \begin{split}
+      det(A)=0 &\Longleftrightarrow rang(A)<n
+      \Longleftrightarrow ker(A)\neq\{0\}\\
+      &\Longleftrightarrow 0\text{ 是 EW}
+      \Longleftrightarrow A\text{ singulär}\\
+      &\Longleftrightarrow \text{行/列 linear abhängig}.
+    \end{split}
+    \end{equation*}
+    \normalsize
+    因而这些列\textbf{不能}构成 $\mathbb{R}^n$ 的 Basis。
+    出现零行/零列或成比例的行/列时，可立即判定 $det(A)=0$。
+    \textbf{易错点：} 一般 $det(A+B)\neq det(A)+det(B)$；
+    $det(-A)=(-1)^n det(A)$ 且 $det(cA)=c^n det(A)$。
+    \subsection{Berechnung der Determinante}
+        \textbf{Formeln:} \\
+        \footnotesize
+        \begin{tabular}{cl}
+        \\
+            $1\times 1$: & $|a| = a$  \\
+            \\
+            $2 \times 2$: & 
+            $\begin{vmatrix}
+                    a & b \\
+                    c & d \\
+            \end{vmatrix}$
+            $ = ad \: - \: cb$ \\
+            \\
+            $3\times 3$:&
+            $\begin{vmatrix}
+                a & b & c \\
+                d & e & f \\
+                g & h & i \\
+            \end{vmatrix}$
+            $ = aei + bfg + cdh -gec-hfa-idb$
+        \end{tabular}
+        \normalsize \\
+        
+        \textbf{Laplace'scher Entwicklungssatz}\\
+        当某行或某列含有较多零时：
+        \begin{enumerate}
+            \item 选择零较多的一行或一列
+            \item 按棋盘规则交替分配正负号
+            \item 对每个元素删去所在行列，计算对应 Unterdeterminante
+            \item 将元素、符号与 Unterdeterminante 相乘后求和
+        \end{enumerate}
+        \textbf{Bsp:} 按第一列展开
+        \tiny
+        \begin{equation*}
+            \begin{vmatrix}
+                    \textcolor{red}{1} & 2 & 1 \\ 
+                    \textcolor{green}{3} & 8 & 5 \\
+                    \textcolor{blue}{0} & 3 & 2\\
+            \end{vmatrix}
+            = \textbf{+} \textcolor{red}{1} \cdot 
+            \begin{vmatrix}
+                    8 & 5 \\
+                    3 & 2\\
+            \end{vmatrix}
+            \textbf{-}\: \textcolor{green}{3} \cdot
+            \begin{vmatrix}
+                    2 & 1 \\
+                    3 & 2 \\
+            \end{vmatrix} 
+            \textbf{+} \textcolor{blue}{0}
+            \:
+            \begin{pmatrix}
+                    \textcolor{red}{+} & - & +\\
+                    \textcolor{green}{-} & + & -\\
+                    \textcolor{blue}{+} & - & +\\
+            \end{pmatrix}
+        \end{equation*}
+        \normalsize
+        
+        \textbf{Blocksatz\footnote{来源：\textit{robinfr} 的 LinAlg Cheatsheet}}
+        \begin{center}
+            \includegraphics[width=\textwidth/5,keepaspectratio]{Unbenannt-removebg-preview.png}
+        \end{center}
+    \section{Vektorräume}
+            设 $V$ 为非空集合。若定义了下列两种运算并满足公理，则 $V$ 称为 \textbf{reeller Vektorraum} (VR)：\\
+            \begin{tabular}{c@{\hskip 0.6cm} c}
+                \textbf{Innere Operation} & \textbf{Äussere Operation} \\
+                    $\oplus : \: V \times V \to V$ & $\odot: \mathbb{R} \times V \to V$ \\
+                    $(a,b) \mapsto a \oplus b$ & $ (\alpha , a) \mapsto \alpha \odot a$\\
+            \end{tabular}
+            \newline 并满足以下 Axiome：\\
+            
+            \textbf{Axiome:}\\
+            \footnotesize
+            \begin{tabular}{l@{\hskip 0.2cm} l@{\hskip 0.2cm} l}
+            A1 & $\forall u,v \in V$: & $u \odot v = v \odot u$ \\
+            A2 & $\forall u,v,w \in V$: & $(u\oplus v) \oplus w = u \oplus (v \oplus w)$\\
+            A3 & $\exists 0 \in V$ & $u \oplus 0 = u$ \\
+             & $\forall u \in V$: & \\
+            A4 & $\forall u \in V$ & $u \oplus (-u)=0$\\
+             & $\exists -u \in V$: & \\
+            M1 & $\forall \alpha, \beta \in \mathbb{R}$ & $(\alpha\odot \beta)\odot u = \alpha(\beta \odot u)$\\
+             & $\forall u \in V$: & \\
+            M2 & $\forall \alpha, \beta \in \mathbb{R}$ & $(\alpha \oplus \beta)u = \alpha u \oplus \beta u$，且 \\
+             & $\forall u,v \in V$: & $\alpha \odot (u \oplus v) = \alpha \odot u \oplus \alpha \odot v $\\
+            M3 & $ \forall u \in V$: & $1 \odot u = u$ \\
+            \\
+            \end{tabular}
+            \normalsize
+            
+            向量 $0\in V$ 称为 \textbf{Nullvektor}。
+            
+            \textbf{性质：}\\
+            若 $V$ 是 Vektorraum，则：
+            \begin{enumerate}
+                \item $V$ 中只有\textbf{一个} Nullvektor
+                \item $\Vec{b} + \Vec{a} = \Vec{a} \to \Vec{b} = 0$
+                \item $\forall \alpha \in \mathbb{R}: \: \alpha \Vec{0} = \Vec{0}$
+                \item $\forall \Vec{a} \in V : \: 0 \Vec{a} = \Vec{0}$
+                \item $\forall \Vec{a} \in V : \: (-1)\Vec{a} = -\Vec{a}$
+            \end{enumerate}
+            
+
+            
+        \subsection{Unterräume}
+            \textbf{Def:} VR $V$ 的非空子集 $U$ 若满足下列条件，则称为 $V$ 的 \textbf{Unterraum} (UR)：
+            \begin{tabular}{l@{\hskip 0.25cm} l@{\hskip 0.25cm} l}
+                1. & $\forall a,b \in U:$ & $a \oplus b \in U$ \\
+                2. & $\forall a \in U, \forall \alpha \in \mathbb{K}:$ & $\alpha \odot a \in U$\\ 
+            \end{tabular}
+            \begin{itemize}
+                \item Unterraum 本身也是 Vektorraum
+                \item Unterraum 必须包含 Nullvektor
+                \item $\{0\}$ 与 $V$ 都是 $V$ 的 UR
+            \end{itemize}
+            \textbf{Satz:}\\
+            若 $U_1,U_2$ 是同一 VR 的 UR，则：
+            \begin{enumerate}
+                \item $U_1\cap U_2$ 仍是 UR
+                \item $U_1+U_2:=\{u_1+u_2\mid u_1\in U_1,u_2\in U_2\}$ 仍是 UR
+            \end{enumerate}
+        \subsection{Linearkombinationen}
+            对 VR $V$ 中的向量 $v_1,\ldots,v_n$ 及 $\alpha_1,\ldots,\alpha_n\in\mathbb{R}$，
+            \begin{equation*}
+                v := \sum_{i=1}^{n} \alpha_{i} v_{i}
+            \end{equation*}
+            称为 $v_1,\ldots,v_n$ 的 \textbf{Linearkombination} (LK)。\\
+            \footnotesize
+            即由这些向量的线性组合得到的所有向量。
+            \normalsize
+        \subsection{Lineare Unabhängigkeit}
+            若下式只有平凡解，则 $v_1,\ldots,v_n\in V$ 称为 \textbf{linear unabhängig}：
+            \begin{equation*}
+                \sum_{i = 1}^{n} \alpha_{i} v_{i} = 0
+            \end{equation*}
+            即仅有 $\alpha_1=\cdots=\alpha_n=0$；否则称为 \textbf{linear abhängig}。\\
+            \footnotesize  
+            若 Nullvektor \textbf{只能}由平凡系数表示，则向量 linear unabhängig；若存在非平凡系数表示，则 linear abhängig。
+            \normalsize
+            
+            \textbf{检查 Lineare Abhängigkeit：}
+            \begin{enumerate}
+                \item 将向量作为列组成 Matrix
+                \item Rang 即最大线性无关向量个数
+            \end{enumerate}
+            \textbf{Satz:}\\
+            若 $dim(V)=n$，则：
+            \begin{enumerate}
+                \item 多于 $n$ 个向量必 linear abhängig
+                \item 少于 $n$ 个向量不能生成 $V$
+            \end{enumerate}
+        
+        
+        \subsection{Span, Erzeugendensystem, Basis} \label{Basis}
+            $span\{v_1,\ldots,v_n\}$ 表示 $v_i$ 的所有有限 Linearkombination 的集合。\\
+            若 $span\{v_1,\ldots,v_n\}=V$，则 $\{v_1,\ldots,v_n\}$ 称为 $V$ 的 \textbf{Erzeugendensystem}。
+            \\
+            若 \textbf{Erzeugendensystem} 中的 $v_i$ linear unabhängig，则称其为 \textbf{Basis}。\\
+            
+            
+            \textbf{从 Erzeugendensystem 求 Basis：}\\
+            \textbf{思路：} 用 Gaussalgorithmus 消去线性相关向量。
+            \begin{enumerate}
+                \item 将 $v_i^T$ 作为行组成 Matrix
+                \item Gauss 消元至 Zeilenstufenform
+                \item 非零行即为 Basisvektoren
+            \end{enumerate} 
+            \subsubsection{Folgerungen}
+            对 $v_1,\ldots,v_k\in\mathbb{R}^n$ 与 $A=(v_1|\cdots|v_k)\in\mathbb{R}^{n\times k}$，以下条件等价：
+            \begin{itemize}
+                \item $v_1,\ldots,v_k$ 是 $\mathbb{R}^n$ 的 Erzeugendensystem
+                \item 每个 $b\in\mathbb{R}^n$ 都是这些向量的 LK
+                \item 对每个 $b\in\mathbb{R}^n$，$\sum_{i=1}^k x_i v_i=b$ 可解
+                \item 对每个 $b\in\mathbb{R}^n$，LGS $Ax=b$ 可解
+                \item $rang(A)= n$.
+            \end{itemize}
+            若向量个数小于空间维数，则不可能成为 Erzeugendensystem。例如生成 $\mathbb{R}^3$ 至少需要 3 个向量。\\
+            
+            \textbf{Merksatz:} $rang(A)$ 是 $A$ 中线性无关行或列的最大个数。
+            \textbf{MC-Schnelltest in $dim(V)=n$:}
+            对恰好 $n$ 个向量：
+            \begin{equation*}
+                lin.\ unabh.\ \Longleftrightarrow span=V
+                \Longleftrightarrow Basis.
+            \end{equation*}
+            在 $\mathbb{R}^n$ 中还等价于 $rang(v_1|\cdots|v_n)=n
+            \Longleftrightarrow det(v_1|\cdots|v_n)\neq0$.
+            多于 $n$ 个必相关；少于 $n$ 个不能张成 $V$。
+        \subsection{Koordinaten}
+            若 $V$ 的 Basis 为 $\mathcal B=\{b_1,\ldots,b_n\}$，则每个 $x\in V$ 都能唯一写为 LK：
+            \begin{equation*}
+                x = \sum_{i=1}^{n} x_{i}b_{i}
+            \end{equation*}
+            系数 $x_1,\ldots,x_n$ 称为 $x$ 关于 Basis $\mathcal B$ 的 \textbf{Koordinaten}。注意：坐标依赖所选 Basis。\textbf{直观：} Basis 是坐标尺；Erzeugend 保证“能表示”，linear unabhängig 保证“表示唯一”。
+    \section{Lineare Abbildungen}
+        设 $V,W$ 为实 VR。若满足下列条件，则
+        \begin{equation*}
+            \mathcal{F}:V \to W, x \mapsto \mathcal{F}(x)
+        \end{equation*}
+        称为 \textbf{lineare Abbildung}：对所有 $x,y\in V$、$\alpha\in\mathbb{R}$，
+        \begin{itemize}
+            \item $\mathcal{F}(x + y) = \mathcal{F}(x) + \mathcal{F}(y)$
+            \item $\mathcal{F}(\alpha x)= \alpha \mathcal{F}(x)$
+        \end{itemize}
+        \textbf{性质：}
+        \begin{itemize}
+            \item Identität：$\mathcal F:V\to V, x\mapsto x$
+            \item 必须把 0 映到 0
+        \end{itemize}
+        \textbf{MC-Fallen:} $F(0)=0$ 只是必要条件，并不充分。Translation 不是线性的。
+        Komposition 满足 $[F\circ G]=[F][G]$，注意乘法顺序。
+        \textbf{几何判断：} 线性映射可以缩放、旋转、反射或投影；若发生平移或弯曲，则不是线性映射。
+        
+        \subsection{Lineare Abb. und Matrizen}
+            每个 lineare Abbildung $\mathcal F:V^n\to W^m$ 都可由 $m\times n$-\textbf{Matrix} 表示。取 $V$ 的 Basis $\mathcal B=(b_1,\ldots,b_n)$ 与 $W$ 的 Basis $\mathcal C=(c_1,\ldots,c_m)$，令
+            \begin{gather*}
+                [x]_\mathcal{B} = 
+                \begin{pmatrix}
+                    x_1 \\
+                    \vdots \\
+                    x_n
+                \end{pmatrix}
+                \quad [y]_\mathcal{C}= 
+                \begin{pmatrix}
+                    y_1\\
+                    \vdots\\
+                    y_m
+                \end{pmatrix}
+            \end{gather*}
+            分别为 $x$ 与 $y=\mathcal F(x)$ 关于 $\mathcal B,\mathcal C$ 的 Koordinatenvektoren，则：
+            \begin{equation*}
+                [y]_\mathcal{C} = A[x]_\mathcal{B}
+            \end{equation*}
+            其中
+            \begin{equation*}
+                A = ([\mathcal{F}(b_1)]_\mathcal{C} \dots [\mathcal{F}(b_n)]_\mathcal{C})
+            \end{equation*}
+            即 $A$ 的第 $i$ 列是 $\mathcal F(b_i)$ 关于 $\mathcal C$ 的 Koordinatenvektor。\\
+            \textbf{Definition:} $A$ 称为 $\mathcal F$ 关于 Basen $\mathcal B,\mathcal C$ 的 \textbf{Darstellungsmatrix}。\\
+            \textbf{直观：} $\mathcal F$ 是实际变换，Matrix 只是它在指定输入/输出 Basis 下的数字说明书；换 Basis 会改变 Matrix，但不会改变 $\mathcal F$ 本身。
+            示意图\footnote{来源：N. Hungerbühler 课程讲义，\textit{Lineare Abbildungen und Matrizen}}：
+            \begin{center}\includegraphics[width=\textwidth/5,keepaspectratio]{Darstellungsmatrix.JPG}\end{center}
+            \subsubsection{Beispiel:}
+                设 $V$ 是次数 $\leq2$ 的多项式 VR，Basis 为 $\mathcal B=\{\textcolor{red}{1},\textcolor{green}{x},\textcolor{blue}{x^2}\}$；$W$ 是仿射线性函数 VR，Basis 为 $\mathcal C=\{1,x\}$。求导映射
+                \begin{equation*}
+                    \mathcal{F}:V \to W, p \mapsto p ^\prime
+                \end{equation*}
+                是线性的，并且
+                \begin{gather*}
+                    \mathcal{F}(\textcolor{red}{1}) = \frac{d}{dx} \textcolor{red}{1} = 0, \mathcal{F}(\textcolor{green}{x}) = \frac{d}{dx} \textcolor{green}{x} = 1,\\ \mathcal{F}(\textcolor{blue}{x^2}) = \frac{d}{dx}\textcolor{blue}{x^2} = 2x
+                \end{gather*}
+                因此
+                \small
+                \begin{gather*}
+                    [\mathcal{F}(\textcolor{red}{1})]_\mathcal{C} = \textcolor{red}{\begin{pmatrix}
+                        0 \\
+                        0\\
+                    \end{pmatrix}},
+                    [\mathcal{F}(\textcolor{green}{x})]_\mathcal{C}= \textcolor{green}{\begin{pmatrix}
+                        1 \\
+                        0\\
+                    \end{pmatrix}},
+                    [\mathcal{F}(\textcolor{blue}{x^2})]_\mathcal{C}= \textcolor{blue}{\begin{pmatrix}
+                        0 \\
+                        2 \\
+                    \end{pmatrix}}
+                \end{gather*}
+                \normalsize
+                得到 Darstellungsmatrix
+                \begin{gather*}
+                    A = \begin{pmatrix}
+                        \textcolor{red}{0} & \textcolor{green}{1} & \textcolor{blue}{0} \\
+                        \textcolor{red}{0} & \textcolor{green}{0} & \textcolor{blue}{2}\\
+                    \end{pmatrix}
+                \end{gather*}
+                检验：对多项式 $p(x)=a+bx+cx^2$，
+                \begin{gather*}
+                    [p(x)]_\mathcal{B}= \begin{pmatrix}
+                        a \\ b\\ c \\
+                    \end{pmatrix}
+                \end{gather*}
+                且
+                \begin{gather*}
+                     [p ^\prime (x)]_\mathcal{C} = [b + 2cx]_\mathcal{C}= \begin{pmatrix}
+                        b \\ 2c
+                    \end{pmatrix}
+                \end{gather*}
+                直接计算可验证 $[p'(x)]_\mathcal C=A[p(x)]_\mathcal B$。
+        \subsection{Kern und Bild}
+            \textbf{Def.} 若 $\mathcal F:V\to W$ 是 lineare Abbildung，则
+            \begin{itemize}
+                \item $ker(\mathcal F):=\{x\in V:\mathcal F(x)=0\}\subset V$ 是 $\mathcal F$ 的 \textbf{Kern}；
+                \item $im(\mathcal F):=\{\mathcal F(x):x\in V\}\subset W$ 是 $\mathcal F$ 的 \textbf{Bild}。
+            \end{itemize}
+            Matrix/Abbildung 的 \textbf{Kern} 是所有被映到 Nullvektor 的向量集合。Kern 越大，变换丢失的输入信息越多。\\
+            \textbf{求 Kern：}\\
+            \begin{equation*}
+                Kern(A) = \{ x \in \mathbb{R}^n | A \cdot x = 0 \}
+            \end{equation*}
+            解 LGS $Ax=0$。\\
+            \newline
+            Matrix 的 \textbf{Bild} 是所有可能到达的输出向量集合；其维数就是 Rang。\\
+            \textbf{求 Bild：}\\
+            \begin{equation*}
+                im(A)=\{Ax:x\in\mathbb R^n\}\subseteq\mathbb R^m
+            \end{equation*}
+            Bild 由矩阵列向量张成，因此 $im(A)=span\{a^{(1)},\ldots,a^{(n)}\}$。\\
+            \newline
+            \textbf{Graphisch:}\\
+                \includegraphics[width=\textwidth/5,keepaspectratio]{IMG_0282.jpg}\\
+            \textbf{注意：} 列向量是 Bild 的 Erzeugendensystem，但不一定是 Basis；求 Basis 见 Abschnitt \ref{Basis}。\\
+            \textbf{注意：} 一个向量\textbf{可以}同时属于 Matrix 的 Bild 与 Kern。\\
+            \tiny \textbf{Bsp:} $A = \begin{pmatrix}
+                0 & 1 \\
+                0 & 0\\
+            \end{pmatrix}\\ \begin{pmatrix}
+                1 \\ 0
+            \end{pmatrix} \in ker(A)$；\\ $ A\cdot \begin{pmatrix}
+                0 \\ 1
+            \end{pmatrix}=  \begin{pmatrix}
+                0 & 1 \\
+                0 & 0\\
+            \end{pmatrix} \cdot \begin{pmatrix}
+                0 \\ 1
+            \end{pmatrix} =  \begin{pmatrix}
+                1 \\ 0
+            \end{pmatrix} \in Im(A)$
+            \normalsize
+            \subsubsection{Zusammenhänge}
+                对 $A\in\mathbb{R}^{m\times n}$：
+                \begin{itemize}
+                    \item $b\in im(A)\Longleftrightarrow Ax=b$ 可解（Fredholm-Alternative）
+                    \item $im(A) = span\{ a^{(1)}, \dots , a^{(n)}\}$
+                    \item $x\in ker(A)\Longleftrightarrow x$ 是 $Ax=0$ 的解
+                    \item $ker(A)$ 是 $\mathbb{R}^n$ 的 Unterraum
+                    \item $im(A)$ 是 $\mathbb{R}^m$ 的 Unterraum
+                    \item $dim(ker(A)) + dim(im(A)) = n$
+                    \item $rang(A)=rang(A^T)=rang(A^TA)=rang(AA^T)$，且
+                    $ker(A)=ker(A^TA)$
+                    \item $rang(A)=n\Longleftrightarrow ker(A)=\{0\}$ (injektiv);
+                    $rang(A)=m\Longleftrightarrow im(A)=\mathbb{R}^m$ (surjektiv)
+                    \item $rang(AB)\leq\min\{rang(A),rang(B)\}$,
+                    $im(AB)\subseteq im(A)$, $ker(B)\subseteq ker(AB)$
+                \end{itemize}
+                \textbf{Rang-Nullität 直观：} $n$ 个输入自由度分成“有效输出方向” $rang(A)$ 与“被压成 0 的方向” $dim\,ker(A)$。
+                定理：
+                \begin{itemize}
+                    \item $im(A)$ 与 $ker(A^T)$ 共同张成 $\mathbb{R}^m$
+                    \item $\forall z \in \mathbb{R}^n, y \in \mathbb{R}^m$: $ \langle Az,y\rangle = \langle z,A^Ty\rangle$
+                    \item $im(A) \perp ker(A^T)$
+                    \item $dim(im(A)) + dim(ker(A^T)) = m$
+                \end{itemize}
+                \textbf{Fredholm-Alternative:}
+                $Ax=b$ 可解，当且仅当 $b$ 与 \textbf{adjungierten} LGS $A^Ty=0$ 的所有解正交。
+        \subsection{Basiswechsel}
+        设 $\mathcal B=(b_1,\ldots,b_n)$ 与 $\mathcal B'=(b_1',\ldots,b_n')$ 是 $V^n$ 的两组 Basen，且\\
+        \begin{center}
+            $[v]_\mathcal{B}= \begin{pmatrix}
+                v_1\\
+                \vdots\\
+                v_n\\
+            \end{pmatrix}$，以及 
+            $[v]_{\mathcal{B}^\prime} = \begin{pmatrix}
+                v_1^\prime\\
+                \vdots\\
+                v_n^\prime\\
+            \end{pmatrix}$
+        \end{center}
+        分别是 $v\in V$ 关于 $\mathcal B$ 与 $\mathcal B'$ 的 Koordinatenvektoren，则
+        \begin{center}
+            $[v]_{\mathcal{B}^\prime}=T[v]_\mathcal{B}$，$[v]_\mathcal{B}=S[v]_{\mathcal{B}^\prime}$
+        \end{center}
+        其中
+        \begin{center}
+            $T=([b_1]_{\mathcal B'}\cdots[b_n]_{\mathcal B'})$，
+            $S=([b_1']_\mathcal B\cdots[b_n']_\mathcal B)$
+        \end{center}
+
+        \textbf{Definition:} $T=([b_1]_{\mathcal B'}\cdots[b_n]_{\mathcal B'})$ 称为从 $\mathcal B$ 到 $\mathcal B'$ 的 \textbf{Übergangsmatrix}。反向 Übergangsmatrix $S$ 是 $T$ 的 \textbf{Inverse}。
+
+        \textbf{Standardbasis-Schnelltest:} 令 $\mathcal E$ 为 Standardbasis，
+        $S_{\mathcal B}=(b_1|\cdots|b_n)$（各 Basisvektor 的 $\mathcal E$-坐标作为列），则
+        \begin{gather*}
+            [v]_{\mathcal E}=S_{\mathcal B}[v]_{\mathcal B},\qquad
+            [v]_{\mathcal B}=S_{\mathcal B}^{-1}[v]_{\mathcal E},\\
+            T_{\mathcal B\to\mathcal C}=S_{\mathcal C}^{-1}S_{\mathcal B},\qquad
+            [F]_{\mathcal B}=S_{\mathcal B}^{-1}[F]_{\mathcal E}S_{\mathcal B}.
+        \end{gather*}
+        \textbf{记忆：} 每一列 $=$ 旧/源 Basisvektor 在新/目标 Basis 中的坐标。
+        \textbf{直观：} 向量 $v$ 没有变，只是换了一套坐标语言；箭头 $\mathcal B\to\mathcal B'$ 决定结果必须是 $[v]_{\mathcal B'}$。
+        \subsection{Beispiel}
+        \begin{center}
+            \footnote{来源：N. Hungerbühler 课程讲义，\textit{Lineare Abbildungen und Matrizen}}
+            \includegraphics[width=\textwidth/5,keepaspectratio]{Übergangsmatrix.PNG} 
+        \end{center}
+            
+
+        
+    
+    \section{Eigenwertproblem}
+        对 $A\in\mathbb{C}^{n\times n}$，若存在 $x\in\mathbb{C}^n$、$x\neq0$ 使
+        \begin{equation*}
+            Ax = \lambda x
+        \end{equation*}
+        则 $\lambda$ 称为 $A$ 的 \textbf{Eigenwert} (EW)，$x$ 称为对应的 \textbf{Eigenvektor} (EV)。
+        $\lambda$ 是 \textbf{charakteristisches Polynom} $det(A-\lambda\mathbb I)$ 的零点，且
+        $0\neq x\in ker(A-\lambda\mathbb I)=:E_\lambda$ (Eigenraum)。\\
+        
+        \footnotesize
+        \textbf{几何解释：} EV 是变换的“特殊轴”：方向不改变，只按对应 EW 缩放；$|\lambda|$ 给出伸缩，$\lambda<0$ 还会反向，$\lambda=0$ 则被压到原点。\\
+        \normalsize
+        \textbf{Begriffe:}
+        \begin{itemize}
+            \item $spur(A)$：对角元素之和 $\sum_{i=1}^n a_{ii}$
+            \item Spektrum：$A$ 的所有 EW 的集合
+        \end{itemize}
+        
+        \subsection{Eigenwerte bestimmen} \label{subsection}
+            $\lambda\in\mathbb C$ 是 $A$ 的 EW，当且仅当 $det(A-\lambda\mathbb I)=0$。\\
+            \textbf{步骤：}
+            \begin{itemize}
+                \item 求 \textbf{charakteristisches Polynom} $p(\lambda):=det(A-\lambda\mathbb I)$
+                \item 解 $p(\lambda)=0$；其零点即 \textbf{Eigenwerte}
+            \end{itemize}
+            \tiny
+            \textbf{Bsp:} 设 $A=
+            \begin{pmatrix}
+                    4 & 2 & 2 \\
+                    2 & 4 & 2 \\
+                    2 & 2 & 4 \\
+            \end{pmatrix}$，则 $p(\lambda)=$\\
+            $det(A - \lambda \mathbb{I})=
+            \begin{pmatrix}
+                    4-\lambda & 2 & 2 \\
+                    2 & 4 - \lambda & 2 \\
+                    2 & 2 & 4 -\lambda \\
+            \end{pmatrix} = -(\lambda -2)^2 (\lambda -8) $ \\
+            因此 \textbf{EW} 为 $\lambda_{1,2}=2$、$\lambda_3=8$。\\
+            \normalsize
+            \textbf{Überprüfung:}
+            \begin{itemize}
+                \item $spur(A) = \sum \lambda_{i}$
+                \item $det(A) = \prod \lambda_i$
+            \end{itemize}
+            \footnotesize \textbf{Bsp.} $spur(A) = 4 + 4 + 4 = \sum \lambda_i = 2 + 2 + 8 = 12$
+            \normalsize \\
+        \subsubsection{Signatur}
+            设
+            \begin{itemize}
+                \item $A \in \mathbb{R}^{m \times m}$ symmetrisch
+                \item $p$：$A$ 的正 EW 个数
+                \item $n$：负 EW 个数（按 alg. Vfh. 计数）
+                \item $z=m-p-n$：EW $0$ 的 alg. Vfh.
+            \end{itemize}
+            $(p,n,z)$ 称为 $A$ 的 \textbf{Signatur}。\\
+            \subsubsection{Trägheitssatz von Sylvester:}
+            若 $A\in\mathbb{R}^{m\times m}$ symmetrisch、$W\in\mathbb{R}^{m\times m}$ regulär，则 $A$ 与 $W^TAW$ 有相同 Signatur。特别地，存在 $W$ 使：
+            \begin{equation*}
+                W^TAW = diag(\underbrace{1,\dots,1}_{p},\underbrace{-1,\dots,-1}_{n},\underbrace{0,\dots,0}_{z})
+            \end{equation*}
+        \subsection{Eigenvektoren bestimmen} \label{Eigenvektoren}
+            \begin{itemize}
+                \item 对每个 EW $\lambda_k$ 解 LGS $(A-\lambda_k\mathbb I)x=0$
+                \item 任取非零解 $x$，即得到 Eigenvektor
+            \end{itemize}
+            \tiny
+            对 \ref{subsection} 中的 \textbf{Bsp.}，EW $\lambda_{1,2}=2$ 对应 LGS $(A-\textcolor{red}{2}\mathbb I)x=0$，即
+            $
+            \begin{pmatrix}
+                4 - \textcolor{red}{2} & 2 & 2 \\
+                2 & 4 - \textcolor{red}{2} & 2 \\
+                2 & 2 & 4 - \textcolor{red}{2} \\
+            \end{pmatrix}
+            \begin{pmatrix}
+                x_{1}\\
+                x_{2}\\
+                x_{3}\\
+            \end{pmatrix}
+            =
+            \begin{pmatrix}
+                0\\
+                0\\
+                0\\
+            \end{pmatrix}$。有两个自由参数，因此 $EV_{\textcolor{red}{2}}=ker(A-\textcolor{red}{2}\mathbb I)=\{s
+            \begin{pmatrix}
+                -1\\
+                1\\
+                0\\
+            \end{pmatrix} + t
+            \begin{pmatrix}
+                -1 \\
+                0 \\
+                1 \\
+            \end{pmatrix}, s,t\in \mathbb{C} \}$
+            \normalsize \\
+            \textbf{性质：}
+            \begin{itemize}
+                \item 两两不同 EW 对应的 EV linear unabhängig
+                \item EV 按定义必须非零
+            \end{itemize}
+        
+        
+        \subsection{alg. Vfh. und geom. Vfh.}
+            \begin{center}
+                1 $\leq$ $\lambda$ 的 geom. Vfh. $\leq$ $\lambda$ 的 alg. Vfh. $\leq n$
+            \end{center}
+            \textbf{algebraische Vielfachheit} 是该 EW 作为 $p(\lambda)$ 零点的重数。\\
+            \tiny 在 \ref{subsection} 的 \textbf{Bsp.} 中：$\lambda_{1,2}=2$ 的 alg. Vfh. 为 2，$\lambda_3=8$ 的 alg. Vfh. 为 1。\\
+            \normalsize
+            \textbf{geometrische Vielfachheit} 是 Eigenraum $E_\lambda$ 的维数，即解中的自由参数个数。\\
+            \tiny 在 \ref{subsection} 的 \textbf{Bsp.} 中有两个自由参数，因此 EW \textcolor{red}{2} 的 geom. Vfh. 为 2。\\
+            \normalsize
+            \textbf{Satz:} EW $\lambda$ 的 geom. Vfh. $=n-rang(A-\lambda\mathbb I)$，也等于 HLGS $(A-\lambda\mathbb I)x=0$ 的自由参数个数。
+            \textbf{直观：} alg. Vfh. 是特征多项式“承诺”的次数，geom. Vfh. 是实际找到的独立 EV 方向数；后者不足时就不能完全对角化。
+
+            \textbf{MC-Schnelltest:}
+            \begin{itemize}
+                \item alg. Vfh. $=p_A$ 中的零点重数；
+                geom. Vfh. $=dim\,ker(A-\lambda I)=n-rang(A-\lambda I)$.
+                \item $1\leq$ geom. Vfh. $\leq$ alg. Vfh.;
+                $A$ diagonalisierbar $\Longleftrightarrow$ 每个 EW 的两种重数相等。
+                \item 有 $n$ 个不同 EW $\Rightarrow$ diagonalisierbar；实 symmetrisch $\Rightarrow$ orthogonal diagonalisierbar。
+            \end{itemize}
+            \textbf{无需计算的 EW：} Dreiecksmatrix $\Rightarrow$ 对角元素；
+            $A^T$：EW 相同；$A^{-1}$：$\lambda^{-1}$；$cA$：$c\lambda$；
+            $A+cI$: $\lambda+c$; $A^k$: $\lambda^k$.
+        
+        \subsection{Ähnliche Matrizen}
+            若存在 reguläre Matrix $T\in\mathbb{C}^{n\times n}$ 使 $B=T^{-1}AT$，则 $A,B\in\mathbb{C}^{n\times n}$ 称为 \textbf{ähnlich}。Ähnliche Matrizen 具有：
+            \begin{itemize}
+                \item 相同的 char. Polynom
+                \item 相同 EW 及相同 alg. Vfh.
+                \item 相同 Spektrum、Determinante、Spur
+            \end{itemize}
+            \textbf{Zusammenhänge:}
+            若 $A,B$ ähnlich，则：
+            \begin{itemize}
+                \item $A = 0 \to B = 0$
+                \item $A^n = \mathbb{I} \to B^n = \mathbb{I}$
+                \item $A^n$ 与 $B^n$ 仍 ähnlich
+            \end{itemize}
+            \textbf{Satz:} 若 $B=T^{-1}AT$ 且 $x$ 是 $A$ 对应 EW $\lambda$ 的 EV，则 $y=T^{-1}x$ 是 $B$ 对应同一 EW 的 EV。
+        \subsection{Eigenbasis und (Halb)einfachheit}
+            若 $A\in\mathbb{C}^{n\times n}$ 有 $n$ 个两两不同的 EW，则对应 EV 构成 $\mathbb{C}^n$ 的 Basis。\\
+            \textbf{Def.} 由 $A$ 的 EV 构成的 Basis 称为 \textbf{Eigenbasis}；其存在等价于 $A$ halbeinfach。\\
+            \tiny
+                在 \ref{subsection} 的 \textbf{Bsp.} 中，$\lambda_1$ 的 geom. Vfh. 为 2，$\lambda_2$ 的为 1；得到的 $2+1=3$ 个向量
+                \begin{equation*}
+                    \begin{pmatrix}
+                        -1\\
+                        0\\
+                        1\\
+                    \end{pmatrix},
+                    \begin{pmatrix}
+                        -1\\
+                        1\\
+                        0\\
+                    \end{pmatrix},
+                    \begin{pmatrix}
+                        1\\
+                        1\\
+                        1\\
+                    \end{pmatrix}
+                \end{equation*}
+                因而构成 Matrix $A$ 的 Eigenbasis。
+                \normalsize
+                对 $A\in\mathbb{C}^{n\times n}$，存在 Eigenbasis 当且仅当全部 geom. Vfh. 之和为 $n$。\\
+                \textbf{Def.} $A$ 称为：
+                \begin{itemize}
+                    \item \textbf{einfach}：每个 EW 的 alg. Vfh. 都为 1
+                    \item \textbf{halbeinfach}：每个 EW 均有 alg. Vfh. $=$ geom. Vfh.
+                \end{itemize}
+                \textbf{Bem.} $A$ einfach $\Rightarrow A$ halbeinfach
+            \subsection{Diagonalisierbarkeit} \label{Diagonalisieren}
+            \begin{center}
+               $A$ halbeinfach $\leftrightarrow$ $A$ diagonalisierbar
+            \end{center}
+            若存在 reguläre Matrix $T\in\mathbb{C}^{n\times n}$ 使
+            \begin{equation*}
+                T^{-1} A T = D = diag(d_1, \dots , d_n)
+            \end{equation*}
+            则 $A$ 称为 \textbf{diagonalisierbar}。这等价于 $A$ 存在 Eigenbasis。具体地：
+            \begin{itemize}
+                \item $T$ 的列 $t^{(i)}$ 是对应 EW $d_i$ 的 EV，并构成 Eigenbasis
+            \end{itemize}
+            \textbf{直观：} 在 Eigenbasis 中，各坐标方向互不混合，$A$ 只分别乘以 $\lambda_i$；因此求 $A^k$、$e^A$ 会变成逐个处理对角元。
+            \textbf{Diagonalisieren 步骤：}
+            \begin{enumerate}
+                \item 求 Eigenwerte 及对应 Eigenvektoren（见 \ref{subsection}、\ref{Eigenvektoren}）
+                \item $D=diag(\lambda_1,\ldots,\lambda_n)$，EW 位于对角线上
+                \item $T=(EV(\lambda_1)|\cdots|EV(\lambda_n))$，列顺序必须与 $D$ \textbf{一致}
+                \item 求 $T^{-1}$
+            \end{enumerate}
+            \subsubsection{Potenzen:}
+            若 $A\in\mathbb{C}^{n\times n}$ diagonalisierbar，则：
+            \begin{equation*}
+                A^k =(TDT^{-1})^k = T\,diag(\lambda_1^k, \dots , \lambda_n^k)T^{-1}
+            \end{equation*}
+            计算 $A^kx=Tdiag(\lambda_1^k,\ldots,\lambda_n^k)\underbrace{\textcolor{red}{T^{-1}x}}_\text{=:\textcolor{red}{$z$}}$ 时：
+            \begin{itemize}
+                \item 用 Gauss 解 \textcolor{red}{$Tz=x$} 得 \textcolor{red}{$z$}
+                \item $ A^kx = T diag(\lambda_1^k, \dots , \lambda_n^k)\textcolor{red}{z}$
+            \end{itemize}
+            
+            \textbf{Exponentialfunktionen einer Matrix}\\
+            \begin{equation*}
+                e^{A} := \sum_{k=0}^{\infty} \frac{A^k}{k!} = T diag(e^{\lambda_1}, \dots , e^{\lambda_n})T^{-1}
+            \end{equation*}
+            展开：
+            \begin{equation*}
+                e^A = \mathbb{I}_n + A^1 + \frac{A^2}{2!} + \frac{A^3}{3!}+\dots
+            \end{equation*}
+            \textbf{注意：} $e^Ae^B=e^{A+B}\Longleftrightarrow AB=BA$。
+
+            \textbf{Polynome/Cayley--Hamilton:} 若 $Av=\lambda v$，则 $p(A)v=p(\lambda)v$。
+            因而 $A^k,cA,A^{-1}$ 的对应 EW 分别为 $\lambda^k,c\lambda,\lambda^{-1}$（最后一项要求 $\lambda\neq0$）。
+            对 $p_A(t)=a_nt^n+\cdots+a_1t+a_0$ 有 $p_A(A)=0$。若 $a_0\neq0$：
+            \begin{equation*}
+                A^{-1}=-\frac{1}{a_0}\left(a_nA^{n-1}+\cdots+a_2A+a_1\mathbb{I}\right).
+            \end{equation*}
+            
+            
+            
+            
+            
+            
+            
+            
+            
+    \section{Normen}
+        %\subsection{Definition}
+        对 VR $V$，\textbf{Norm} 是满足下列性质的映射：
+        \begin{equation*}
+            \parallel \cdot \parallel : V \to \mathbb{R}, v \mapsto \parallel v \parallel
+        \end{equation*}
+        \begin{enumerate}
+            \item $\|v\|\geq0$，且 $\|v\|=0\Longleftrightarrow v=0$
+            \item $\parallel \alpha v \parallel = |\alpha|\parallel v \parallel$
+            \item $\parallel v + w \parallel \leq \parallel v \parallel + \parallel w \parallel$\\ \footnotesize (\textbf{Dreiecksungleichung})
+        \end{enumerate}
+        \normalsize
+        Norm 为每个向量对应一个非负数，通常可理解为向量的长度。\\
+        \textbf{Satz:}\\
+        若 $dim(V)<\infty$，且 $\|\cdot\|_A,\|\cdot\|_B$ 是 $V$ 上的 Normen，则存在常数 $A,B>0$ 使
+        \begin{itemize}
+            \item $\parallel v \parallel_A \leq A \cdot \parallel v \parallel_B$，并且
+            \item $\parallel v \parallel_B \leq B \cdot \parallel v \parallel_A$
+        \end{itemize}
+        $\forall v \in V$
+        
+        \subsection{$L_{p}$ Normen im $\mathbb{R}^n$}
+            \textbf{Allgemeine $L_p$-Norm}
+            \begin{equation*}
+                \parallel v \parallel _p := \sqrt[p]{|v_1|^p + \dots + |v_n|^p}
+            \end{equation*}
+        \textbf{例：}
+            \begin{itemize}
+                \item $L_{1}$-Norm
+                    \begin{equation*}
+                        \parallel v \parallel _{1} := |v_1| + \dots + |v_n|
+                    \end{equation*}
+                \item $L_2$-Norm（$\mathbb{R}^n$ 上的 Euklidische Norm）
+                    \begin{equation*}
+                        \parallel v \parallel _{2} := \sqrt{v_{1}^2 + \dots + v_{n}^2}
+                    \end{equation*}
+                \item $L_\infty$-Norm (Maximumsnorm)
+                    \begin{equation*}
+                        \parallel v \parallel _{\infty} := max \{ |v_1|,\dots,|v_n|\}
+                    \end{equation*}
+            \end{itemize}
+        \subsection{$L_p$ Normen für Funktionen}
+            \textbf{Allgemeine $L_p$-Norm}
+            \begin{equation*}
+                \parallel f \parallel _p := \left( \int_{a}^{b} |f(x)|^{p} dx) \right)^{\frac{1}{p}}
+            \end{equation*}
+            \textbf{例：}
+            \begin{itemize}
+                \item $L_1$（曲线下方面积）
+                \item $L_\infty$（最大绝对值）
+                \begin{equation*}
+                    \parallel f \parallel _\infty := max \{ |f(x)|: a \leq x \leq b\}
+                \end{equation*}
+            \end{itemize}
+        \subsection{Matrixnormen}
+        \textbf{例：}
+            \begin{itemize}
+                \item $\parallel A \parallel$ (Operatornorm)
+                \begin{equation*}
+                    \parallel A \parallel = max \{ \parallel Ax \parallel _b : x \in \mathbb{R} ^n , \parallel x \parallel _a \leq 1 \}
+                \end{equation*}
+                \item $\parallel A \parallel_F$ (Frobenius-/Hilbert-Schmidt-Norm)
+                \begin{equation*}
+                    \parallel A \parallel_F := \sqrt{\sum_{i,j} |a_{ij}|^2}
+                \end{equation*}
+            \end{itemize}
+            \textbf{计算 Matrixoperatornorm：}
+            对 $A\in\mathbb{R}^{m\times n}$，Operatornorm 为
+            \begin{equation*}
+                \parallel A \parallel = \max_{\parallel x \parallel_2 = 1} \parallel Ax \parallel _2
+            \end{equation*}
+            \textbf{Satz}
+            \begin{itemize}
+                \item $\|A\|=\sqrt{\max_i\mu_i}$，其中 $\mu_i$ 是 $A^TA$ 的 EW
+                \item 若 $A$ symmetrisch，则 $\|A\|=\max_i|\lambda_i|$，其中 $\lambda_i$ 是 $A$ 的 EW
+            \end{itemize}
+            \textbf{MC-Schnellformeln:}
+            \footnotesize
+            \begin{gather*}
+              \|A\|_1=\max_j\sum_i|a_{ij}|\quad\text{（最大列和）},\\
+              \|A\|_\infty=\max_i\sum_j|a_{ij}|\quad\text{（最大行和）},\\
+              \|A\|_2=\sqrt{\lambda_{max}(A^TA)},\qquad
+              \|A\|_F=\sqrt{\sum_{i,j}|a_{ij}|^2}.
+            \end{gather*}
+            \normalsize
+    \section{Skalarprodukt}
+        Skalarprodukt 为每对 $x,y$ 对应一个数 $\langle x,y\rangle$。它把“长度、夹角、正交”编码成代数运算；改变 Skalarprodukt 等于改变空间中的几何度量。\\
+        \textbf{Satz:} 对实 VR $V$，若映射
+        \begin{equation*}
+            \langle \cdot , \cdot \rangle : V \times V \to \mathbb{R}, (x,y) \mapsto \langle x,y \rangle
+        \end{equation*}
+        对所有 $x,y,z\in V$、$\alpha\in\mathbb R$ 满足
+        \begin{enumerate}
+            \item $\langle x,y+z \rangle = \langle x,y \rangle + \langle x , z \rangle$
+            \item $\langle x, \alpha y \rangle = \alpha \langle x,y \rangle$
+            \item $\langle x,y \rangle =  \langle y,x \rangle$
+            \item $\langle x,x\rangle\geq0$，且 $\langle x,x\rangle=0\Longleftrightarrow x=0$
+        \end{enumerate}
+        ，则称为 \textbf{Skalarprodukt}。它是线性的（1--3）并 positiv definit（4）。
+        $(V,\langle\cdot,\cdot\rangle)$ 称为 \textbf{Innenproduktraum}。\\
+        \textbf{Komplexer VR:} 复 Skalarprodukt 还需满足
+        $\langle y,x\rangle=\overline{\langle x,y\rangle}$。
+
+        \textbf{Matrix-Schnelltest:} $\langle x,y\rangle_G=x^TGy$ 是实 Skalarprodukt，
+        当且仅当 $G=G^T$ 且 $G$ positiv definit。
+        
+        \subsection{Induzierte Norm}
+            Innenproduktraum 上由
+            \begin{equation*}
+                \parallel x \parallel := \sqrt{\langle x,x \rangle }
+            \end{equation*}
+            定义的 Norm 称为由 Skalarprodukt \textbf{induzierte Norm}。\\
+            \footnotesize
+            \textbf{Bsp.}
+            \begin{itemize}
+                \item Funktionenskalarprodukt: $\langle f,g \rangle := \int_a^b f(x)g(x) dx$
+                \item Standardskalarprodukt auf $\mathbb{R}^n$ $\langle x,y \rangle := x^T \cdot y$
+            \end{itemize}
+            \normalsize
+            
+%Nötig??
+%\iffalse
+            \textbf{说明：} Norm $\|\cdot\|$ 由某个 Skalarprodukt 诱导，当且仅当满足 \textbf{Parallelogrammregel}：
+            \begin{equation*}
+                \parallel x+y \parallel^2 + \parallel x-y \parallel^2 = 2(\parallel x \parallel^2 + \parallel y \parallel^2 )
+            \end{equation*}
+            此时可由 Norm 通过 \textbf{Polarisationsformel} 恢复 Skalarprodukt：
+            \begin{equation*}
+                \langle x,y \rangle = \frac{1}{4} ( \parallel x+ y \parallel^2 - \parallel x-y \parallel^2)
+            \end{equation*}
+%\fi
+            
+            
+            
+            
+            
+        \subsection{Orthogonalität}
+            Innenproduktraum 中若 $\langle x,y\rangle=0$，则 $x,y$ 称为 \textbf{orthogonal}。\\ \textbf{Notation:} $x\perp y$
+          
+        \subsection{Orthogonalprojektion:}
+            在带 Skalarprodukt 的 VR $V$ 中：
+            \textbf{直观：} $proj_U(x)$ 是 $U$ 中离 $x$ 最近的点，误差 $x-proj_U(x)$ 必与整个 $U$ orthogonal。
+            \begin{itemize}
+                \item $x$ 在非零向量 $y$ 上的 \textbf{Orthogonalprojektion} 为：
+                \begin{equation*}
+                    z = \frac{\langle x,y \rangle}{\langle y,y \rangle} \cdot y
+                \end{equation*}
+                \item 对 $U=span(u_1,\ldots,u_k)$，若 $u_i\neq0$ 且两两 orthogonal：
+                \begin{equation*}
+                    proj_U(x)=\sum_{i=1}^k\frac{\langle x,u_i\rangle}{\langle u_i,u_i\rangle}u_i
+                \end{equation*}
+                若 $u_i$ 为 ONB，分母为 1。并且：
+                $U^\perp=\{x:\langle x,u_i\rangle=0\ \forall i\}$.
+                \item Projektionsmatrix：$P^2=P\Rightarrow eig(P)\subset\{0,1\}$。
+                Orthogonale Projektion $\Longleftrightarrow P^2=P=P^T$；此时 $rang(P)=spur(P)$。
+                \item Cauchy-Schwarz-Ungleichung
+                \begin{equation*}
+                    |\langle x,y \rangle | \leq \parallel x \parallel \cdot \parallel y \parallel
+                \end{equation*}
+                \item $x\mapsto\|x\|:=\sqrt{\langle x,x\rangle}$ 是 Norm
+                \item Satz von Pythagoras:  
+                \begin{equation*}   
+                    x \perp y \to \parallel x+y \parallel ^2 = \parallel x \parallel ^2 + \parallel y \parallel ^2
+                \end{equation*}
+            \end{itemize}
+            \textbf{Def.} 若 $\|x\|=1$，则 $x\in V$ 称为 Einheitsvektor。
+            
+        \subsection{Orthonormalbasis}
+            VR 中两两 orthogonal 且非零的向量必 linear unabhängig。因此，在 $n$ 维 VR 中，$n$ 个两两 orthogonal 的 Einheitsvektoren 构成 Basis，称为 \textbf{Orthonormalbasis} (ONB)。\\
+            \textbf{ONB 的性质：}
+            \begin{itemize}
+                \item $\langle b_i, b_j \rangle = 0 \leftrightarrow b_i \perp b_j$
+                \item $\parallel b_i \parallel = 1$
+            \end{itemize}
+            \subsubsection{Gram-Schmidt-Orthogonali-sierungsverfahren}
+            \textbf{目标：} 从已有任意 Basis 构造 \textbf{Orthonormalbasis}。\\
+            \textbf{步骤：}
+            \begin{enumerate}
+                \item 选择一个 Basisvektor 并归一化：
+                \begin{equation*}
+                    e_1 := \frac{b_1}{\parallel b_1 \parallel} = \frac{b_1}{\sqrt{\langle b_1 , b_1 \rangle}}
+                \end{equation*}
+                \item 从第二个 Basisvektor 中减去沿 $e_1$ 的分量，再归一化：
+                \begin{gather*}
+                    e ^\prime_2 = b_2 - \langle b_2, e_1 \rangle \cdot e_1 \\
+                    e_2 = \frac{e ^\prime_2}{\parallel e ^\prime_2 \parallel} = \frac{e ^\prime_2}{\sqrt{\langle e ^\prime_2 , e ^\prime_2 \rangle}}
+                \end{gather*}
+                \item 对后续每个 Basisvektor $b_i$ 重复：
+                \begin{gather*}
+                    e ^\prime_i = b_i - \langle b_i, e_1 \rangle \cdot e_1 - \langle b_i,e_2 \rangle \cdot e_2 - \dots \\ - \langle b_i , e_{i-1} \rangle \cdot e_{i-1} \\
+                    e_i = \frac{e ^\prime _i}{\parallel e ^\prime _i \parallel} = \frac{e ^\prime _i}{\sqrt{\langle e ^\prime _i , e ^\prime _i \rangle}}
+                \end{gather*}
+            \end{enumerate}
+    \section{Quadratische Formen}
+    Quadratische Formen 由 symmetrische Matrix $A\in\mathbb{R}^{n\times n}$ 与向量 $x\in\mathbb{R}^n$ 构成。直观上，$q_A(x)$ 测量不同方向上的“能量/曲率”：EV 给出 Hauptachsen，EW 给出各轴上的强度与正负。若 $A$ symmetrisch，则
+        \begin{gather*}
+            q_a: \mathbb{R}^n \to \mathbb{R}, x \mapsto \langle x,Ax \rangle \\ = x^T Ax = \sum_{i,j=1}^n a_{ij}x_i x_j
+        \end{gather*}
+        称为 $A$ 的 \textbf{quadratische Form}。\\
+        \footnotesize
+        \textbf{Bsp.} 对 $x^TAx=\begin{pmatrix}
+            x_1 & x_2\\
+        \end{pmatrix} \begin{pmatrix}
+            \frac{1}{9} & 0\\
+            0 & \frac{1}{4}
+        \end{pmatrix}
+        \begin{pmatrix}
+            x_1\\
+            x_2\\
+        \end{pmatrix}$，有 $q_A(x)=\frac{x_1^2}{9}+\frac{x_2^2}{4}$。
+        
+        \begin{itemize}
+            \item 因 $A$ 为对角阵，所以没有 Mischterme；这种形式称为 \textbf{rein quadratisch}。
+        \end{itemize}
+        \textbf{Bsp. 2} $x^TAx = \begin{pmatrix}
+            x_1 & x_2\\
+        \end{pmatrix} \begin{pmatrix}
+            1 & 2 \\
+            2 & 1\\
+        \end{pmatrix}
+        \begin{pmatrix}
+            x_1\\
+            x_2\\
+        \end{pmatrix} \to q_A(x) = x_1^2 + 4x_1x_2 + x_2^2$
+        \normalsize
+        
+        \subsection{Definitheit}
+        Quadratische Form $q_A$ 与 Matrix $A$ 按下列符号称为：\\
+        \begin{tabular}{lr}
+            \textbf{positiv definit} & $q_A(x) > 0 \: \forall x \neq 0$\\
+            \textbf{negativ definit} & $q_A(x) < 0 \: \forall x \neq 0$\\
+            \textbf{positiv semidefinit} & $q_A(x) \geq 0 \: \forall x$\\
+            \textbf{negativ semidefinit} & $q_A(x) \leq 0 \: \forall x$\\
+            \textbf{indefinit} & $q_A(x)$ sonst\\
+        \end{tabular}\\
+        对任意 reguläre Matrix $W$，$A$ 与 $W^TAW$ 的 Definitheit 相同。
+        
+        \subsubsection{Symmetrische Matrix} \label{Definitheit}
+        可通过 Eigenwerte 判断 symmetrische Matrix 的 Definitheit：
+        \begin{tabular}{lr}
+            \textbf{positiv definit} & 所有 $\lambda_i>0$\\
+            \textbf{negativ definit} & 所有 $\lambda_i<0$\\
+            \textbf{positiv semidefinit} & 所有 $\lambda_i\geq0$\\
+            \textbf{negativ semidefinit} & 所有 $\lambda_i\leq0$\\
+            \textbf{indefinit} & sonst\\
+        \end{tabular}\\
+        
+        \textbf{Satz:} 若 $A$ symmetrisch、$W$ regulär，则：
+        \begin{itemize}
+            \item $diag(d_1,\ldots,d_n)$ positiv definit $\Longleftrightarrow$ 所有 $d_i>0$
+            \item $A$ positiv definit $\Longleftrightarrow$ 所有 EW $>0\Longleftrightarrow W^TAW$ positiv definit
+        \end{itemize}
+        \textbf{$2\times2$-Schnelltest}：对 $A=\begin{pmatrix}a&b\\b&d\end{pmatrix}$，
+        \begin{center}
+        \begin{tabular}{c|c}
+          $det(A)<0$ & indefinit\\
+          $det(A)>0,\ a>0$ & positiv definit\\
+          $det(A)>0,\ a<0$ & negativ definit\\
+          $det(A)=0,\ spur(A)>0$ & positiv semidefinit\\
+          $det(A)=0,\ spur(A)<0$ & negativ semidefinit
+        \end{tabular}
+        \end{center}
+        若 $det(A)=spur(A)=0$，则 $A=0$。
+        \textbf{Alternative: Hurwitz-Kriterium}\\
+        也可利用顺序主子式判断 Definitheit：
+        \tiny
+        \begin{equation*}
+            A = \begin{pmatrix}
+                a & b & c \\
+                d & e & f \\
+                g & h & i \\
+            \end{pmatrix}
+            \to 
+            A_1 = (a), A_2 = \begin{pmatrix}
+                a & b \\
+                d & e\\
+            \end{pmatrix}, A_3 = \begin{pmatrix}
+                a & b & c \\
+                d & e & f \\
+                g & h & i \\
+            \end{pmatrix}
+        \end{equation*}
+        \normalsize
+        \footnotesize
+        \begin{tabular}{ll}
+            \textbf{positiv definit} & $det(A_i)>0,\ i=1,\ldots,n$\\
+            \textbf{negativ definit} & $(-1)^i det(A_i)>0,\ i=1,\ldots,n$\\
+        \end{tabular}\\
+        \normalsize
+        
+        \subsection{Extrema einer quadratischen Form}
+        令梯度 $\operatorname{grad}q(x)=(\frac{\partial q}{\partial x_1},\ldots,\frac{\partial q}{\partial x_n})^T=0$，解所得方程组即可得到临界点坐标；再用 Hessesche Matrix 分类。\\
+        \textbf{临界点分类：}
+        \begin{enumerate}
+            \item 构造相应维数的 Hesse-Matrix：
+            \begin{equation*}
+                H_f(a) = \left( \frac{\partial^2 f(a)}{\partial x_i \partial x_j} \right)
+            \end{equation*}
+            \tiny
+            \textbf{Bsp:}
+            \begin{equation*}
+                H_q(x)= \begin{pmatrix}
+                    \frac{\partial^2 q}{\partial x_1^2} & \frac{\partial^2 q}{\partial x_1\partial x_2}\\
+                    \frac{\partial^2 q}{\partial x_2\partial x_1} & \frac{\partial^2 q}{\partial x_2^2}\\
+                \end{pmatrix}
+            \end{equation*}
+            \normalsize
+            
+            \item 判断该 Matrix 的 Definitheit（见 \ref{Definitheit}）：
+            \begin{itemize}
+                \item positiv definit $\Rightarrow$ 局部最小值
+                \item negativ definit $\Rightarrow$ 局部最大值
+                \item indefinit $\Rightarrow$ Sattelpunkt
+            \end{itemize}
+        \end{enumerate}
+        
+        
+        \subsection{Quadriken}
+       将 quadratische Form 写成下式可得到 \textit{Quadrik}：
+        \begin{equation*}
+            Q(x) := x^TAx + a^Tx + b = 1
+        \end{equation*}
+        其中 $x,a\in\mathbb{R}^n$、$b\in\mathbb{R}$。二维时得到 Kegelschnitt，三维时得到二次曲面。
+
+        \textbf{Extrema und Achsen:} 对 $A=A^T$，
+        \begin{gather*}
+            \lambda_{min}\leq\frac{x^TAx}{\|x\|_2^2}\leq\lambda_{max},\\
+            \min_{\|x\|=1}q_A=\lambda_{min},\quad
+            \max_{\|x\|=1}q_A=\lambda_{max}.
+        \end{gather*}
+        在 $T^TAT=diag(\lambda_i)$ 后，EV（$T$ 的列）给出 Hauptachsen。
+        对 $q_A(x)=c>0$，若所有 $\lambda_i>0$，则为 Ellipse，Halbachsen 为
+        $\sqrt{c/\lambda_i}$；EW 异号则为 Hyperbel。
+
+        \textbf{Kegelschnitt-Schnelltest}：对 $A=A^T\in\mathbb{R}^{2\times2}$，
+        \par\begingroup\scriptsize
+        \setlength{\tabcolsep}{2pt}
+        \noindent\begin{tabular}{@{}p{0.61\linewidth}|p{0.30\linewidth}@{}}
+          $det(A)<0$（EW 异号） & Hyperbel\\
+          $det(A)>0$，符号与右端相容 & Ellipse/Kreis\\
+          $det(A)>0$，符号与右端不相容 & 空集\\
+          $det(A)=0$ 且 Nullrichtung 有线性项 & Parabel\\
+          $det(A)=0$ 且无此线性项 & Geraden/空集
+        \end{tabular}
+        \par\endgroup
+        特别地，对 $x^TAx=1$：$A>0\Rightarrow$ Ellipse，
+        $A<0\Rightarrow\varnothing$, $A$ indefinit $\Rightarrow$ Hyperbel.
+        右端为 $0$ 时：definit $\Rightarrow$ 一个点；indefinit $\Rightarrow$ 两条相交 Geraden。
+        
+        \subsection{Hauptachsentransformation quad. Formen}
+       \textbf{目标：} 通过 Basiswechsel 将 quadratische Form 化为 rein quadratisch；所需 Basis 正是 $A$ 的 Eigenbasis。\\
+       
+\iffalse
+        设：
+        \begin{itemize}
+            \item  $A \in \mathbb{R}^{n \times n}$ 为 symmetrisch
+            \item $\mathcal{E} = ( e^{(1)}, \dots , e^{(n)})$ 是 $\mathbb{R}^n$ 中的 Standardbasis
+            \item $\mathcal{B} = ( t^{(1)}, \dots , t^{(n)})$ 是 $A$ 的 orthonormale Eigenbasis
+            \item 令 $T$ 为从 $\mathcal{B}$ 到 $\mathcal{E}$ 的 orthogonale Übergangsmatrix，其列为 $t^{(i)}$，使得 $T^TAT = diag(d_1,\dots,d_n)=:D$
+        \end{itemize}
+\fi
+        \textbf{步骤：}\\
+        \begin{enumerate}
+            \item 写出 symmetrische Matrix $A$，使 $q_A(x)=x^TAx$\\
+            \footnotesize \textbf{Bsp.} $A = \begin{pmatrix}
+                1 & 2 \\
+                2 & 1\\
+            \end{pmatrix}$ \\
+            Trick: $ax_1^2 + bx_1x_2 + cx_2^2 \to A = \begin{pmatrix}
+                a & b/2 \\
+                b/2 & c\\
+            \end{pmatrix}$
+            \normalsize
+            \item Diagonalisieren $A$，求 Übergangsmatrix $T$ 与 $D$（见 \ref{Diagonalisieren}）\\
+            \footnotesize $A$ 的 EW 为 \textcolor{blue}{3} 与 \textcolor{red}{-1}，对应 EV 为 $\begin{pmatrix}
+                1\\
+                1\\
+            \end{pmatrix}$,$\begin{pmatrix}
+                -1\\
+                1\\
+            \end{pmatrix}$，因此 $T=\begin{pmatrix}
+                1 & -1\\
+                1 & 1 \\
+            \end{pmatrix}$
+            \normalsize
+            \item 将 $T$ 的各列归一化（除以各自长度）\\
+            \footnotesize
+            $T$ normiert: $T = \begin{pmatrix}
+                \frac{1}{\sqrt{2}} &\frac{-1}{\sqrt{2}} \\
+                \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}}\\
+            \end{pmatrix}$
+            \normalsize
+            \item Hauptachsentransformation 为 $q_D(y)=y^TDy$，此时已 rein quadratisch。\\
+            \footnotesize Hauptachsentransformation: $q_A(x) = q_D(x)= \textcolor{blue}{3}y_1^2 \textcolor{red}{-1}y_2^2 \stackrel{!}{=} 1$
+        \end{enumerate}
+         若题目要求把 Quadrik $q(x)+a^Tx+b=1$ 化为 Normalform：
+        \begin{enumerate}
+            \item 确定 $a\in\mathbb{R}^n$ 与 $b\in\mathbb{R}$\\
+            \tiny \textbf{Bsp.} $q(x) + 3 x_3 - \frac{1}{3} = 1 \to a = \begin{pmatrix}
+                0 \\ 0 \\ 3\\
+            \end{pmatrix}, b = - \frac{1}{3}$
+            \normalsize
+            \item 写出变换后的 Quadrik：$y^TDy+a^TTy+b=1$
+            \item 若仍有线性项，配平方\\
+            \tiny \textbf{Bsp:} $0 = 3y_1^2 - y_2^2 - y_1 - 1 \leftrightarrow 0 = (3(y_1 . \frac{1}{6})^2 - \frac{1}{6}^2)-y_2^2-1$
+        \end{enumerate}
+        \normalsize
+        再作第二次 Koordinatentransformation $z=y+c$（平移）。
+        \begin{enumerate}
+            \item 求向量 $c$\\
+            \tiny $c = \begin{pmatrix}
+                - \frac{1}{6}\\
+                0 \\0
+            \end{pmatrix} \to 3z_1^2-z_2^2+4z_3^2$
+            \normalsize
+            \item 若题目要求，写出复合 Koordinatentransformation $z=T^Tx+c$
+        \end{enumerate}
+        
+        
+    \section{Kleinste Quadrate} \label{kleinste Quadrate}
+    对无精确解的超定 Gleichungssystem，通过最小化 quadratischer Fehler 求最佳近似。几何上，$A\hat x$ 是 $c$ 在 $im(A)$ 上的 Orthogonalprojektion；无法拟合的残差垂直于 $im(A)$。\\
+    \textbf{Bsp.}
+    \begin{center}
+        \begin{tabular}{ccccc}
+            $x_1$ &&&  $=$ & $31$ \\
+            & & $x_2$ & $=$ & $62$ \\
+            $x_1$ & $+$ & $x_2$ & $=$ & $180-90$\\
+        \end{tabular}\\
+    \end{center}
+    此 LGS 有 3 个方程、2 个未知数，通常无精确解。令左端减右端所得差为 \textbf{Residuenvektor}：
+    \begin{center}
+        \begin{tabular}{ccccccc}
+            $x_1$ &&& $-31$&  $=$ & $r_1$ \\
+            & & $x_2$ & $-62$ & $=$ & $r_2$ \\
+            $x_1$ & $+$ & $x_2$ & $-90$& $=$ & $r_3$\\
+        \end{tabular}
+    \end{center}
+    目标是选择 $(x_1,x_2)^T$ 使 $\|r\|_2$ 最小，即最小化 \textbf{quadratischer Fehler}。
+   
+    \textbf{步骤：}
+    \begin{itemize}
+        \item 写成 $Ax-c=r$，确定 $A,c$。\\
+        \footnotesize
+        Bsp: $A = \begin{pmatrix}
+            1 & 0 \\
+            0 & 1 \\
+            1 & 1\\
+        \end{pmatrix}, \: c = \begin{pmatrix}
+            31 \\
+            62 \\
+            90 \\
+        \end{pmatrix}$
+        \normalsize
+        \item 计算 $A^TA$ 与 $A^Tc$。\\
+        \footnotesize
+        Bsp: $A^TA = \begin{pmatrix}
+            2 & 1 \\
+            1 & 2\\
+        \end{pmatrix}, \: A^Tc = \begin{pmatrix}
+            121\\
+            152\\
+        \end{pmatrix}$
+        \normalsize
+        \item 解 Normalgleichung $A^TAx=A^Tc$；所得 $x$ 是原 LGS 的最佳近似解。\\
+        \footnotesize
+         Bsp: $\begin{pmatrix}
+             2 & 1 \\
+             1 & 2 \\
+         \end{pmatrix} \cdot \begin{pmatrix}
+             x_1 \\
+             x_2 \\
+         \end{pmatrix} = \begin{pmatrix}
+             121 \\
+             152\\
+         \end{pmatrix} \to x = \begin{pmatrix}
+             30 \\
+             61\\
+         \end{pmatrix}$ 是原 LGS 的最佳近似解。
+        \normalsize
+        
+    \end{itemize}
+    \textbf{MC-Schnelltest:} 对最佳解 $\hat x$，
+    $r=A\hat x-c\perp im(A)$，因此 $A^Tr=0$。
+    解唯一 $\Longleftrightarrow rang(A)=n$
+    ($\Longleftrightarrow A^TA$ invertierbar).
+    
+    \subsection{$QR$-Zerlegung}
+    Dünne $QR$-Zerlegung（$m\geq n$）把 $A\in\mathbb{R}^{m\times n}$ 分解为
+    $Q\in\mathbb{R}^{m\times n}$（$Q^TQ=\mathbb I_n$）与 Rechtsdreiecksmatrix
+    $R\in\mathbb{R}^{n\times n}$，使
+    \begin{equation*}
+        A = Q \cdot R
+    \end{equation*}
+    \textbf{Schnell:} $Q^TQ=I$、$R=Q^TA$；若 $Q$ 为方阵，则还有 $QQ^T=I$。
+    由 $QRx=b$ 得 $Rx=Q^Tb$。\\
+    \textbf{步骤：} 依次消去 $A$ 的 Hauptdiagonale 下方各元素。
+    \begin{enumerate}
+        \item 选择待消元元素，记为 $a_{ij}$\\
+        \tiny \textbf{Bsp.} $A = \begin{pmatrix}
+            1 & 0 \\ 0 & 1 \\ 1 & 1\\
+        \end{pmatrix}\to$ 需要消去 $a_{31}$
+        \normalsize
+        \item 读出 $i,j$ 并记录 $a_{jj},a_{ij}$\\
+        \tiny
+        \textbf{Bsp.} $i = 3, j = 1 \to a_{jj} = 1 , a_{ij} = 1$
+        \normalsize
+        \item 计算 $w=\sqrt{a_{jj}^2+a_{ij}^2}$\\
+        \tiny \textbf{Bsp.} $w = \sqrt{1^2 + 1^2} = \sqrt{2}$
+        \normalsize
+        \item 构造 Rotationsmatrix $Q'^T$：从 Identitätsmatrix $\mathbb I\in\mathbb{R}^{m\times m}$ 出发，令
+        $i_{ii}=cos(\alpha),i_{ij}=-sin(\alpha),i_{ji}=sin(\alpha),i_{jj}=cos(\alpha)$。\\
+        \tiny \textbf{Bsp.} $\mathbb{I}=\begin{pmatrix}
+            1 & 0 & 0 \\
+            0 & 1 & 0 \\
+            0 & 0 & 1 \\
+        \end{pmatrix}\to 
+        Q^{\prime T} = \begin{pmatrix}
+            cos(\alpha) & 0 & sin(\alpha)\\
+            0 & 1 & 0 \\
+            -sin(\alpha) & 0 & cos(\alpha)\\
+        \end{pmatrix}$
+        \normalsize
+        \item 代入 $sin(\alpha)=\frac{a_{ij}}w$、$cos(\alpha)=\frac{a_{jj}}w$。\\
+        \tiny \textbf{Bsp.} $Q^{\prime T} = \begin{pmatrix}
+            \frac{1}{\sqrt{2}} & 0 & \frac{1}{\sqrt{2}} \\
+            0 & 1 & 0\\
+            -\frac{1}{\sqrt{2}} & 0 & \frac{1}{\sqrt{2}}\\
+        \end{pmatrix}$
+        \normalsize
+        \item 计算 $Q'^TA=A'$；若已为上三角，则 $A'=R$。\\
+        \tiny \textbf{Bsp.} $\begin{pmatrix}
+            \frac{1}{\sqrt{2}} & 0 & \frac{1}{\sqrt{2}} \\
+            0 & 1 & 0\\
+            -\frac{1}{\sqrt{2}} & 0 & \frac{1}{\sqrt{2}}\\
+        \end{pmatrix} \cdot \begin{pmatrix}
+            1 & 0 \\ 0 & 1 \\ 1 & 1\\
+        \end{pmatrix} = \begin{pmatrix}
+            \sqrt{2} & \frac{1}{\sqrt{2}}\\
+            0 & 1 \\
+            0 & \frac{1}{\sqrt{2}}
+        \end{pmatrix}$
+        \normalsize
+        \item 若 $A'$ 尚非 obere Dreiecksmatrix，继续构造 $Q''^T$，直到所有目标元素被消去。\\
+        \tiny \textbf{Bsp.} $Q^{\prime \prime T} = \begin{pmatrix}
+            1 & 0 & 0 \\
+            0 & \frac{\sqrt{2}}{\sqrt{3}} & \frac{1}{\sqrt{3}}\\
+            0 & -\frac{1}{\sqrt{3}} & \frac{\sqrt{2}}{\sqrt{3}}\\
+        \end{pmatrix}, A^{\prime \prime} = \begin{pmatrix}
+            \sqrt{2} & \frac{1}{\sqrt{2}}\\
+            0 & \frac{\sqrt{3}}{\sqrt{2}}\\
+            0 & 0 \\
+        \end{pmatrix}$
+        \normalsize
+        \item 得到 $A''=R$ 后，计算 $Q=(Q''^TQ'^T)^T$，从而 $A=QR$
+    \end{enumerate}
+    
+    \subsubsection{Kleinste Quadrate mit $QR$-Zerlegung}
+    \begin{center}
+        \textbf{仅当题目明确要求时使用}
+    \end{center}
+    \textbf{步骤：}
+    \begin{enumerate}
+        \item 按 \ref{kleinste Quadrate} 确定 $A,c$
+        \item 作 $QR$-Zerlegung：$A=QR$
+        \item 计算 $d=Q^Tc$
+        \item 解 $R_0x=d_0$，其中 $R_0$ 为分解所得 Dreiecksmatrix，$d_0$ 为 $d$ 的前若干分量
+    \end{enumerate}
+    
+    
+    \section{Lineare Differentialgleichungen} \label{DGL}
+    问题：求下列齐次 Differentialgleichungssystem 的解：
+    \begin{equation*}
+        Y^\prime = A \cdot Y\\
+    \end{equation*}
+    或\\
+    \footnotesize
+    \begin{equation*}
+        \begin{pmatrix}
+            y_1^\prime\\
+            \vdots\\
+            y_2^\prime\\
+        \end{pmatrix}
+        =
+        \begin{pmatrix}
+            a_{11} & a_{12} & \cdots & a_{1n}\\
+            \cdots\\
+            a_{n1} & a_{n2} & \cdots & a_{nn}\\
+        \end{pmatrix}
+        \cdot
+        \begin{pmatrix}
+            y_1\\
+            \vdots\\
+            y_2\\
+        \end{pmatrix}
+        , \begin{pmatrix}
+            y_1(0)\\
+            \vdots\\
+            y_n(0)\\
+        \end{pmatrix}
+    \end{equation*}
+    \normalsize
+    已知 Anfangsbedingungen $Y(0)=Y_0\in\mathbb{R}^n$ 与 Matrix $A$，求 $Y(x)$。Allgemeine Lösung 为
+    \begin{equation*}
+        Y(x) = e^{Ax} Y_0
+    \end{equation*}
+    \textbf{MC-Schnelltest:} 对 $A\in\mathbb{R}^{n\times n}$，$Y'=AY$ 的 Lösungsraum 维数为 $n$。
+    若 $A$ diagonalisierbar，则所有 Anfangswerte 都满足 $Y(t)\to0$，当且仅当所有 EW 有
+    $\operatorname{Re}(\lambda_i)<0$；$\operatorname{Re}(\lambda)>0$ 的项会增长。\\
+    \textbf{步骤：}
+    \footnotesize
+    \begin{center}
+        \textbf{Bsp:} $\begin{pmatrix}
+                y_1^\prime\\
+                y_2^\prime\\
+            \end{pmatrix}$
+            $=$
+            $\begin{pmatrix}
+                1 & 3 \\
+                2 & 2 \\
+            \end{pmatrix}$
+            $\cdot$
+            $\begin{pmatrix}
+                y_1 \\
+                y_2\\
+            \end{pmatrix}$, $y(0) = \begin{pmatrix}
+                \textcolor{green}{0}\\
+                \textcolor{green}{5}\\
+            \end{pmatrix}$
+    \end{center}
+        
+    
+
+    \normalsize
+    \begin{enumerate}
+        \item Diagonalisieren $A$（见 \ref{Diagonalisieren}），求 $T,T^{-1}$\\
+        \tiny \textbf{Bsp:}
+            $T = \begin{pmatrix}
+                1 & 3 \\
+                1 & -2 \\
+            \end{pmatrix}$, $D = \begin{pmatrix}
+                4 & 0\\
+                0 & -1\\
+            \end{pmatrix}$
+        \normalsize
+        
+        \item 设 $t^{(i)}$ 为 $T$ 第 $i$ 列，$d_{ii}$ 为 $D$ 第 $i$ 个对角元，$c_i\in\mathbb R$。则 DGL-System 的解为
+        \begin{equation*}
+            y(x) = c_1 \cdot t^{(1)} \cdot e^{d_{11}x} + c_2 \cdot t^{(2)} \cdot e^{d_{22}x} + \dots
+        \end{equation*}
+        \tiny \textbf{Bsp:} $Y(x) = c_1 \cdot \begin{pmatrix}
+            1 \\
+            1 \\
+        \end{pmatrix} \cdot e^{4x} + c_2 \cdot \begin{pmatrix}
+            3 \\
+            -2\\
+        \end{pmatrix} \cdot e^{-x} $
+        \normalsize
+        \item 代入 Anfangswerte，确定参数 $c_i$。\\
+        \tiny
+        \textbf{Bsp:} $\begin{pmatrix}
+            \textcolor{green}{0}\\
+            \textcolor{green}{5}\\
+        \end{pmatrix} = c_1 \cdot \begin{pmatrix}
+            1 \\
+            1 \\
+        \end{pmatrix} \cdot e^0 + c_2 \cdot \begin{pmatrix}
+            3 \\
+            -2\\
+        \end{pmatrix} \cdot e^0 \to c_1 = 3, c_2 = -1 $ 
+    \end{enumerate}
+     \textbf{Lemma}\\
+    若 $Ay_0=\lambda_0y_0$，即 $y_0$ 是对应 EW $\lambda_0$ 的 EV，则
+    $y(x)=e^{\lambda_0x}y_0$ 是 $Y'=Ay$ 的解。
+    
+    \subsection{Rückführung auf ein System 1. Ordnung}
+    $n$ 阶线性 DGL
+    \begin{equation*}
+        y^{(n)} = a_0 y + a_1 y^\prime + \dots + a_{n-1}y^{(n-1)}
+    \end{equation*}
+    经代换
+    \begin{gather*}
+        y_0 := y \\
+        y_1 := y^\prime\\
+        y_2 := y^{\prime\prime}\\
+        \vdots\\
+        y_{n-1} := y^{n-1}
+    \end{gather*}
+    可化为一阶齐次线性系统。\\
+    \textbf{步骤：}\\
+    \tiny \textbf{Bsp:} $y^{\prime \prime \prime} (t) + 4 \cdot y^{\prime \prime} (t) + 2 \cdot y^{\prime} (t) - 3\cdot y(t) = 0$ \\
+    且 $y(0)=1,y'(0)=3,y''(0)=2$
+    \normalsize
+    \begin{enumerate}
+        \item 令 $y=y_1,y'=y_2$ 等，先保留最高阶导数。\\
+        \tiny \textbf{Bsp:} $y^{\prime \prime \prime} (t) + 4 \cdot y^{\prime \prime} (t) + 2 \cdot y^{\prime} (t) - 3\cdot y(t) = 0$
+        \normalsize
+        \item 用新变量的一阶导数替换最高阶导数。\\
+        \tiny \textbf{Bsp:} $y_3^\prime (t) + 4 \cdot y_3(t) + 2 \cdot y_2(t) - 3 \cdot y_1(t) = 0 $ \normalsize
+        \item 得到一阶 DGL-System：\\
+        \tiny \textbf{Bsp:} 
+            $\begin{matrix}
+            y_1^\prime &=& y_2 \\
+            y_2^\prime &=& y_3 \\
+            y_3^\prime &=& 3 \cdot y_1 &- 2\cdot y_2 &- 4\cdot y_3
+        \end{matrix}$
+        \normalsize
+        \item 按 Abschnitt \ref{DGL} 求解
+        \item 若有 AWP，再代入 Anfangswerte\\
+        \tiny \textbf{Bsp.} $y_1(0) = 1, y_2(0) = 3, y_3(0)=2$
+    \end{enumerate} 
+    
+    \subsection{Inhomogene DGL-Systeme}
+    求如下 inhomogenes System 的解：
+    \begin{equation*}
+        y^\prime = A \cdot y + b
+    \end{equation*}
+    
+    \textbf{步骤：}
+    \begin{enumerate}
+        \item 先设 partikuläre Lösung $y_p(t)$ 为常数，则 $y_p'(t)=0$，解 $Ay_p=-b$
+        \item 用 Superpositionsprinzip：$y(t)=y_h(t)+y_p(t)$
+    \end{enumerate}
+
+    \subsection{Bedingungen im Unendlichen}
+    处理 $\lim_{t\to\infty}y(t)$ 时，所有 $\operatorname{Re}(\lambda)>0$ 的项
+    $Ce^{\lambda t}$ 必须令 $C=0$；$\operatorname{Re}(\lambda)<0$ 的项趋于 0。
+    常数项由极限条件确定，其余常数由 Anfangsbedingungen 确定。
+    
+    \section{Anhang}
+    \subsection{Mathematische Symbole}
+    \begin{tabular}{ll}
+        $\cup$ & 并集 \\
+        $\cap$ & 交集\\
+        $\subset,\not \subset$ & 子集、非子集\\
+        $\in, \notin$ & 属于、不属于\\
+        $\perp$ & 正交\\
+        $||$ & 平行\\
+    \end{tabular}
+    $\sum_{k=1}^{n} a_k = a_1 + a_2 + \ldots + a_n$ \\
+    $\prod_{k = 1}^{n} a_k = a_1 \cdot a_2 \cdot a_3 \cdot \ldots \cdot a_n$
+    \subsection{Zahlenmengen}
+    \begin{tabular}{ll}
+        $\mathbb{N}$ & 自然数\\
+        $\mathbb{Z}$ & 整数\\
+        $\mathbb{R}$ & 实数\\
+        $\mathbb{N}_0$ & 含 0 的自然数\\
+        $\mathbb{Q}$ & 有理数\\
+        $\mathbb{C}$ & 复数\\
+        $\varnothing$,$\{\}$ & 空集\\
+    \end{tabular}\\
+    
+    
+    \subsection{Intervalle}
+    开区间：$(a,b)=]a,b[=\{x\mid a<x<b,\ x\in\mathbb{R}\}$\\
+    闭区间：$[a,b]=\{x\mid a\leq x\leq b,\ x\in\mathbb{R}\}$\\
+    \subsection{Nützliche Kurzformeln}
+    \footnotesize
+    \begin{gather*}
+        ax^2+bx+c=0:\quad x_{1,2}=\frac{-b\pm\sqrt{b^2-4ac}}{2a},\\
+        \sin^2\alpha+\cos^2\alpha=1,\quad \tan\alpha=\frac{\sin\alpha}{\cos\alpha},\\
+        \sin(\alpha\!\pm\!\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta,\\
+        \cos(\alpha\!\pm\!\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta,\\
+        \sin(2\alpha)=2\sin\alpha\cos\alpha,\quad
+        \cos(2\alpha)=\cos^2\alpha-\sin^2\alpha,\\
+        \tan(2\alpha)=\frac{2\tan\alpha}{1-\tan^2\alpha},\quad
+        \sin^2\alpha=\frac{1-\cos(2\alpha)}2,\\
+        \cos^2\alpha=\frac{1+\cos(2\alpha)}2.
+    \end{gather*}
+    \normalsize
+    \subsection{Trigonometrische Funktionen}
+    \centering
+    \begin{tabular}{|c||c|c|c|c|c|}
+        \hline
+        rad & 0 & $\frac{\pi}{6}$ & $\frac{\pi}{4}$ & $ \frac{\pi}{3}$ & $\frac{\pi}{2}$\\
+        \hline 
+        deg & 0° & 30° & 45° & 60° & 90°\\
+        \hline 
+        sin & 0 & $\frac{1}{2}$ & $\frac{\sqrt{2}}{2}$ & $\frac{\sqrt{3}}{2}$ & 1 \\
+        \hline 
+        cos & 1 & $\frac{\sqrt{3}}{2}$ & $\frac{\sqrt{2}}{2}$ & $\frac{1}{2}$ & 0 \\
+        \hline
+        tan & 0 & $\frac{\sqrt{3}}{3}$ & 1 & $\sqrt{3}$ & $\pm \infty$\\
+        \hline
+    
+           
+    \end{tabular}
+
+    \subsection{Weitere MC-Schnelltests}
+    \raggedright
+    \footnotesize
+    \textbf{Unterraum-Fallen:}
+    $U\leq V\Longleftrightarrow\alpha u+\beta v\in U$ 对所有
+    $u,v\in U$、$\alpha,\beta\in\mathbb R$ 成立。特别地必须有 $0\in U$。
+    因此 $p(1)=1$ 这类非齐次条件或 $y=x^2$ 这类非线性条件通常可立即排除。
+    $Ax=b$ 的解集是 Unterraum，当且仅当 $b=0$。
+
+    \textbf{若 $S_1\subseteq S_2$：}
+    $span(S_1)\subseteq span(S_2)$。若 $S_2$ linear unabhängig，则 $S_1$ 也 linear unabhängig；
+    若 $S_1$ erzeugend，则 $S_2$ 也 erzeugend。反向一般不成立。
+
+    \textbf{Dimensionen:}
+    \[
+      dim(U+W)=dim U+dim W-dim(U\cap W),
+    \]
+    $U\oplus W\Longleftrightarrow U\cap W=\{0\}$,
+    $dim(U^\perp)=n-dim(U)$ in $\mathbb{R}^n$,
+    $dim\,\mathcal P_n=n+1$, $dim\,\mathbb{R}^{m\times n}=mn$.
+
+    \textbf{Lineare Abbildung:} 若 $dimV=dimW<\infty$，则
+    injektiv $\Longleftrightarrow$ surjektiv $\Longleftrightarrow$ bijektiv
+    $\Longleftrightarrow det([F])\neq0$。并且
+    $[G\circ F]=[G][F]$、$[F^{-1}]=[F]^{-1}$。
+
+    \textbf{Matrix/EW-Fallen:}
+    $A^TA$ symmetrisch positiv semidefinit，仅有 EW $\geq0$，且
+    $ker(A^TA)=ker(A)$。对实 $A$，非实 EW 共轭成对；$n$ 为奇数时至少有一个实 EW。
+    实 orthogonal diagonalisierbar $\Longleftrightarrow A=A^T$。
+    若 $A^k=0$，则 $eig(A)=\{0\}$、$det(A)=spur(A)=0$，并且
+    $(I-A)^{-1}=I+A+\cdots+A^{k-1}$.
+    \normalsize
+
+    \subsection{Begriffsbrücken und Mini-Beispiele}
+    \textbf{Matrix als Abbildung:}
+    对 $A\in\mathbb R^{m\times n}$，$n$ 是输入维数、$m$ 是输出维数；第 $i$ 列就是 $Ae_i$。因此
+    $Ax=x_1a^{(1)}+\cdots+x_na^{(n)}$：Matrixmultiplikation 本质上是在混合各列。
+    \[
+      A=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad A(x,y)^T=(x,0)^T.
+    \]
+    此时 $ker(A)=span(e_2)$、$im(A)=span(e_1)$、$rang(A)=1$、$det(A)=0$：$y$-方向被压扁，故信息丢失且不可逆。
+
+    \textbf{Basis und Koordinaten:}
+    对 $\mathcal B=((1,1)^T,(1,-1)^T)$ 与 $v=(2,0)^T$，
+    \[
+      [v]_{\mathcal E}=\binom20,\qquad [v]_{\mathcal B}=\binom11,
+      \qquad v=S_{\mathcal B}[v]_{\mathcal B}.
+    \]
+    两个坐标列不同，但表示同一个几何向量。检查 Übergangsmatrix 时，把目标坐标乘回去应得到原向量。
+
+    \textbf{Vielfachheit und Diagonalisierbarkeit:}
+    \begin{gather*}
+      J=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+      p_J(\lambda)=(1-\lambda)^2,\\
+      ker(J-I)=span(e_1).
+    \end{gather*}
+    因而 EW $1$ 的 alg. Vfh. 为 2、geom. Vfh. 为 1，只有一个独立 EV，故 $J$ 不 diagonalisierbar。对比 $I_2$：同样只有 EW $1$ 且 alg. Vfh. 为 2，但 geom. Vfh. 为 2，所以可对角化。
+
+    \textbf{Projektion und Kleinste Quadrate:}
+    令 $u=(1,1)^T,x=(2,0)^T$，则
+    \begin{gather*}
+      proj_{span(u)}x=\frac{x^Tu}{u^Tu}u=(1,1)^T,\\
+      r=x-proj(x)=(1,-1)^T\perp u.
+    \end{gather*}
+    Kleinste Quadrate 完全相同：$A\hat x$ 是 $c$ 在 $im(A)$ 上的投影，$r=A\hat x-c$ 与每一列正交，因此 $A^Tr=0$。
+
+    \textbf{Quadratische Form als Geometrie:}
+    \begin{center}
+    \begin{tabular}{c|c|c}
+      $A$ & $q_A(x,y)$ & 直观\\ \hline
+      $diag(1,1)$ & $x^2+y^2$ & positiv definit，Ellipse\\
+      $diag(1,-1)$ & $x^2-y^2$ & indefinit，Hyperbel\\
+      $diag(1,0)$ & $x^2$ & semidefinit，退化方向
+    \end{tabular}
+    \end{center}
+    EW 的符号决定弯曲方向；EW $=0$ 表示存在完全平坦的方向。
+
+    \subsection{MC-Gegenbeispiele und Strategie}
+    \textbf{万能测试矩阵：} 遇到“对所有 Matrix”先试
+    $0$、$I$、$diag(1,0)$、$diag(1,-1)$、
+    $N=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$（$N^2=0$）及
+    $R=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$（旋转，实数域无 EW）。
+    一个反例即可否定全称命题。
+    \begin{itemize}
+      \item $det(A+B)\neq det(A)+det(B)$ 一般成立；但 $det(AB)=det(A)det(B)$。
+      \item $AB=0$ 不推出 $A=0$ 或 $B=0$；singuläre Matrizen 可把 $im(B)$ 压入 $ker(A)$。
+      \item 相同 EW/char. Polynom 不推出 ähnlich：$I_2$ 与上面的 $J$ 即为反例。
+      \item $x^TAx=0$ 不总推出 $x=0$；只有 $A$ positiv/negativ definit 时成立。indefinit 时可有非零 Nullrichtungen。
+      \item $Ax=b$ 的非空解集为 $x_p+ker(A)$，是 affine Menge；仅 $b=0$ 时必为 Unterraum。
+      \item $U\cup W$ 通常不是 Unterraum；当且仅当 $U\subseteq W$ 或 $W\subseteq U$ 时才是。
+      \item 维数先行：$A\in\mathbb R^{m\times n}$ 时，$ker(A)\subseteq\mathbb R^n$、$im(A)\subseteq\mathbb R^m$；不匹配即可排除。
+      \item 判断蕴含方向：injektiv 看 $ker=\{0\}$；surjektiv 看 $im=W$；只有同维有限维空间中二者才等价。
+    \end{itemize}
+    
+    \begingroup
+    \footnotesize
+    \tableofcontents
+    \endgroup
+   
+   
+
+  
+\end{document}

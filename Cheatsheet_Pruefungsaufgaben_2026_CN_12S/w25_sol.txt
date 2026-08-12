@@ -1,0 +1,707 @@
+                                                                       Lineare Algebra I/II
+                                                                   Prof. Norbert Hungerbühler
+                                                                             12. Februar 2025
+
+
+                Aufgaben und Lösungsvorschlag
+                                     Aufgabe 1
+Single Choice-Aufgaben
+                                                                               
+                                                                       1 0 1
+1.MC1 [1 Punkt] Welche der folgenden Matrizen ist die Inverse von A = 2 1 2
+                                                                      
+                                                                              ∈ R3×3 ?
+                                                                       0 1 1
+                              
+              −1 −2 −1
+  (A) FALSE: −2 1  0
+             
+                      
+               2 −1 −5
+                          
+              −1 1 −1
+  (B) FALSE: −2 1 0 
+                    
+
+              −1 0 1
+                           
+             −1 1 −1
+  (C) TRUE: −2 1  0
+            
+                     
+              2 −1 1
+
+
+1.MC2 [1 Punkt] Welche der folgenden Mengen von R3 ist kein Unterraum?
+
+  (A) FALSE: Ker(A) für eine Matrix A ∈ R3×3 .
+  (B) TRUE: {(x, 0, y) ∈ R3 : y = x2 }.
+  (C) FALSE: {(x, y, z) ∈ R3 : 2x + y = z}.
+
+
+
+1.MC3 [1 Punkt] Welche Aussage gilt im Allgemeinen?
+
+  (A) TRUE: Jede orthogonale Matrix is invertierbar.
+  (B) FALSE: Wenn λ ∈ C ein Eigenwert einer Matrix A ∈ Cn×n ist, dann ist auch λ ein Eigenwert
+    von A.
+  (C) FALSE: Sei A ∈ Rm×n mit m < n, dann ist das Gleichungssystem Ax = b für alle b ∈ Rm
+    lösbar.
+
+
+
+
+                                                                                Seite 1 von 12
+                                                                                 Lineare Algebra I/II
+                                                                             Prof. Norbert Hungerbühler
+                                                                                       12. Februar 2025
+
+
+
+
+1.MC4 [1 Punkt] Seien S1 ⊂ S2 zwei nicht leere Teilmengen eines Vektorraums V . Welche Aussage
+  gilt im Allgemeinen?
+
+  (A) FALSE: Falls S1 eine Basis von V ist und S1 6= S2 , dann ist auch S2 eine Basis von V .
+  (B) TRUE: Falls die Vektoren in S1 ein Erzeugendensystem von V sind, dann trifft das auch auf
+    die Vektoren in S2 zu.
+  (C) FALSE: Falls die Vektoren in S1 linear unabhängig sind, dann sind auch die Vektoren in S2
+    linear unabhängig.
+
+
+
+1.MC5 [1 Punkt] Für welchen Wert von a besitzt das folgende lineare Gleichungssystem unendlich
+  viele Lösungen?                   
+                                    x + ay = 3
+                                    
+                                    
+
+                                    
+                                     ax + y = −3
+                                    
+                                    
+                                     x + y + az = a
+
+  (A) FALSE: Das lineare Gleichungssystem hat für keinen Wert von a unendlich viele Lösungen.
+  (B) FALSE: a = 2.
+  (C) TRUE: a ∈ {−1, 0}.
+
+
+                                                                               
+                             2g d + 2a a                       a b c
+1.MC6 [1 Punkt] Falls det 2h e + 2b b  = 10. Dann ist det d e f  = ...
+                                                                    
+
+                             2i f + 2c c                        g h i
+  Hinweis: Verwenden Sie die Eigenschaften der Determinante, um die eine Matrix in die andere
+  umzuformen.
+
+  (A) FALSE: 5.
+  (B) FALSE: −2.
+  (C) TRUE: −5.
+
+
+                                          T                  T
+1.MC7 [1 Punkt] Seien v1 = 2 4 2               , v2 = 0 2 5        in R3 . Welcher der folgenden Vektoren
+                                                    
+
+  ist linear unabhängig von {v1 , v2 }?
+                            T
+  (A) FALSE: 3 5 1/2
+                
+                                 .
+                       T
+  (B) TRUE: 2 0 0
+               
+                            .
+                                T
+  (C) FALSE: −2 −2 3
+                
+                                     .
+
+
+
+
+                                                                                           Seite 2 von 12
+                                                                            Lineare Algebra I/II
+                                                                        Prof. Norbert Hungerbühler
+                                                                                  12. Februar 2025
+
+
+1.MC8 [1 Punkt] Gegeben sei die folgende lineare Differentialgleichung:
+
+                                        y 000 − 4y 00 + 2y 0 − y = 0.                          (∗)
+
+  Übersetzen Sie (∗) in ein homogenes System Y 0 = AY von linearen Differentialgleichungen
+  1. Ordnung. Welche der folgenden Matrizen entspricht A?
+                           
+              0 1 0
+  (A) TRUE: 
+            0 0 1.
+                     
+
+              1 −2 4
+              0     1   0   0
+                               
+             0     0   1   0
+  (B) FALSE:                .
+                             
+             0     0   0   1
+             
+
+              0     1   2   4
+  (C) FALSE: Es ist nicht möglich (∗) als homogenes System von linearen Differentialgleichungen
+    1. Ordnung umzuschreiben.
+
+
+
+1.MC9 [1 Punkt] Welche Dimension hat der Lösungsraum des folgenden Differentialgleichungssystems?
+                                         
+                                         y 00 = 2y
+                                            1         1
+                                         y 000 = y1 + y2 + y 0
+                                            2                  2
+
+
+  (A) TRUE: 5.
+  (B) FALSE: 3.
+  (C) FALSE: 2.
+
+
+
+1.MC10 [1 Punkt] Betrachten Sie die quadratische Form q(x1 , x2 ) = 23 x21 + 15 x22 . Der durch
+  q(x1 , x2 ) = −2 in der reellen Ebene gegebene Kegelschnitt ist...
+
+  (A) FALSE: eine Ellipse.
+  (B) TRUE: die leere Menge.
+  (C) FALSE: eine Hyperbel.
+
+
+                                                 
+                              5 −2 1
+1.MC11 [1 Punkt] Es sei A =  0  1 2. Was sind die Eigenwerte von A?
+                            
+
+                             −12 6 2
+
+  (A) FALSE: 1, 2, 3.
+  (B) FALSE: −1, −2, 3.
+  (C) TRUE: 1, 2, 5.
+
+
+
+                                                                                    Seite 3 von 12
+                                                                      Lineare Algebra I/II
+                                                                  Prof. Norbert Hungerbühler
+                                                                            12. Februar 2025
+
+
+1.MC12 [1 Punkt] Sei V der Vektorraum der Polynome vom Grad ≤ 2. Betrachten Sie die
+  Abbildung f : V → V, p(x) 7→ p00 (x) − xp0 (x) + p(0). Welche der folgenden Aussgen stimmt?
+
+  (A) FALSE: f ist keine lineare Abbildung.
+  (B) FALSE: Die Eigenwerte von f sind 1, −1 und 2.
+  (C) TRUE: Die inverse Abbildung von f bildet das Polynom x2 ab auf das Polynom − 12 x2 + 1.
+
+
+
+1.MC13 [1 Punkt] Sei V der Vektorraum der Polynome vom Grad ≤ 1. Betrachten Sie die lineare
+  Abbildung f : V → R,
+                                            1Z 1
+                                  f : p 7−→      p(x) − p0 (x)dx
+                                            2 −1
+  Die zugehörige Darstellungsmatrix bezüglich der Basen {1, x} von V und {1} von R ist . . .
+
+  (A) TRUE: 1 −1 .
+                     
+
+                          T
+  (B) FALSE: 1 −1              .
+                  
+
+
+  (C) FALSE: 1 x .
+                     
+
+
+
+                                      
+                           2 0 0
+1.MC14 [1 Punkt] Sei A = −1 2 1. Welcher der folgenden ist ein Eigenraum der Matrix A?
+                                
+
+                          −1 0 3
+
+  (A) FALSE: Span((0, 1, 1)T , (1, 0, 1)T ).
+  (B) TRUE: Span((1, 0, 1)T , (0, 1, 0)T ).
+  (C) FALSE: Span((0, 1, 0)T ).
+
+
+
+1.MC15 [1 Punkt] Für welche Werte von t ∈ R ist die Matrix
+                                                       
+                                         3t   2      1
+                                       
+                                        0  2 − 6t   2  
+                                         0    0    1 + 3t
+
+  invertierbar?
+
+  (A) FALSE: t ∈ R.
+  (B) FALSE: t ∈ R \ {−1, 0, 1}.
+  (C) TRUE: t ∈ R \ {−1/3, 0, 1/3}.
+
+
+
+
+                                                                               Seite 4 von 12
+                                                                              Lineare Algebra I/II
+                                                                          Prof. Norbert Hungerbühler
+                                                                                    12. Februar 2025
+
+
+1.MC16 [1 Punkt] Seien A, B invertierbare 2 × 2 Matrizen mit det A = 5 und det(B) = 6. Dann
+  ist die Determinante von 13 AA−1 B T ABA−1 gleich . . .
+
+   (A) FALSE: 52
+   (B) FALSE: 12
+   (C) TRUE: 4
+
+
+
+1.MC17 [1 Punkt] Seien A ∈ R2×2 , so dass AAT = AT A. Welche der folgenden Aussagen ist dann
+  im Allgemeinen richtig?
+
+   (A) FALSE: Die Eigenwerte von A und AT A stimmen überein.
+   (B) FALSE: Es gilt AT = A.
+   (C) TRUE: Wenn v ein Eigenvektor von AT A ist, dann ist Av ebenfalls ein Eigenvektor von
+     AT A.
+
+
+
+1.MC18 [1 Punkt] Sei A = v1 v2 v3 v4 v5 v6 v7 eine 5 × 7 Matrix mit den Spalten
+                                                             
+
+  v1 , . . . , v7 . Es gelte v1 = 2(v3 + v6 ), 2v4 = −v2 und v5 = v1 + v2 . Dann gilt im Allgemeinen...
+
+   (A) TRUE: rank(A) ≤ 4 und dim ker(A) ≥ 3.
+   (B) FALSE: rank(A) ≤ 3 und dim ker(A) ≥ 4.
+   (C) FALSE: rank(A) ≥ 4 und dim ker(A) ≤ 3.
+
+
+                                            
+                          1             −2
+1.MC19 [1 Punkt] v1 = 2 und v2 =  1 
+                                    
+                                            bilden die Basis eines zweidimensionalen Unterraums
+                          3              2
+                                              
+                                               14
+  von R . Wie lauten die Koordinaten von v =  3  bezüglich {v1 , v2 }?
+       3                                      
+
+                                                2
+
+   (A) FALSE: (−4, 5)T .
+   (B) TRUE: (4, −5)T .
+   (C) FALSE: v wird nicht von v1 und v2 aufgespannt.
+
+
+
+
+                                                                                        Seite 5 von 12
+                                                                          Lineare Algebra I/II
+                                                                      Prof. Norbert Hungerbühler
+                                                                                12. Februar 2025
+
+
+1.MC20 [1 Punkt] Für welche der folgenden Matrizen gilt: Es existiert eine orthogonale Matrix
+  T , so dass T −1 AT diagonal ist?
+                           !
+                 1 1
+  (A) FALSE: A =     .
+                 0 1
+                           !
+                5 2
+  (B) TRUE: A =     .
+                2 1
+                           !
+                 0 1
+  (C) FALSE: A =     .
+                 0 1
+
+
+1.MC21 [1 Punkt] Seien A, B zwei quadratische Matrizen der gleichen Grösse. Welche Aussage
+  gilt im Allgemeinen nicht?
+
+  (A) FALSE: (A + B)T = AT + B T .
+  (B) TRUE: (AB)T = AT B T .
+  (C) FALSE: (AT )T = A.
+
+
+
+1.MC22 [1 Punkt] Welche der folgenden Formeln definiert ein Skalarprodukt auf R3 ? Dabei sei
+  u = (u1 u2 u3 )T und v = (v1 v2 v3 )T .
+
+  (A) FALSE: hu, vi = u1 v1 + 2u1 v2 − 2u2 v1 + u3 v3 .
+  (B) FALSE: hu, vi = 2u1 v1 − u2 v2 + 4u3 v3 .
+  (C) TRUE: hu, vi = u1 v1 + 3u2 v2 + 2u3 v1 + 2u1 v3 + u3 v3 .
+
+
+
+1.MC23 [1 Punkt] Der Vektorraum C([−1, 1]) wird ausgestattet mit dem Skalarprodukt
+
+                                    V ×V     →            R
+                                                  1 R1
+                                    (f, g)   7
+                                             →    2 −1
+                                                       f (x)g(x)dx.
+
+  Dann ist die orthogonale Projektion des Vektors sin(πx) auf den Unterraum U = Span(1, x)
+  gegeben durch:
+
+              1
+  (A) FALSE:    .
+              2
+             3
+  (B) TRUE: x.
+             π
+               1
+  (C) FALSE:      (1 + x).
+              2π
+
+
+
+
+                                                                                  Seite 6 von 12
+                                                                             Lineare Algebra I/II
+                                                                         Prof. Norbert Hungerbühler
+                                                                                   12. Februar 2025
+
+
+1.MC24 [1 Punkt] Gegeben sei der Vektorraum V = P2 der reellen Polynome vom Grad ≤ 2. Wir
+  betrachten die lineare Abbildung F : V → V, p(x) 7→ p00 (1)x2 + p0 (1)x + 2p(x). In einer geeigneten
+  Basis C von V , ist die Darstellungsmatrix von F diagonal, nämlich [F ]C = · · ·
+                          
+              1 0 0
+  (A) FALSE: 0 2 0
+             
+                    
+              0 0 4
+                          
+              1 0 0
+  (B) FALSE: 
+             0 1 0
+                    
+
+              0 0 2
+                         
+             2 0 0
+  (C) TRUE: 0 3 0
+            
+                   
+             0 0 4
+
+
+1.MC25 [1 Punkt] Gegeben seien
+                                           !             !                !
+                                 6 −1       1 1                      4 0
+                              A=      , T =                  und D =     .
+                                 2 3        2 1                      0 5
+                                               !
+                                               2
+  Es gilt, dass A = T DT   −1
+                                . Dann ist A
+                                           5
+                                                 = ...
+                                               3
+                                !
+             3 · 45 + 55
+  (A) FALSE: 5
+             4 + 2 · 55
+                     !
+             25
+  (B) FALSE: 5
+             3
+                              !
+              45 + 55
+  (C) TRUE:
+            2 · 45 + 55
+
+
+
+
+                                                                                       Seite 7 von 12
+                                                                                  Lineare Algebra I/II
+                                                                              Prof. Norbert Hungerbühler
+                                                                                        12. Februar 2025
+
+
+                                         Aufgabe 2
+Textaufgaben für HS24
+26. [5 Punkte] Gegeben sei die Matrix
+                                                                 
+                                                −1 1 2
+                                           A =  3 4 1
+                                                      
+
+                                                 2 2 1
+
+  (a) [3 Punkte] Bestimmen Sie die LR-Zerlegung von A.
+  (b) [2 Punkte] Lösen Sie das lineare Gleichungssystem Ax = b für b = (3 − 2 5)T .
+
+  Lösung:
+
+    (a) Wir bestimmen
+                                            −1                 −1          
+                                  1 0 0             1 0 0              −1 1 2
+                            A = 3 1 0 
+                                
+                                                  0
+                                                   
+                                                       1 0           0 7 7
+                                                                             
+
+                                  2 0 1             0 − 47 1            0 0 1
+                                                               
+                                     1 0 0    −1 1 2
+                                = −3 1 0  0 7 7
+                                                  
+
+                                    −2 47 1    0 0 1
+
+    (b) Wir lösen zuerst Ly = b. Es gilt
+                                                                     
+                                            1 0 0   y1      3
+                                         −3 1 0 y2  = −2
+                                                         
+
+                                           −2 47 1  y3      5
+                                           y1 = 3
+                                   ⇔       y2 = 7
+                                           y3 = 7
+
+       Dann lösen wir Rx = y:
+                                                                   
+                                            −1 1 2    x1     3
+                                           
+                                            0 7 7    x
+                                                    
+                                                     2 = 7
+                                                             
+
+                                             0 0 1    x3     7
+                                           x1 = 5
+                                     ⇔     x2 = −6
+                                           x3 = 7
+
+27. [10 Punkte] Wir betrachten das Differentialgleichungssystem
+                                               y 00 = βy 0 + αy                                     (∗∗)
+  (a) [1 Punkt] Schreiben Sie (∗∗) als lineares System von Differentialgleichungen 1. Ordnung in
+     der Form Y 0 = AY mit einer Matrix A ∈ R2×2 .
+
+                                                                                          Seite 8 von 12
+                                                                              Lineare Algebra I/II
+                                                                          Prof. Norbert Hungerbühler
+                                                                                    12. Februar 2025
+
+
+(b) [5 Punkte] Bestimmen Sie das charakteristische Polynom und die Eigenwerte von A. Für
+  welche Werte von α und β ist A nicht diagonalisierbar? Begründen Sie Ihre Antwort.
+(c) [2 Punkte] Bestimmen Sie die Eigenvektoren von A, falls α = 4 und β = 1.
+(d) [2 Punkte] Bestimmen Sie für α = 4 und β = 1 die allgemeine Lösung des Systems Y 0 = AY
+  und von (∗∗).
+
+Lösung:
+
+  (a) We define y0 = y and y1 = y 0 . Then
+                                            !0               !    !
+                                       y0          0 1           y0
+                                                 =                  .
+                                       y1          α β           y1
+
+  (b) We compute
+                                                 !
+                             −X  1
+                χA (X) = det                         = −X(β − X) − α = X 2 − βX − α.
+                              α β−X
+
+    Since ∆ = β 2 + 4α, we find the eigenvalues
+                                           √                      √
+                                       β+ ∆                    β− ∆
+                                 λ1 =          ,          λ2 =      .
+                                          2                      2
+
+                                     √will be distinct, and hence that the matrix will be
+    We are sure that the 2 eigenvalues
+                              √
+    diagonalizable, as soon as ∆ 6= − ∆, i.e. as soon as
+
+                                      ∆ 6= 0 ⇐⇒ β 2 6= −4α.
+
+    On the other hand, if ∆ vanishes, we easily check that λ1 = λ2 has algebraic multiplicity
+    2 but geometric multiplicity 1.
+  (c) Seien α = 4 und β = 1. Dann ist β 2 = 1 6= −16 = −4α. Deshalb sind die Eigenwerte von
+     A gleich                              √              √
+                                       1 + 17          1 − 17
+                                λ1 =            , λ2 =        .
+                                           2              2
+     We solve
+                                                     !   !            !
+                                         0 1             x      x
+                                                           = λ1
+                                         4 1             y      y
+                                                         !          !
+                                           y      λ1 x
+                                       ⇔        =
+                                         4x + y   λ1 y
+                                                         !          !
+                                          y        λ1 x
+                                     ⇔           =
+                                       4x + λ1 x   λ21 x
+
+
+
+
+                                                                                       Seite 9 von 12
+                                                                                                  Lineare Algebra I/II
+                                                                                              Prof. Norbert Hungerbühler
+                                                                                                        12. Februar 2025
+
+
+       So,
+
+                                            λ21 x − 4x − λ1 x = 0
+                                          ⇔ x(λ21 − 4 − λ1 ) = 0,
+
+       which always holds since λ1 is a solution to χA (X). It follows that
+                                                                             
+                                        EigA (λ1 ) = Span( 1 λ1 )T .
+
+       Similarly, we find
+                                                                             T
+                                        EigA (λ2 ) = Span( 1 λ2                    ).
+
+    (c) We therefore have
+                                                !                !                  !−1
+                                      1 1            λ1 0                 1 1
+                                   A=                                                     .
+                                      λ1 λ2          0 λ2                 λ1 λ2
+       We want to solve
+                                                !                !                  !−1
+                                   0  1 1            λ1 0             1 1
+                                  Y =                                                     Y
+                                      λ1 λ2          0 λ2             λ1 λ2
+                       !−1                                            !
+              1 1                                           λ1
+       We set                Y = Z and solve Z 0 =                        Z. We find
+              λ1 λ2                                              λ2
+                                                    !                     !
+                                             z0 (x)   c eλ1 x
+                                                    = 1 λ2 x .
+                                             z1 (x)   c2 e
+
+       We conclude that
+                                  !             !                !                                    !
+                         y(x)    1 1                c1 eλ1 x      c1 eλ1 x + c2 eλ2 x
+                     Y = 0     =                        λ2 x =                           .
+                         y (x)   λ1 λ2              c2 e       λ1 c1 eλ1 x + λ2 c2 eλ2 x
+
+28. [10 Punkte] Betrachten Sie die reelle quadratische Form
+
+                                       Q(x, y) = 13x2 − 8xy + 7y 2 .
+
+  (a) [1 Punkt] Schreiben Sie die quadratische Form mithilfe einer Matrix B in der Form
+                                                                              !
+                                                         x      
+                                          Q(x, y) = x y B   .
+                                                          y
+
+  (b) [5 Punkte] Bestimmen Sie eine orthogonale Matrix T so dass T T BT diagonal ist. Zeichnen
+    Sie im (x, y)-Koordinatensystem die Hauptachsen von Q.
+  (c) [2 Punkte] Bestimmen Sie maxkvk=1 Q(v) und minkvk=1 Q(v). Begründen Sie Ihre Antwort.
+  (d) [2 Punkte] Skizzieren Sie im (x, y)-Koordinatenystem (cf. Antwortheft) den Kegelschnitt,
+    der durch die Gleichung
+                                           Q(x, y) = 45
+     gegeben ist. Notieren Sie die Längen der Achsen des Kegelschnitts in der Skizze.
+
+                                                                                                          Seite 10 von 12
+                                                                         Lineare Algebra I/II
+                                                                     Prof. Norbert Hungerbühler
+                                                                               12. Februar 2025
+
+
+Lösung:
+
+ (a) We have                                             !
+                                           13 −4
+                                        B=
+                                           −4 7
+
+ (b) The characteristic polynomial of B is given by X 2 − 20X + 75. Hence,
+
+                                        λ1 = 15, λ2 = 5.
+
+   Additionally, we compute the eigenvectors of B and find
+                                              !              !
+                                         −2        1
+                                    v1 =    , v2 =   .
+                                          1        2
+
+   We use Gram-Schmidt on the set {v1 , v2 }. We first normalize v1 and obtain
+                                                      !
+                                              1 −2
+                                        u1 = √     .
+                                               5 1
+
+   Since u1 ⊥ v2 we just need to normalize v2 . We get
+                                                     !
+                                              1 1
+                                         u2 = √    .
+                                               5 2
+
+   It follows that
+                                          A = T DT T ,
+   where                                       !                 !
+                                  1 −2 1       15 0
+                               T =√       , D=      .
+                                    5 1 2       0 5
+
+ (c) We have QB (v) = v T Bv = (T v)T D(T v) = QD (T v). Moreover, kvk = 1 ⇔ kT vk = 1
+    since T is orthogonal. Hence,
+
+                                max Q(v) = max QD (w)
+                                kvk=1        kwk=1
+
+                                           = max λ1 w12 + λ2 w22
+                                             kwk=1
+
+                                           = max {λ1 , λ2 } = 15.
+
+   The last equality holds since w12 + w22 = 1 and the max is attained. Similarly,
+
+                                 min QB (v) = min {λ1 , λ2 } = 5.
+                                kvk=1
+
+
+ (d)
+
+
+
+
+                                                                                 Seite 11 von 12
+                                                               Lineare Algebra I/II
+                                                           Prof. Norbert Hungerbühler
+                                                                     12. Februar 2025
+
+
+
+
+                              √ √      √     √ √
+The lengths of the axes are    45/ 15 = 3 and 45/ 5 = 3.
+
+
+
+
+                                                                      Seite 12 von 12
+

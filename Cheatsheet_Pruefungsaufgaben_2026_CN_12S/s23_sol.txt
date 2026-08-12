@@ -1,0 +1,842 @@
+                                                                           Lineare Algebra I/II
+                                                                       Prof. Norbert Hungerbühler
+                                                                                       16.08.2023
+
+
+                Aufgaben und Lösungsvorschlag
+                                      Aufgabe 1
+Single Choice-Aufgaben
+                                                                           1 1 0
+                                                                                     
+
+                                                                         3 1 3 ∈ R3×3 ?
+1.MC1 [1 Punkt] Welche der folgenden Matrizen ist die Inverse von A = 12 
+                                                                                
+
+                                                                           1 5 1
+
+        0   1
+                          
+               −3/7
+  (A)  0 −1/7 3/7 
+                  
+
+        −2 4/7  7
+        2 1/7 −3/7
+                          
+
+  (B)  0 −1/7 3/7 
+      
+                   
+       −2 4/7  2/7
+        2  3/7 −1/7
+                          
+
+  (C)  0 −1/7 3/7 
+                  
+
+        −2 8/7 2/7
+        2 −1/7 −3
+                      
+
+  (D)  0 1/7  3
+      
+                 
+       −2 4/7  2
+  Lösung:
+
+    Die korrekte Lösung ist B. Entweder Ausschlussverfahren, indem man einige Einträge des Pro-
+    duktes von A mit den vorgeschlagenen Matrizen berechnet, oder das Gauss-Jordan-Verfahren
+    auf A anwenden.
+
+1.MC2 [1 Punkt] Bestimmen Sie, welche der folgenden Mengen ein Unterraum eines Vektorraums
+  ist.
+
+  (A) Die Menge der Polynome p mit einem Grad ≤ 3, so dass p(2) = 0.
+  (B) Die Menge der Vektoren {(x, y, z)T ∈ R3 : xyz = 0}.
+  (C) Die Menge {A ∈ R2×2 : det A = 0}.
+  (D) Die Menge {(x − y, x + y + 2, 2x − 3y)T : x, y ∈ R}.
+
+  Lösung:
+
+    Die korrekte Lösung ist A: Die Menge ist abgeschlossen unter Addition und unter Multipli-
+    kation mit Skalaren.
+    Die Menge in B ist nicht abgeschlossen unter Addition, denn z. B. gehören e1 und e2 + e3 zur
+    Menge, jedoch nicht ihre Summe.
+                                                                                      1 0
+                                                                                          !
+    Die Menge in C ist nicht abgeschlossen unter Addition, denn z. B. sind A =               und
+                                                                                      0 0
+
+
+                                                                                    Seite 1 von 13
+                                                                          Lineare Algebra I/II
+                                                                      Prof. Norbert Hungerbühler
+                                                                                      16.08.2023
+
+
+         0 0
+                !
+    B=          singulär, A + B jedoch regulär.
+         0 1
+    Man sieht schnell, dass der Nullvektor nicht zur Menge bei D gehört.
+
+1.MC3 [1 Punkt] Für welchen Wert von a besitzt das folgende lineare Gleichungssystem eine
+  Lösung?
+                                   x + y = 0
+                                   
+                                   
+                                   
+
+                                   
+                                     x − 2y = −1
+                                     2x + y = a
+                                   
+                                   
+
+
+  (A) a = 1/2
+  (B) a = 1/3
+  (C) a = −1/3
+  (D) a = 1
+
+  Lösung:
+
+    Die korrekte Lösung ist A: Das Gauss-Verfahren liefert das Endschema
+
+                                          1 1 0
+                                          0 −3 −1
+                                          0 0 −1 − 3a
+
+    Die Verträglichkeitsbedingung ergibt a = −1/3.
+
+1.MC4 [1 Punkt] Sei A ∈ Rn×n eine Matrix. Dann gilt. . .
+
+  (A) Wenn A invertierbar ist und A−1 = AT , dann ist det A = ±1.
+  (B) Wenn AT = −A, dann ist det A = −1.
+  (C) Wenn A3 = 3A, dann ist det A = 3n .
+  (D) det(−A) = det A.
+
+  Lösung:
+
+    Die korrekte Lösung ist A: Es gilt nämlich 1 = det(I) = det(AAT ) = det A · det(AT ) =
+    (det A)2 .
+    Die übrigen Varianten schliesst man aus, denn allgemein gilt det(λA) = λn det A für λ ∈ R.
+
+1.MC5 [1 ! Punkt] Gegeben sei das folgende homogene lineare Differentialgleichungssystem für
+   x1 (t)
+          :
+   x2 (t)                           
+                                        x′ = 5x
+                                            1      1 − 3x2
+                                        x′ = 2x1 .
+                                            2
+
+  Welche Vektoren spannen den Lösungsraum auf?
+
+                                                                                    Seite 2 von 13
+                                                                                  Lineare Algebra I/II
+                                                                              Prof. Norbert Hungerbühler
+                                                                                              16.08.2023
+
+              !
+        e2t
+  (A)
+        e2t
+        2e2t
+               !     !
+               e3t
+  (B)        ,
+         e2t   e3t
+        3e3t
+               !
+  (C)
+        2e3t
+              3e3t
+              !      !
+        e2t
+  (D)       ,
+        e2t   2e3t
+  Lösung:
+
+    Die korrekte Lösung ist D: Die Funktionen in B sind keine Lösungen (einsetzen!). Die Funk-
+    tionen in A und in C sind Lösungen, spannen aber je für sich den Lösungsraum nicht auf.
+
+1.MC6 [1 Punkt] Die quadratische Form x21 + x22 + x1 x2 ist
+  (A) positiv definit
+  (B) negative definit
+  (C) indefinit
+  (D) positiv semidefinit
+  Lösung:
+
+                                                                      2 1
+                                                                          !
+    Die korrekte Lösung ist A: Die zugehörige Matrix A = 12             ist positiv definit (Hurwitz).
+                                                                      1 2
+    Oder so: x21 + x22 + x1 x2 = 12 (x21 + x22 + (x1 + x2 )2 ).
+
+1.MC7 [1 Punkt] Es sei
+                                                     1 0 0
+                                                                 
+
+                                                A = 0 0 1
+                                                         
+
+                                                     0 1 0
+  und es bezeichne FA : R3 → R3 die Abbildung gegeben durch x 7→ Ax. Welche der folgenden
+  Aussagen ist richtig?
+  (A) Die Abbildung FA beschreibt eine Translation.
+  (B) Die Abbildung FA beschreibt eine Spiegelung.
+  (C) Die Abbildung FA beschreibt eine Drehung um die x1 -Achse um 90°.
+  (D) Die Abbildung FA beschreibt eine Drehung um die x1 -Achse um 180°.
+  Lösung:
+
+    Die korrekte Lösung ist B: Der Punkt mit den Koordinaten (x1 , x2 , x3 ) wird abgebildet auf
+    den Punkt mit den Koordinaten (x1 , x3 , x2 ). Dies entspricht einer Spiegelung an der Ebene
+    mit der Gleichung x2 = x3 .
+
+
+                                                                                            Seite 3 von 13
+                                                                           Lineare Algebra I/II
+                                                                       Prof. Norbert Hungerbühler
+                                                                                       16.08.2023
+
+
+
+
+                         1 0 1
+                                       
+
+1.MC8 [1 Punkt] Sei A = 2 2 −2
+                        
+                                ∈ R3×3 . Was sind die Eigenwerte von AT ?
+                         1 0 1
+
+  (A) 2, 8, 0
+  (B) 2, 0
+  (C) 2, 1, 0
+  (D) 1, 0
+
+  Lösung:
+
+    Die korrekte Lösung ist B: Die Eigenwerte von AT und von A stimmen überein. Zur Berech-
+    nung von det(A − λI) entwickle man die Determinante nach der zweiten Spalte.
+
+1.MC9 [1 Punkt] Betrachten Sie die lineare Abbildung f : R3 → R3 ,
+                                                          
+                                          x           y
+                                     f : y  7→  x + 2z  .
+                                                          
+
+                                          z       x − y + 2z
+
+  Die zugehörige Darstellungsmatrix bezüglich der Standardbasis lautet:
+        0 1 0
+                
+
+  (A) 1 0 2
+              
+
+        1 −1 2
+        0 1 1
+                
+
+  (B) 1 0 −1
+             
+
+        0 2 2
+       1 0 0
+                
+
+  (C) 1 2 0
+             
+
+       1 −1 2
+           0        0
+                             
+       y
+  (D) 0 x + 2z     0
+                          
+                           
+        0  0    x − y + 2z
+  Lösung:
+
+    Die korrekte Lösung ist A, wie man sofort abliest.
+
+1.MC10 [1 Punkt] Seien A ∈ R3×4 , B ∈ R3×3 , C ∈ R4×3 . Welcher der folgenden Ausdrücke ist
+  sinnvoll?
+
+  (A) AB
+  (B) A2
+
+                                                                                    Seite 4 von 13
+                                                                           Lineare Algebra I/II
+                                                                       Prof. Norbert Hungerbühler
+                                                                                       16.08.2023
+
+
+  (C) A + C
+  (D) A + C T
+
+  Lösung:
+
+    Die korrekte Lösung ist D. Alle anderen Operationen sind für die gegebenen Matrizen nicht
+    definiert.
+
+1.MC11 [1 Punkt] Seien v1 = (1, 1, 1)T , v2 = (−1, 0, −2)T Vektoren in R3 . Welcher der folgenden
+  Vektoren v ist bezüglich des Standardskalarprodukts orthogonal zu v1 und zu v2 ?
+
+  (A) (0, 1, −1)
+  (B) (−2, 0, 1)
+  (C) (−2, 1, 1)
+  (D) (−2, 1, −1)
+
+  Lösung:
+
+    Die korrekte Lösung ist C: Der Vektor bei A ist nicht orthogonal zu v2 , der Vektor bei B ist
+    nicht orthogonal zu v1 , der Vektor bei D ist weder zu v1 noch zu v2 orthogonal. Alternative:
+    Berechne das Vektorprodukt v1 × v2 .
+
+                           −2 2 2
+                                        
+
+1.MC12 [1 Punkt] Sei A = −1 1 1 ∈ R3×3 . Welcher der folgenden Vektoren ist kein Eigen-
+                                
+
+                           −1 1 1
+  vektor der Matrix A?
+
+  (A) (1, 1, 0)
+  (B) (1, 0, 1)
+  (C) (2, 1, 1)
+  (D) (1, 1, 1)
+
+  Lösung:
+
+    Die richtige Lösung ist D: Nur dieser Vektor erfüllt die Eigenwertgleichung Ax = λx nicht.
+
+1.MC13 [1 Punkt] Seien f, g : Rn → Rn lineare Abbildungen. Welche der folgenden Aussagen gilt
+  im Allgemeinen?
+
+  (A) Wenn f invertierbar ist, dann ist f −1 linear.
+  (B) ker(g ◦ f ) ⊆ ker f
+  (C) Wenn ker f = ker g, dann folgt im f = im g
+  (D) im f ist orthogonal zu ker f .
+
+  Lösung:
+
+
+                                                                                     Seite 5 von 13
+                                                                             Lineare Algebra I/II
+                                                                         Prof. Norbert Hungerbühler
+                                                                                         16.08.2023
+
+
+
+                                            ! Seien F und G die Darstellungsmatrizen von f und
+    Die korrekte Lösung ist!offensichtlich A.
+                       0 1             1 −1
+    g. Dann ist F =           ,G=              ein Gegenbeispiel für B, denn ker f = span e1 , aber
+                       0 1             0 0
+                    0 0                                                   0 0           0  1
+                         !                                                    !              !
+    ker GF = ker            ist R2 . Ein Gegenbeispiel für C ist F =          , G =           . Ein
+                    0 0                                                   0 1           0 0
+                                     0 1
+                                         !
+    Gegenbeispiel für D ist F =          .
+                                     0 0
+
+
+                                                        1           2  3   4
+                                                                                   
+                                                       3           4  5   6 
+1.MC14 [1 Punkt] Welchen Wert hat die Determinante det                        ? Hinweis: Ver-
+                                                                               
+                                                       0           0 1+a  a 
+                                                       
+
+                                                        0           0 −a 1 − a
+  wenden Sie den Blocksatz.
+
+  (A) 2
+  (B) −2
+  (C) −2a2
+  (D) −2(1 + 2a)
+
+  Lösung:
+
+    Die korrekte Lösung ist B, wie man mit den Blocksatz sofort sieht.
+
+1.MC15 [1 Punkt] Welche der folgenden Aussagen gilt allgemein für Matrizen A, B ∈ R2×2 ?
+
+  (A) Wenn AB = 0, dann gilt det A = det B = 0.
+  (B) Wenn A2 = 0, dann ist (I + A)−1 = I − A.
+  (C) Wenn A = (A−1 )T , dann gilt det A = 1.
+  (D) Wenn det A = 0, dann ist A2 die Nullmatrix.
+
+  Lösung:
+
+    Die korrekte Lösung ist B: Es gilt (I + A)(I − A) = I2 − A2 = I.
+                                  ! B irgendeine reguläre Matrix.
+    Gegenbeispiel für A: A = 0 und
+                           1 0
+    Gegenbeispiel für C:          .
+                           0 −1
+                           0 1
+                                !
+    Gegenbeispiel für D:        .
+                           0 1
+
+
+                                                                       1             2    3
+                                                                                          
+                                                                      0             1    0
+1.MC16 [1 Punkt] Sei f : R3 → R4 eine Abbildung f (x) = Ax, wobei A =                     . Dann ist
+                                                                                           
+                                                                      4             5    6
+                                                                      
+
+                                                                       0             2    0
+  die Dimension des Bilds von f gleich...
+
+                                                                                         Seite 6 von 13
+                                                                           Lineare Algebra I/II
+                                                                       Prof. Norbert Hungerbühler
+                                                                                       16.08.2023
+
+
+  (A) 1
+  (B) 2
+  (C) 3
+  (D) 4
+
+  Lösung:
+
+                                                                       unabhängig.
+    Die korrekte Lösung ist C: Die drei Spalten der Matrix sind linear              Das sieht man
+                                                                        1 2 3
+                                                                               
+
+    mit Gauss, oder indem man bemerkt, dass die Untermatrix det 0 1 0 ̸= 0.
+                                                                              
+
+                                                                        4 5 6
+
+
+1.MC17 [1 Punkt] Neben der Standardbasis E in R2 sei noch die Basis B = {(2, 0)T , (3, 4)T }
+  gegeben. Für welche der folgenden Matrizen M , gilt M [v]E = [v]B für alle Vektoren v ∈ R2 ?
+
+          2 3
+                !
+  (A)
+          0 4
+          1/2 −3/8
+                    !
+  (B)
+           0   1/4
+           1/2  0
+                     !
+  (C)
+          −3/8 1/4
+          2 0
+                !
+  (D)
+          3 4
+  Lösung:
+
+                                                                                   ! die Inverse
+    Die korrekte Lösung ist B: Die Matrix M ist die Übergangsmatrix von E zu B, also
+                                                                               2 3
+    der Übergangsmatrix von B zu E. ist: Die Übergangsmatrix von B zu E ist        . Als Inverse
+                                                                               0 4
+    kommt nur die Matrix in B infrage.
+
+1.MC18 [1 Punkt] Welche der folgenden Aussagen gilt allgemein für reguläre Matrizen A, B ∈
+  Rn×n ?
+
+  (A) ((AB)−1 )T = (B −1 )T (A−1 )T
+  (B) ((AB)−1 )T = ((BA)T )−1
+  (C) ((AB)−1 )T = B −1 AT A−1 B T
+  (D) ((AB)−1 )T = (A−1 )T (B −1 )T
+
+  Lösung:
+
+    Die korrekte Lösung ist D.
+
+1.MC19 [1 Punkt] Welche der folgenden Aussagen gilt allgemein nicht für eine Matrix A ∈ R2×2 ?
+
+                                                                                     Seite 7 von 13
+                                                                               Lineare Algebra I/II
+                                                                           Prof. Norbert Hungerbühler
+                                                                                           16.08.2023
+
+
+  (A) Wenn A invertierbar ist, dann ist jeder Eigenwert von A ungleich Null.
+  (B) Wenn A diagonalisierbar ist, dann ist A2 auch diagonalisierbar.
+  (C) Wenn A invertierbar und diagonalisierbar ist, dann ist A−1 diagonalisierbar.
+  (D) Wenn A einen Eigenwert ungleich Null hat, dann ist A invertierbar.
+
+  Lösung:
+
+                                                      1 0
+                                                               !
+    Die korrekte Lösung ist klarerweise D: Z. B. A =       .
+                                                      0 0
+    A: Ist ein Eigenwert λ = 0, dann hätte man für das characteristische Polynomial pA (0) =
+    det A = 0, ein Widerspruch.
+    B: Schreibe A = T DT −1 , mit D diagonal. Dann ist A2 = T D2 T −1 ebenfalls diagonalisierbar.
+    C: Schreibe A = T DT −1 . Dann folgt A−1 = T D−1 T −1 .
+
+1.MC20 [1 Punkt] Sei V der reelle Vektorraum mit Basis B = {ex , e3x }. Was ist die Abbildungs-
+  matrix [g]B der Abbildung
+
+                                  g : V −→ V
+                                   y(x) 7−→ y ′′ (x) + 4y ′ (x) − 5y(x)?
+
+        0 0
+               !
+  (A)
+        0 16
+        0 16
+               !
+  (B)
+        0 0
+        0 0
+               !
+  (C)
+        0 12
+        0 0
+                !
+  (D)
+        16 16
+
+  Lösung:
+
+    Die korrekte Lösung ist A: Es gilt
+
+                                  g(ex ) = ex + 4ex − 5ex = 0
+                                 g(e3x ) = 9e3x + 12e3x − 5ex = 16e3x ,
+
+    und somit
+                                                  0 0
+                                                           !
+                                           [g]B =      .
+                                                  0 16
+
+
+
+
+                                                                                        Seite 8 von 13
+                                                                         Lineare Algebra I/II
+                                                                     Prof. Norbert Hungerbühler
+                                                                                     16.08.2023
+
+
+                                      Aufgabe 2
+Textaufgaben
+21. Gegeben sei die Matrix
+                                           −9 k 3
+                                                     
+
+                                           0 k
+                                     Ak =       0  3×3
+                                                  ∈R
+                                            3 0 −1
+  mit einem Parameter k ∈ R.
+
+  (a) [3 Punkte] Sei k = 0. Bestimmen Sie, falls vorhanden, eine orthogonale Matrix T , so dass
+     T −1 A0 T diagonal ist.
+  (b) [3 Punkte] Bestimmen Sie für k = −10, falls vorhanden, zwei linear unabhängige Eigenvek-
+    toren v1 und v2 .
+  (c) [4 Punkte] Für welche reellen Werte von k ist Ak diagonalisierbar?
+
+  Lösung:
+
+                −9 0 3
+                         
+
+    (a) A0 =  0 0 0  ist symmetrisch, also diagonalisierbar mit einer orthogonalen Trans-
+                         
+
+                 3 0 −1
+       formationsmatrix T . T hat als Spalten die Eigenvektoren von A0 . Die Eigenwerte von A0
+       sind λ1 = λ2 = 0, λ3 = −10 Der Eigenraum zum Eigenwert 0 ist E0 = ker A0 und wird
+       aufgespannt von den Vektoren
+
+                                             0             1
+                                                         
+
+                                       v1 = 1 ,
+                                             
+                                                         0 .
+                                                    v2 =  
+
+                                             0             3
+
+       Der Eigenraum zum Eigenwert −10 ist E−10 = ker(A0 + 10I) und wird aufgespannt vom
+       Vektor                                    
+                                                −3
+                                         v3 =  0  .
+                                                 
+
+                                                1
+                        1 0 −3
+                                
+
+       Das liefert T = 0 1 0 
+                       
+                                  . Die Spalten sind bereits paarweise orthogonal, wir müssen
+                        3 0 1
+                                         1 √0 −3
+                                                    
+
+       sie nur noch normieren: T = √110 0    10 0  .
+                                                    
+
+                                         3 0       1
+
+
+
+
+                                                                                   Seite 9 von 13
+                                                                              Lineare Algebra I/II
+                                                                          Prof. Norbert Hungerbühler
+                                                                                          16.08.2023
+
+
+    (c) The characteristic polynomial is
+
+                                            x + 9 −k
+                                                                
+                                                       −3
+                              pk (x) = det  0    x−k   0 
+                                           
+                                                          
+                                             −3    0  x+1
+                                       = −3(3(x − k)) + (x + 1)(x + 9)(x − k)
+                                       = (x − k)(−9 + (x + 1)(x + 9))
+                                       = (x − k)(x2 + 10x)
+                                       = x(x − k)(x + 10).
+
+       The eigenvalues are λ1 = 0, λ2 = k and λ3 = −10. If k ∈ R and k ̸= 0, k ̸= −10, then Ak
+       is diagonalizable, since all the eigenvalues have multiplicity 1.
+       Case k = 0: the eigenvalue 0 has multiplicity 2, the dimension of the corresponding eigen-
+       space is
+                             dim V0 = 3 − rank(0 · I − A0 ) = 3 − rankA0 = 2.
+       A similar conputation shows that
+
+                                  dim V−10 = 3 − rank(−10 · I − A0 ) = 1,
+
+       which again agrees with the multiplicity of the corresponding eigenvalue. In particular, the
+       matrix A0 is diagonalizable.
+       Case k = −10: in this case the dimension of the eigenspace of the eigenvalue −10 has
+       dimension 1, which is lower than the multiplicity of the eigenvalue itself. Hence, A−10 is
+       not diagonalizable.
+    (c) It is enough to take an eiegnvectors from each eigenspace. The space V0 is given by
+
+                                  −9x − 10y + 3z = 0
+                                  
+                                                                
+                                                                y = 0
+                                  
+                                  
+                                      −10y = 0             =⇒               ;
+                                                               z = 3x
+                                      3x − z = 0
+                                  
+                                  
+
+
+       thus V0 =< (1, 0, 3) >. Similarly for V−10 ,
+
+                             −9x − 10y + 3z = −10x
+                             
+                                                                 
+                                                                 x = −3z
+                             
+                             
+                                 −10y = −10y                =⇒                  ;
+                                                                y = 0
+                                 3x − z = −10z
+                             
+                             
+
+
+       so V−10 =< (−3, 0, 1) >. Take for instance v1 = (1, 0, 3) and v2 = (−3, 0, 1).
+
+22. Sei P2 der reelle Vektorraum der Polynome vom Grad ≤ 2 mit der Basis B = {1, x, x2 }. Weiter
+  sei das folgende Skalarprodukt gegeben für p, q ∈ P2 :
+
+                              ⟨p, q⟩ = p(−1)q(−1) + p(0)q(0) + p(1)q(1).
+
+  (a) [2 Punkte] Zeigen Sie, dass die Polynome p(x) = 3x2 − 2 und q(x) = x + 1 bezüglich dieses
+     Skalarprodukts orthogonal sind.
+
+
+                                                                                        Seite 10 von 13
+                                                                                           Lineare Algebra I/II
+                                                                                       Prof. Norbert Hungerbühler
+                                                                                                       16.08.2023
+
+
+  (b) [5 Punkte] Wenden Sie das Orthogonalisierungsverfahren von Gram-Schmidt auf B an, um
+    eine Orthonormalbasis B ′ zu erhalten.
+  (c) [3 Punkte] Projizieren Sie das Polynom p(x) = x2 + x + 1 orthogonal auf den Unterraum
+     span(1, x).
+
+  Lösung:
+
+     (a) ⟨p, q⟩ = 1 · 0 + (−2) · 1 + 1 · 2 = 0.
+     (b) We find the norm of the first polynomial
+                                                        q              √
+                                                ∥1∥ =       ⟨1, 1⟩ =       3,
+
+        hence b1 (X) = ∥1∥
+                        1
+                           = √13 . Let now
+
+                                            b̃2 (X) = X − ⟨X, √13 ⟩ · √13 ,
+
+        where
+                                          ⟨X, √13 ⟩ = − √13 + 0 + √13 = 0.
+
+        We now normalize b̃2 (X):                       √       √
+                                               ∥X∥ =     1 + 1 = 2.
+        The normalized vector is then b2 (X) = √12 X.
+        We proceed by computing
+
+                           b̃3 (X) = X 2 − ⟨X 2 , √12 X⟩ √12 X − ⟨X 2 , √13 ⟩ √13 = X 2 − 23 .
+
+        The norm of b̃3 (X) is
+                                                        q               √
+                                           X 2 − 23 =       1
+                                                            9
+                                                              + 4
+                                                                9
+                                                                  + 1
+                                                                    9
+                                                                      = √2 .
+                                                                          3
+
+        The third basis vector is then
+                                                   √          √        √           √
+                                      b3 (X) = √32 X 2 − 32√32 = 26 X 2 − 36 ,
+
+        and we get the orthonormal basis
+                                                   √    √      √               √
+                                          B ′ = { 33 , 22 X, 26 X 2 − 36 }.
+                                                                                       √   √
+     (c) From (a), we have the orthonormal basis of < 1, X > given by { 33 , 22 X}. The orthogonal
+        projection of X 2 + X + 1 on this space is then
+                                          √    √                           √       √
+                          ⟨X 2 + X + 1, 33 ⟩ 33 + ⟨X 2 + X + 1, 22 X⟩ 22 X = X + 53 .
+
+23. Gegeben sei die Differentialgleichung
+
+                                          y ′′ (x) − y ′ (x) − 6y(x) = 0.
+
+
+                                                                                                   Seite 11 von 13
+                                                                           Lineare Algebra I/II
+                                                                       Prof. Norbert Hungerbühler
+                                                                                       16.08.2023
+
+
+(a) [2 Punkte] Schreiben Sie die Differentialgleichung
+                                             !         !um in ein System 1. Ordnung, das heisst
+                                           ′
+                                         y          y
+   bringen Sie die Gleichung in die Form 1′ = A 1 für eine Matrix A ∈ R2×2 .
+                                         y2         y2
+(b) [5 Punkte] Geben Sie die allgemeine Lösung des in (a) gefundenen homogenen Systems
+                                                                        1
+                                                                         !
+  Y ′ = AY an und lösen Sie das zugehörige Anfangswertproblem Y (0) =    .
+                                                                        1
+
+            ! Bestimmen Sie die allgemeine Lösung des inhomogenen Systems Y = AY + B
+                                                                            ′
+(c) [3 Punkte]
+           6
+   mit B =     .
+           0
+Lösung:
+
+  (a) Die Gleichung y ′′ = y ′ + 6y geht durch die Substitution y1 = y and y2 = y ′ über ins das
+     äquivalente System                  
+                                          y ′ = y
+                                             1    2
+                                          y ′ = 6y1 + y2
+                                                           ,
+                                             2
+
+    das heisst, Y ′ = AY , mit
+                                                        0 1
+                                                !             !
+                                         y
+                                     Y = 1 ,         A=     .
+                                         y2             6 1
+  (b) Das charakteristische Polynom von A ist
+                                                         !
+                                           λ   −1
+                              pA (λ) = det          = λ2 − λ − 6.
+                                           −6 λ − 1
+
+    Die Nullstellen sind λ1 = 3 und λ2 = −2. Die zugehörigen Eigenvektoren sind v1 = (1, 3)T
+    und v2 = (1, −2)T . Die allgemeine Lösung is somit
+
+                                                    1            1
+                                                    !             !
+                                 Y (x) = C1 e
+                                            3x
+                                                      + C2 e−2x    ,
+                                                    3           −2
+
+    mit C1 , C2 ∈ R.
+    Zur Lösung des Anfangswertproblems setzen wir in der allgemeinen Lösung x = 0 und
+    erhalten
+                               1          1       C1 + C 2       1
+                                !           !               !      !
+                       Y = C1     + C2        =               =      .
+                               3         −2      3C1 − 2C2       1
+    Man findet C1 = 3/5 und C2 = 2/5. Somit lautet die Lösung des Anfangswertproblems
+
+                                        3    1  2     1
+                                                    !             !
+                                 Y (x) = e3x   + e−2x    .
+                                        5    3  5     −2
+
+  (c) Wir addieren die allgemeine Lösung des homogenen Systems zu einer partikulären Lösung
+     des inhomogenen Systems. Dazu wählen wir eine stationäre Lösung, also Y ′ = 0: Das heisst
+
+
+
+
+                                                                                   Seite 12 von 13
+                                                               Lineare Algebra I/II
+                                                           Prof. Norbert Hungerbühler
+                                                                           16.08.2023
+
+
+0 = AY + B oder ausgeschrieben
+
+                                 6
+                                  !              !
+                                       −y2
+                                   =           .
+                                 0   −6y1 − y2
+
+Man findet y1 = 1 und y2 = −6. Die allgemeine Lösung des inhomogenen Systems lautet
+also
+                                 3x 1              1        1
+                                     !               !        !
+                     Y (x) = C1 e      + C2 e−2x
+                                                       +        .
+                                    3             −2       −6
+
+
+
+
+                                                                       Seite 13 von 13
+

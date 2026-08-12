@@ -1,0 +1,4 @@
+# This document contains Chinese text and must use XeLaTeX.
+# LaTeX Workshop's default latexmk -pdf recipe normally calls pdfLaTeX;
+# redirect that command to XeLaTeX for this folder.
+$pdflatex = 'xelatex -synctex=1 -interaction=nonstopmode -file-line-error %O %S';

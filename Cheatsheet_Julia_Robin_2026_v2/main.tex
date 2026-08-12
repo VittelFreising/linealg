@@ -1,0 +1,2066 @@
+    \documentclass[10pt]{mpscheatsheet}
+\usepackage[utf8]{inputenc}
+\usepackage[document]{ragged2e}
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{color}
+\usepackage{graphicx}
+
+
+\usepackage{xcolor}
+\usepackage{setspace}
+
+\renewcommand{\baselinestretch}{1}
+
+
+
+\begin{document}
+
+
+\lhead{LinAlg, erweitert 2026}
+\rhead{Julia/Robin + Prüfungen}
+\begin{center}
+    \textbf{LinAlg ZF 2026}
+    \newline
+    \footnotesize
+    Basis: Julian Weber; Ergänzungen aus Robin Frauenfelder und alten Prüfungen\\
+    \tiny 
+    
+    Template \textit{"mpscheatcheat"} von \textit{Micha Bosshart} und \textit{Marlin Strub}. \\
+    Inhalt basierend auf den Vorlesungen von \textit{N.Hungerbühler}, Cheatsheet von \textit{robinfr} und \textit{"Formeln, Tabellen und Begriffe"}.\\ Einige Passagen sind wortwörtlich übernommen!\\
+    \textbf{Keine Garantie auf Richtigkeit!}
+\end{center}
+
+\normalsize
+%Blocksatz
+\justifying
+
+    \section{Lineare Gleichungssysteme}
+        \subsection{Gaussalgorithmus}
+            Jedes LGS kann durch ausführen folgender Operationen in Zeilenstufenform gebracht werden:
+            
+            \begin{enumerate}
+                \item Zeilen vertauschen
+                \item Addieren einer Zeile zu einer anderen
+                \item Zeile mit Skalar $\neq 0$ multiplizieren
+            \end{enumerate}
+        \subsection{Lösungen}
+        \begin{itemize}
+            \item n: Anzahl unbekannte
+            \item m: Anzahl Gleichungen
+            \item r: Rang: Anzahl Nicht-Nullzeilen in Zeilenstufenform
+        \end{itemize}
+        
+\iffalse
+        \begin{center}
+            \small
+            Grafik noch anpassen
+            \begin{tabular*}{\textwidth/5}{ @{\extracolsep{\fill}} c c c c c c c | c}
+                        $x_{1}$ & $x_{2}$ & $x_{3} $ & $\cdots$ & $x_{j}$ & $\cdots$ & $x_{n}$ & 1 \\
+                        \hline
+                        $\otimes$ & $\times$ & $\times$ & $\cdots$ & $\times$ & $\cdots$ & $\times$ & $b_{1}$\\
+                        0 & 0 & $\otimes$ & $\cdots$ & $\times$ & $\cdots$ & $\times$ & $b_{2}$\\
+                        0 & 0 & 0 & $\cdots$ & $\times$ & $\cdots$ & $\times$ & $b_{3}$\\
+                        $\vdots$ & $\vdots$ & $\vdots$ &  & $\vdots$ &  & $\vdots$ & $\vdots$\\
+                        0 & 0 & 0 & $\cdots$ & $\otimes$ & $\cdots$ & $\times$ & $b_{r}$\\
+                        0 & 0 & 0 & $\cdots$ & 0 & $\cdots$ & 0 & $b_{r+1}$\\
+                        $\vdots$ & $\vdots$ & $\vdots$ &  & $\vdots$ &  & $\vdots$ & $\vdots$\\
+                        0 & 0 & 0 & $\cdots$ & 0 & $\cdots$ & 0 & $b_{m}$\\
+             \end{tabular*}
+             \normalsize
+         \end{center}
+\fi      
+            \footnote{Quelle: Vorlesungsfolie von N. Hungerbühler, \textit{Zeilenstufenform}}
+            \begin{center}\includegraphics[width=\textwidth/5,keepaspectratio]{Zeilenstufenform.JPG}\end{center}
+        
+        
+        \begin{tabular}[h]{ll}
+            \textbf{Keine LSG:} & $\exists i>r:\ \tilde b_i\neq0$ \\
+            
+            \textbf{Eind. LSG:} & konsistent und $r=n$ \\
+            
+            \textbf{$\infty$ LSG} & $r<n$, $\tilde b_i=0\ \forall i>r$ \\ &  $\#$ freie Param.: $n-r$ \\ \\
+            
+            \textbf{Ax=b für}  & Voller Rang: $r = m$, \\ 
+            \textbf{bel. b lösbar} & oder $m = n$ und $Ax = 0$  \\
+            & nur triviale Lösung,\\
+            & $detA \neq 0$ \\
+            
+            \textbf{Ax = b für} & $r=m$ und $ m = n$, \\
+            \textbf{bel. b eindeutig} & $det A \neq 0$
+        
+        \end{tabular}
+        \textbf{MC-Schnelltest mit Rängen:} Für $r=rang(A)$ und
+        $\tilde r=rang(A|b)$ gilt
+        \begin{center}
+        \begin{tabular}{c|c}
+            $r<\tilde r$ & keine Lösung\\
+            $r=\tilde r=n$ & genau eine Lösung\\
+            $r=\tilde r<n$ & unendlich viele, $n-r$ Parameter
+        \end{tabular}
+        \end{center}
+        Immer: $r\leq\min\{m,n\}$; $r=$ Anzahl Pivots.
+        \subsection{Homogenes LGS}
+        Ein LGS $Ax = b$ heisst \textbf{homogen}, wenn $b = 0$.
+            \begin{itemize}
+                \item Hat immer die triviale LSG $\underline{x} = \underline{0}$
+                \item \textbf{Nur} die triviale Lösung, falls $det(A) \neq 0$, $r = n$.
+                \item Nichttriviale Lösungen falls $det(A) = 0$, $rang(A) < n$.
+            \end{itemize}
+         
+            
+    \section{Matrizen}
+        Eine $m \times n$ Matrix besitzt m Zeilen und n Spalten.
+        \begin{center}
+            \textit{"\textcolor{red}{Z}eilen \textcolor{red}{z}uerst, \textcolor{blue}{S}palten \textcolor{blue}{s}päter"}
+          % \\ \tiny \textit{- Norbert Hungerbühler, 2021 - } \normalsize
+        \end{center}
+
+        \begin{equation*}
+            \tiny
+            A =
+            \begin{pmatrix}
+            a_{11} & a_{12} & \cdots & a_{1n} \\
+            a_{21} & a_{22} & \cdots & a_{2n} \\
+            \vdots & \vdots &  & \vdots \\
+            a_{m1} & a_{m2} & \cdots & a_{mn}
+            \end{pmatrix}
+             \in \mathbb{R}^{m\times n} 
+        \end{equation*}
+        \normalsize
+        
+        \textbf{Notation:} $a_{ij} = (A)_{ij}$: i-te Zeile und j-te Spalte.\\
+        $a^{(i)}$ bezeichnet den i-ten Spaltenvektor von $A$\\
+        $a^{[i]}$ den i-ten Zeilenvektor von $A$
+    \subsection{LGS in Matrixschreibweise}
+        Ein LGS kann wie folgt in Matrixform dargestellt werden: $A \cdot x = b$
+        \begin{equation*}
+            \footnotesize
+            \begin{tabular}[h]{ll}
+                \begin{tabular}[h]{l c|r}
+                    $x_{1}$ & $x_{2}$ & 1 \\
+                    \hline
+                    $a_{11}$ & $a_{12}$ & $b_{1}$\\
+                    $a_{21}$ & $a_{22}$ & $b_{2}$\\
+                    $a_{31}$ & $a_{32}$ & $b_{3}$\\
+                \end{tabular}
+                & $\leftrightarrow$
+                $\underbrace{
+                    \begin{pmatrix}
+                        a_{11} & a_{12} \\
+                        a_{21} & a_{22}  \\
+                        a_{31} & a_{32}  \\
+                    \end{pmatrix}
+                }_{A}$
+                $\cdot$ 
+                $\underbrace{
+                    \begin{pmatrix}
+                        x_{1} \\ x_{2}
+                    \end{pmatrix}
+                }_{x}$
+                =
+                $\underbrace{
+                    \begin{pmatrix}
+                        b_{1} \\ b_{2} \\ b_{3}
+                    \end{pmatrix}
+                }_{b}$
+            \end{tabular}
+        \end{equation*}
+        \normalsize
+    \subsection{Rechenregeln}
+        Multiplikation: 
+        \begin{equation*}
+            A \cdot B = C \to c_{ik} = \sum_{j=1}^n a_{ij} \cdot b_{jk}
+        \end{equation*}
+        \begin{center}
+        Addition der Einträge in folgender Reihenfolge.\footnote{Quelle: http://www.mathematrix.de/matrixmultiplikation/}
+            \includegraphics[width=\textwidth/5,keepaspectratio]{matrixmul2.png}
+        \end{center}
+        
+        
+        \textbf{Assoziativ- und Distributivgesetz:}
+        \begin{itemize}
+            \item $A + B = B + A$ 
+            \item $(A + B) + C = A + (B + C)$ 
+            \item $(A \cdot B) \cdot C=A(B \cdot C)$ 
+            \item $A \cdot (C + D) = A \cdot C + A \cdot D$ 
+        \end{itemize}
+        Ferner für $\lambda , \mu \in \mathbb{R}$:
+        \begin{itemize}
+            \item $\lambda  (A+B) = \lambda  A + \lambda  B$
+            \item $ \lambda  (\mu  A) = (\lambda  \mu) \cdot A$
+        \end{itemize}
+        I.A. \textbf{nicht} Kommutativ, d.h. $A \cdot B \neq B \cdot A$
+        
+    
+    
+    \subsection{Diagonal- und Dreiecksmatrizen}
+            Eine \textbf{Diagonalmatrix} ist eine quadratische \\ Matrix $(n \times n)$, bei der nur die Hauptdiagonalelemente $\neq$ 0 sind.
+            \tiny
+            \begin{equation*}
+                diag(d_{11},d_{22},\cdots,d_{nn}) = 
+                \begin{pmatrix}
+                 d_{11} & 0 & \cdots & 0 \\
+                 0 & d_{22} &\cdots&0\\
+                 && \ddots \\
+                 0 & 0 & \cdots & d_{nn}
+                \end{pmatrix}
+            \end{equation*}
+            \normalsize
+
+            Eine \textbf{Dreiecksmatrix} besitzt oberhalb (Rechtsdreiecksmatrix) oder unterhalb (Linksdreiecksmatrix) der Hauptdiagonale nur Nullen.
+            \tiny 
+            \begin{equation*}
+                R = 
+                \begin{pmatrix}
+                 r_{11} & r_{12} & \cdots & r_{1n} \\
+                 0 & r_{22} & \cdots & r_{2n} \\
+                 & & \ddots & \\
+                 0 & 0 & \cdots & r_{nn}\\
+                \end{pmatrix}
+                , L =
+                \begin{pmatrix}
+                  l_{11} & 0 & 0 & \cdots & 0 \\
+                  l_{21} & l_{22} & 0 & \cdots & 0 \\
+                  & & & \ddots \\
+                  l_{n1} & l_{n2} & l_{n3} & \cdots & l_{n n}\\
+                \end{pmatrix}
+            \end{equation*}
+            \normalsize
+            
+            Spezialfall \textbf{Einheitsmatrix: }
+            \begin{equation*}
+                \mathbb{I} = diag(1,\cdots,1) \in \mathbb{R}^{n \times n}
+            \end{equation*}
+            
+            Rechenregeln: $A^{m\times n} \cdot \mathbb{I}_{n} = \mathbb{I}_m \cdot A^{m \times n} = A^{m \times n}$\\
+            
+            \textbf{Kronecker-Symbol:}
+            \begin{equation*}
+                \delta_{ij} :=
+                \left\{
+                \begin{tabular}[h]{c c}
+                    1 & falls $i = j$ \\
+                    0 & falls $i \neq j$
+                \end{tabular}
+                \right.
+            \end{equation*}
+            Insbesondere gilt: $ (\mathbb{I})_{ij} = \delta_{ij}$\\
+            \textbf{Für Diagonal- und Dreiecksmatrizen gilt:}
+            \begin{itemize}
+                \item $det(A)= a_{11} \cdot a_{22} \dots a_{nn}$
+                \item $eig(A) = \{ a_{11} , a_{22} , \dots , a_{nn} \}$
+                \item Diagonalmatrizen kommutieren
+            \end{itemize}
+    \subsection{Transponierte}
+        Die Transponierte erhält man durch spiegeln der Matrix an der Diagonale
+        \begin{equation*}
+            (A^T)_{ij} := (A)_{ji}
+        \end{equation*}
+        \textbf{Bsp:}
+        \footnotesize
+        \begin{equation*}
+            \begin{pmatrix}
+              a & b & c \\
+              d & e & f \\
+            \end{pmatrix}^T
+            =
+            \begin{pmatrix}
+              a & d \\
+              b & e \\
+              c & f \\
+            \end{pmatrix}
+        \end{equation*}
+        \normalsize
+        \begin{itemize}
+            \item A heisst \textbf{symmetrisch}, wenn $A^T = A$
+            \item und \textbf{anti-/schiefsymmetrisch}, wenn $A^T = -A$
+        \end{itemize}
+        \textbf{Rechenregeln}
+        
+        \begin{tabular}[h]{c|c}
+            $(A^T)^T = A$  &  $(AB)^T = B^T A^T$\\
+            $(A+B)^T = A^T + B^T$ &  $(A^T)^{-1} = (A^{-1})^T$\\
+            $(c \cdot A)^T = c \cdot A^T$ & $rang(A) = rang(A^T)$\\
+            $det(A^T) = det(A)$ & $eig(A^T) = eig(A)$\\
+            $spur(A^T)=spur(A)$
+        \end{tabular}
+
+    \subsection{Inverse Matrix}
+        Sei A eine $n \times n$-Matrix. Dann heisst A \textbf{invertierbar} oder \textbf{regulär}, falls eine $n \times n$-Matrix X existiert, so dass $A \cdot X = \mathbb{I}_{n}$. Diese heisst dann \textbf{Inverse} von A.
+        \\ Die Inverse wird mit $A^{-1}$ bezeichnet. 
+        \\ \textbf{Es gilt:}
+        \begin{equation*}
+            A^{-1} A = A A^{-1} = \mathbb{I}
+        \end{equation*}
+        
+        \begin{itemize}
+            \item nicht \textbf{regulär} $\to$ \textbf{singulär}
+            \item Inverse ist eindeutig, falls invertierbar
+            \item $Ax = b \leftrightarrow x = A^{-1}b$
+            \item Nur quadratische Matrizen können invertierbar sein
+            \item $A$ invertierbar $\leftrightarrow Ax=b \: \forall b$ lösbar
+            \item $A$ invertierbar $\leftrightarrow Ax = 0$ nur die triviale Lösung
+            \item $A$ invertierbar $\leftrightarrow$ $det\,A \neq 0$
+            \item $A$ ist invertierbar $\leftrightarrow A^T$ ist invertierbar
+            \item $A$ ist symmetrisch $\leftrightarrow$ $A^{-1}$ ist symmetrisch
+            \item $A$ ist invertierbar $\leftrightarrow$ kein EW $\lambda = 0$
+            \item $A$ und $B$ invertierbar $\leftrightarrow$ $AB$ invertierbar
+        \end{itemize}
+        
+        \textbf{Ermittlung von $A^{-1}$ mit Gauss-Jordan} \\
+        Man schreibe links die zu invertierende Matrix und rechts die Einheitsmatrix. Nun wende man die in \textit{1.1} beschriebenen Operationen an, bis links die Einheitsmatrix steht. Die Inverse steht nun rechts.
+
+        \textbf{$2\times2$-Formel:}
+        \footnotesize
+        \begin{equation*}
+            \begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}
+            =\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix},\qquad ad-bc\neq0
+        \end{equation*}
+        \normalsize
+        
+        
+        \tiny
+        \begin{equation*}
+            \left(
+                \begin{array}{ccc|ccc}
+                1 & 2 & 0 & 1 & 0 & 0 \\
+                2 & 3 & 0 & 0 & 1 & 0\\
+                3 & 4 & 1 & 0 & 0 & 1\\
+                \end{array}
+            \right) 
+            \rightarrow
+            \left(
+            \begin{array}{ccc|ccc}
+                1 & 0 & 0 & -3 & 2 & 0 \\
+                0 & 1 & 0 & 2 & -1 & 0 \\
+                0 & 0 & 1 & 1 & -2 & 1 \\
+                \end{array}
+            \right)
+        \end{equation*}
+        \normalsize
+        \textbf{Rechenregeln: } \\
+        \footnotesize
+        \begin{tabular}[h]{c | c}
+            $A^{-1} A = \mathbb{I}$ & $(A^{-1})^{-1} = A$\\
+            $(AB)^{-1} = B^{-1} A^{-1}$ & $(A^T)^{-1} = (A^{-1})^T$\\
+            $\mathbb{I}^{-1} = \mathbb{I}$ & $(A^k)^{-1} = (A^{-1})^k$\\
+            $(c \cdot A)^{-1} = c^{-1} \cdot A^{-1}$ & $rang(A) = rang(A^{-1})$\\
+            $det(A^{-1}) = \frac{1}{det(A)}$ & $eig(A^{-1}) = \{\lambda^{-1}:\lambda\in eig(A)\}$
+        \end{tabular}
+        \normalsize
+
+    \subsection{Orthogonale Matrizen}
+        Eine $n \times n$-Matrix heisst \textbf{orthogonal}, falls:
+        \begin{equation*}
+            A^T A = \mathbb{I}_n 
+        \end{equation*}
+        
+        D.h. die Spaltenvektoren haben die Länge 1 und stehen senkrecht zueinander. Wird ein Vektor mit einer orthogonalen Matrix multipliziert, so wird er nur rotiert, jedoch nicht gestreckt.(Kongruente Abb.)
+        
+        \textbf{Eigenschaften:}
+        
+        \begin{itemize}
+            \item $A$ ist invertierbar, $A^{-1} = A^T$
+            \item $A$ orthogonal $\leftrightarrow A^{-1}$ orthogonal
+            \item $A$ \& $B$ orthogonal $\to AB$ orthogonal
+            \item $\mathbb{I}_{n}$ ist orthogonal
+            \item $A$ orthogonal $\leftrightarrow$ Spalten/Zeilen von $A$ haben Länge 1 und stehen paarweise senkrecht\\
+            \item Für alle EW $\lambda$ gilt $|\lambda| = 1$
+            \item EV zu verschiedenen EW sind orthogonal
+            \item $\parallel A \parallel = 1$
+            \item $|det(A)| = 1$
+            \item $\langle Ax,Ay\rangle=\langle x,y\rangle$ und $\|Ax\|_2=\|x\|_2$
+        \end{itemize}
+        In $\mathbb{R}^2$: $det(A)=1$ orientierungserhaltend (Drehung),
+        $det(A)=-1$ orientierungsumkehrend (Spiegelung).
+        Ist $A$ zusätzlich symmetrisch, dann $A^2=I$ und $eig(A)\subset\{-1,1\}$.
+        \textbf{Drehung/Spiegelung:}
+        \begin{gather*}
+            R(\alpha)=\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix},\\
+            H=\mathbb{I}-2nn^T\quad (\|n\|_2=1)
+        \end{gather*}
+    \subsection{Symmetrische Matrizen}
+    $A \in \mathbb{R}^{n \times n}$ heisst \textbf{symmetrisch}, falls gilt: 
+    \begin{equation*}
+        A^T=A
+    \end{equation*}
+    Dann gilt:
+    \begin{itemize}
+        \item Alle EW von A sind reell
+        \item $A^TA$ und $AA^T$ sind immer symmetrisch
+        \item Ist $x$ ein EV von $A$ zum EW $\lambda$, so auch $\overline{x}, Re(x), Im(x)$ EV zum selben EW $\lambda$. (Falls $Re(x) \neq 0, Im(x) \neq 0$) 
+        \item EV zu verschiedenen EW von $A$ sind orthogonal
+        \item $A$ ist halbeinfach, also diagonalisierbar
+        \item $A$ besitzt eine orthonormale Eigenbasis
+        \item Es gibt eine orthogonale Matrix $T$ so, dass $T^{-1}AT=T^TAT$ diagonal ist.
+    \end{itemize}
+    \subsection{LR-Zerlegung}
+        \textbf{Frage:} wie löst man effizient $Ax = b$ für verschiedene $b$? Idee:
+        \begin{equation*}
+            A = LR
+        \end{equation*}
+        Zerlege A mittels \textbf{Gaussalgorithmus} (\textbf{ohne} Vertauschen von Zeilen!) in ein Produkt einer Rechts- und Linksdreiecksmatrix $R$ und $L$.
+        
+        \textbf{Dann:} ist $Ax = b$ wie folgt lösbar:
+       \begin{enumerate}
+           \item Löse $Ly = b$ durch Vorwärtseinsetzen
+           \item Löse $Rx = y$ durch Rückwärtseinsetzen
+       \end{enumerate}
+       Dann gilt: 
+       \begin{equation*}
+           Ax=LRx=Ly=b
+       \end{equation*}
+       \textbf{Vorgehen:}
+       \tiny
+       \begin{center}
+           \textbf{Bsp:} Löse $Ax = b$ durch LR-Zerlegung von $A = 
+           \begin{pmatrix}
+             2 & 5 \\
+             4 & 12
+           \end{pmatrix}$
+        \end{center}
+       \normalsize
+       \begin{enumerate}
+           \item Man gausse $A$ in Zeilenstufenform. Immer wenn eine Nullstelle erzeugt wird, schreibt man  \textbf{dort} hin, wie oft man die Zeile \textbf{subtrahiert} hat.
+           \tiny
+           \begin{equation*}
+               \begin{pmatrix}
+                 2 & 5\\
+                 4 & 12\\
+               \end{pmatrix}
+               \to
+               \begin{pmatrix}
+                 2 & 5 \\
+                 \fbox{2} & 2
+               \end{pmatrix}
+           \end{equation*}
+           \begin{center}
+               \fbox{2}: Von Zeile \textcircled{2} wurde Zeile \textcircled{1} \textbf{2} mal abgezogen
+           \end{center}
+           \normalsize
+           \item Man bestimme $L$ und $R$. $L$ enthält die gespeicherten Subtraktionen aus Schritt 1 und 1 auf der Diagonale. $R$ besteht aus der gegaussten Matrix, mit den gespeicherten Werten als 0.
+           \tiny
+           \begin{equation*}
+               \begin{pmatrix}
+                 2 & 5 \\
+                 \fbox{2} & 2
+               \end{pmatrix}
+               \to
+               L=
+               \begin{pmatrix}
+                 1 & 0\\
+                 \fbox{2} & 1 \\
+               \end{pmatrix}
+               \: R=
+               \begin{pmatrix}
+                 2 & 5\\
+                 \textbf{0} & 2\\
+               \end{pmatrix}
+           \end{equation*}
+           \normalsize
+           \item Löse $Ly = b$
+           \item Löse $Rx = y$
+       \end{enumerate}
+       \subsubsection{LRP-Zerlegung mit Permutationsmatrix}
+       
+       \footnotesize
+       \textbf{Def:} Eine $n \times n$-Matrix $P$ heisst \textbf{Permutationsmatrix}, falls aus $\mathbb{I}_n$ durch Vertauschung von Zeilen hervorgegangen ist.\\
+       \normalsize 
+       \begin{equation*}
+           P A = LR
+       \end{equation*} \\
+       Sollte in der LR-Zerlegung eine Zeilenvertauschung vonnöten sein, so muss diese in $P$ festgehalten werden. Dazu schreibe man links neben $A$ die Einheitsmatrix auf und macht damit alle Zeilenvertauschungen mit.
+       \tiny
+       \begin{equation*}
+            \left(
+                \begin{array}{cc|cc}
+                1 & 0 & 1 & 2 \\
+                0 & 1 & 3 & 4 \\
+            \end{array}
+            \right) 
+            \rightarrow
+            \left(
+            \begin{array}{cc|cc}
+                0 & 1 & 3 & 4 \\
+                1 & 0 & 1 & 2 \\
+            \end{array}
+            \right)
+        \end{equation*}
+        \normalsize
+        \textbf{Vorgehen zum Lösen:}
+        \begin{enumerate}
+            \item Bestimme die LR-Zerlegung $PA = LR$ .
+            \item Löse $Ly = Pb$ durch Vorwärtseinsetzen.
+            \item Bestimme die Lösungsmenge von $Rx = y$ durch Rückwärtseinsetzen.
+        \end{enumerate}
+    \section{Determinante}
+        Die \textbf{Determinante} ordnet jeder $n \times n$-Matrix eine Zahl zu.
+        \begin{center}
+            Notation: $det\,A$ oder $|A|$
+        \end{center}
+        \footnotesize Graphisch kann man sich die Determinante als Mass der Änderung der Fläche, die von Vektoren aufgespannt ist, bei Anwendung der Matrix, vorstellen. \\
+        \normalsize
+        \textbf{Zeilen-/Spalteneigenschaften}
+        \begin{enumerate}
+            \item Vertauscht man zwei Zeilen/Spalten von A, so wechselt die
+            Determinante das Vorzeichen.
+            \item Addiert man ein Vielfaches einer Zeile/Spalte zu einer anderen so ändert sich die Determinate nicht.
+
+        \end{enumerate}
+        \textbf{Zeileneigenschaften:}\footnote{Quelle: Vorlesungsfolie von \textit{N. Hungerbühler}, Determinanten}\\
+        \includegraphics[width=\textwidth/7,keepaspectratio]{Zeilensatz-removebg-preview.png}\\
+        \textbf{Spalteneigenschaften:}\\
+        \includegraphics[width=\textwidth/5,keepaspectratio]{Zeilensatz2-removebg-preview.png}
+        
+        \textbf{Folgerungen}
+        \begin{enumerate}
+            \item Hat eine Matrix $A$ zwei gleiche Zeilen, so gilt $det\,A = 0$
+            \item Hat $A$ eine Nullzeile, so gilt $det\,A=0$
+            \item $det(\alpha \cdot A^{n \times n}) = \alpha^n \cdot det\,A$
+            
+        \end{enumerate}
+    \subsection{Rechenregeln}
+    \begin{center}
+        \begin{tabular}{c}
+             $det \,A = det \, A^T$\\
+             $det(AB) = det\, A \, det\,B$ \\
+             $det(A^k)=det(A)^k,\quad det(A^TA)=det(A)^2$\\
+             $det \, A^{-1} = \frac{1}{det \, A}$\\
+             $det(diag(d_{1},d_{2},\cdots,d_{n})) = d_{1}\cdot d_{2} \cdot \cdots d_{n}$\\
+             $det(Dreiecksmatrix) =d_{1}\cdot d_{2} \cdot \cdots d_{n}$\\
+             $det(\mathbb{I}) = 1$
+        \end{tabular}
+    \end{center}
+        Für $n \times n$-Matrizen:
+    \begin{center}
+        \begin{tabular}{c}
+             $det(\lambda A) = \lambda^n (detA)$\\
+             $det(AB) = det(BA)$\\
+        \end{tabular}
+    \end{center}
+    Sei $A \in \mathbb{R}^{n \times n}$ und $PA = LR$ die $LR$-Zerlegung von $A$, dann gilt:
+    \begin{equation*}
+        det(A) = det(P)\cdot det(R)
+    \end{equation*}
+
+    \subsection{Zusammenhänge}
+    Sei $A$ eine $n\times n$-Matrix. Dann sind äquivalent:
+    \begin{itemize}
+        \item $A$ ist invertierbar
+        \item $det \, A \neq 0$
+        \item $Rang(A) = n$
+        \item Das LGS $Ax=b$ ist für jedes $b$ lösbar
+        \item Das LGS $Ax=b$ besitzt genau eine Lösung
+        \item Das HLGS $Ax=0$ besitzt nur die triviale Lösung
+        \item Die Zeilen/Spalten von A sind linear unabhängig
+        \item $v_{1},v_{2},...,v_{n} \in \mathbb{R}^n$ (Spalten von A) bilden ein Erzeugendensystem von $\mathbb{R}^n$, falls $det(v_{1},v_{2},...,v_{n}) \neq 0$
+    \end{itemize}
+    \begin{center}
+    
+        \begin{tabular}{|c|c|c|c|}
+            \hline
+            $rang(A)$ & $det\,A$ & LGS & Effekt \\
+            \hline
+             $=n$ & $\neq 0$ & $Ax=0$ & nur triviale Lsg.\\
+             \hline
+             $<n$ & $=0$ & $Ax=0$ & $\infty$ Lsg.\\
+             \hline
+             $=n$ & $\neq 0$ & $Ax = b$ & $\forall b$ eine Lsg. \\
+             \hline
+             $<n$ & $=0$ & $Ax=b$ & je nach $b$ keine\\
+             & & & oder $\infty$ Lsg.\\
+             \hline
+        \end{tabular}
+    \end{center}
+    \subsection{MC-Schnelltest: $det(A)=0$}
+    Für $A\in\mathbb{R}^{n\times n}$ sind äquivalent:
+    \small
+    \begin{equation*}
+    \begin{split}
+      det(A)=0 &\Longleftrightarrow rang(A)<n
+      \Longleftrightarrow ker(A)\neq\{0\}\\
+      &\Longleftrightarrow 0\text{ ist EW}
+      \Longleftrightarrow A\text{ singulär}\\
+      &\Longleftrightarrow \text{Zeilen/Spalten linear abhängig}.
+    \end{split}
+    \end{equation*}
+    \normalsize
+    Also bilden die Spalten dann \textbf{keine} Basis von $\mathbb{R}^n$.
+    Sofort $det(A)=0$ bei Nullzeile/-spalte oder proportionalen Zeilen/Spalten.
+    \textbf{Fallen:} Im Allgemeinen $det(A+B)\neq det(A)+det(B)$;
+    $det(-A)=(-1)^n det(A)$ und $det(cA)=c^n det(A)$.
+    \subsection{Berechnung der Determinante}
+        \textbf{Formeln:} \\
+        \footnotesize
+        \begin{tabular}{cl}
+        \\
+            $1\times 1$: & $|a| = a$  \\
+            \\
+            $2 \times 2$: & 
+            $\begin{vmatrix}
+                    a & b \\
+                    c & d \\
+            \end{vmatrix}$
+            $ = ad \: - \: cb$ \\
+            \\
+            $3\times 3$:&
+            $\begin{vmatrix}
+                a & b & c \\
+                d & e & f \\
+                g & h & i \\
+            \end{vmatrix}$
+            $ = aei + bfg + cdh -gec-hfa-idb$
+        \end{tabular}
+        \normalsize \\
+        
+        \textbf{Laplace'scher Entwicklungssatz}\\
+        Für Matrizen, die in einer Zeile/Spalte viele nullen besitzt:
+        \begin{enumerate}
+            \item Zeile/Spalte mit vielen Nullen auswählen
+            \item Jedem Element dieser Spalte alternierend ein Vorzeichen zuordnen
+            \item Für jedes Element dieser Spalte/Zeile die Spalte und Zeile streichen und Unterdeterminante berechnen, ohne diese Spalte und Zeile.
+            \item Diese Unterdeterminante mit dem zugewiesenen Vorzeichen und dem zugehörigen Wert multiplizieren und addieren.
+        \end{enumerate}
+        \textbf{Bsp:} Entwicklung nach erster Spalte
+        \tiny
+        \begin{equation*}
+            \begin{vmatrix}
+                    \textcolor{red}{1} & 2 & 1 \\ 
+                    \textcolor{green}{3} & 8 & 5 \\
+                    \textcolor{blue}{0} & 3 & 2\\
+            \end{vmatrix}
+            = \textbf{+} \textcolor{red}{1} \cdot 
+            \begin{vmatrix}
+                    8 & 5 \\
+                    3 & 2\\
+            \end{vmatrix}
+            \textbf{-}\: \textcolor{green}{3} \cdot
+            \begin{vmatrix}
+                    2 & 1 \\
+                    3 & 2 \\
+            \end{vmatrix} 
+            \textbf{+} \textcolor{blue}{0}
+            \:
+            \begin{pmatrix}
+                    \textcolor{red}{+} & - & +\\
+                    \textcolor{green}{-} & + & -\\
+                    \textcolor{blue}{+} & - & +\\
+            \end{pmatrix}
+        \end{equation*}
+        \normalsize
+        
+        \textbf{Blocksatz\footnote{Quelle: LinAlg Cheatsheet von \textit{robinfr}}}
+        \begin{center}
+            \includegraphics[width=\textwidth/5,keepaspectratio]{Unbenannt-removebg-preview.png}
+        \end{center}
+    \section{Vektorräume}
+            Sei V eine nichtleere Menge. Dann heisst $V$ ein \textbf{reeller Vektorraum} (VR), wenn eine:\\
+            \begin{tabular}{c@{\hskip 0.6cm} c}
+                \textbf{Innere Operation} & \textbf{Äussere Operation} \\
+                    $\oplus : \: V \times V \to V$ & $\odot: \mathbb{R} \times V \to V$ \\
+                    $(a,b) \mapsto a \oplus b$ & $ (\alpha , a) \mapsto \alpha \odot a$\\
+            \end{tabular}
+            \newline definiert sind, so dass folgende Axiome gelten: \\
+            
+            \textbf{Axiome:}\\
+            \footnotesize
+            \begin{tabular}{l@{\hskip 0.2cm} l@{\hskip 0.2cm} l}
+            A1 & $\forall u,v \in V$: & $u \odot v = v \odot u$ \\
+            A2 & $\forall u,v,w \in V$: & $(u\oplus v) \oplus w = u \oplus (v \oplus w)$\\
+            A3 & $\exists 0 \in V$ & $u \oplus 0 = u$ \\
+             & $\forall u \in V$: & \\
+            A4 & $\forall u \in V$ & $u \oplus (-u)=0$\\
+             & $\exists -u \in V$: & \\
+            M1 & $\forall \alpha, \beta \in \mathbb{R}$ & $(\alpha\odot \beta)\odot u = \alpha(\beta \odot u)$\\
+             & $\forall u \in V$: & \\
+            M2 & $\forall \alpha, \beta \in \mathbb{R}$ & $(\alpha \oplus \beta)u = \alpha u \oplus \beta u$ und \\
+             & $\forall u,v \in V$: & $\alpha \odot (u \oplus v) = \alpha \odot u \oplus \alpha \odot v $\\
+            M3 & $ \forall u \in V$: & $1 \odot u = u$ \\
+            \\
+            \end{tabular}
+            \normalsize
+            
+            Der Vektor $0 \in V$ heisst \textbf{Nullvektor}.
+            
+            \textbf{Eigenschaften:}\\
+            Sei $V$ ein Vektorraum. Dann gilt:
+            \begin{enumerate}
+                \item Es gibt nur \textbf{einen} Nullvektor in $V$
+                \item $\Vec{b} + \Vec{a} = \Vec{a} \to \Vec{b} = 0$
+                \item $\forall \alpha \in \mathbb{R}: \: \alpha \Vec{0} = \Vec{0}$
+                \item $\forall \Vec{a} \in V : \: 0 \Vec{a} = \Vec{0}$
+                \item $\forall \Vec{a} \in V : \: (-1)\Vec{a} = -\Vec{a}$
+            \end{enumerate}
+            
+
+            
+        \subsection{Unterräume}
+            \textbf{Def:} Eine nichtleere Teilmenge $U$ eines VR $V$  heisst \textbf{Unterraum} (UR) von $V$, falls:
+            \begin{tabular}{l@{\hskip 0.25cm} l@{\hskip 0.25cm} l}
+                1. & $\forall a,b \in U:$ & $a \oplus b \in U$ \\
+                2. & $\forall a \in U, \forall \alpha \in \mathbb{K}:$ & $\alpha \odot a \in U$\\ 
+            \end{tabular}
+            \begin{itemize}
+                \item Ein Unterraum ist selber ein Vektorraum
+                \item Ein Unterraum muss den Nullvektor enthalten!
+                \item $\{0\}$ und $V$ sind UR von $V$
+            \end{itemize}
+            \textbf{Satz:}\\
+            Seien $U_1$ und $U_2$ UR eines VR, dann gilt:
+            \begin{enumerate}
+                \item $U_1 \cap U_2$ ein UR vom VR
+                \item $U_1 + U_2 := \{ u_1 + u_2 | u_1 \in U_1 , u_2 \in U_2 \} $ ist ein UR vom VR
+            \end{enumerate}
+        \subsection{Linearkombinationen}
+            Seien $v_{1}, v_{2}, ..., v_{n}$ Vektoren im VR $V$ und $\alpha_{1}, \alpha_{2},... , \alpha_{n} \in \mathbb{R}$. Dann heisst:
+            \begin{equation*}
+                v := \sum_{i=1}^{n} \alpha_{i} v_{i}
+            \end{equation*}
+            \textbf{Linearkombination} (LK) der Vektoren $v_{1},v_{2},...,v_{n}$ \\
+            \footnotesize
+            Sprich jeder Vektor, der durch \textbf{Linear}kombination anderer Vektoren aus dem VR gebildet werden kann.
+            \normalsize
+        \subsection{Lineare Unabhängigkeit}
+            Sei $V$ ein VR. Die Vektoren $v_{1},v_{2}, ..., v_{n} \in V$ heissen \textbf{linear unabhängig}, falls
+            \begin{equation*}
+                \sum_{i = 1}^{n} \alpha_{i} v_{i} = 0
+            \end{equation*}
+            nur die triviale Lösung $\alpha_{1}= ... = \alpha_{n}= 0$ hat. Andernfalls heissen diese \textbf{linear abhängig}. \\
+            \footnotesize  
+            D.h. wenn der Nullvektor \textbf{nur} auf die triviale Art ($\alpha_{i} = 0$) dargestellt werden kann, müssen die $v_{i} \in V$ \textbf{linear unabhängig} sein. Kann der Nullvektor als LK der $v_{i} \in V$ dargestellt werden, sind sie zwangsweise \textbf{linear abhängig}.
+            \normalsize
+            
+            \textbf{Lineare abhängigkeit Prüfen:}
+            \begin{enumerate}
+                \item Matrix mit Vektoren in den Spalten aufstellen
+                \item Der Rang ist die Anzahl linear unabhängigen Vektoren
+            \end{enumerate}
+            \textbf{Satz:}\\
+            Sei V ein $n$-dimensionaler VR, dann gilt:
+            \begin{enumerate}
+                \item Mehr als $n$ Vektoren sind linear abhängig.
+                \item Weniger als $n$ Vektoren sind nicht erzeugend.
+            \end{enumerate}
+        
+        
+        \subsection{Span, Erzeugendensystem, Basis} \label{Basis}
+            $span\{v_{1},v_{2},...,v_{n}\}$ beschreibt die Menge aller endlichen Linearkombinationen der $v_{i}$. \\ \\
+            Falls für einen VR $V$ gilt, dass $span\{v_{1},v_{2},...,v_{n} \}= V$, so heisst $\{ v_{1},v_{2},...,v_{n} \}$ ein \textbf{Erzeugendensystem} von $V$.
+            \\
+            Besteht ein \textbf{Erzeugendensystem} für $V$ aus linear unabhängigen $v_{i}$, so heisst es \textbf{Basis}. \\
+            
+            
+            \textbf{Basis aus Erzeugendensystem finden:} \\
+            \textbf{Idee:} Mittels Gaussalgorithmus lineare abhängigkeit eliminieren.
+            \begin{enumerate}
+                \item Matrix aufstellen, deren Zeilen aus den transponierten $v_{i}$ bestehen
+                \item Gaussen bis Zeilenstufenform
+                \item Die Nicht-Nullzeilen sind Basisvektoren.
+            \end{enumerate} 
+            \subsubsection{Folgerungen}
+            Seien $ v_{1},v_{2},...,v_{k} \in \mathbb{R}^n$ und $A = (v_{1}\,v_{2}\,...v_{k}) \in \mathbb{R}^{n \times k}$. Dann sind äquivalent:
+            \begin{itemize}
+                \item $ v_{1},v_{2},...,v_{k}$ sind ein Erzeugendensystem in $\mathbb{R}^n$.
+                \item Jeder Vektor $b \in \mathbb{R}^n$ ist LK der $ v_{1},v_{2},...,v_{k}$.
+                \item Für jeden Vektor $b \in \mathbb{R}^n$ besitzt $\sum_{i=1}^{k} x_{i} v_{i} = b$ ein Lösung.
+                \item Für jeden Vektor $b \in \mathbb{R}^n$ besitzt das LGS $Ax=b$ eine Lsg.
+                \item $rang(A)= n$.
+            \end{itemize}
+            Wenn die Anzahl der Vektoren kleiner ist als deren Dimension, so kann es kein Erzeugendensystem sein: \textbf{Bsp:} Man braucht mindestens 3 Vektoren der Dimension 3 um $\mathbb{R}^3$ auzuspannen.\\
+            
+            \textbf{Merksatz:} $rang(A)$ ist die maximale Anzahl linear unabhängiger Spalten/Zeilen von $A$.
+            \textbf{MC-Schnelltest in $dim(V)=n$:}
+            Für genau $n$ Vektoren gilt
+            \begin{equation*}
+                lin.\ unabh.\ \Longleftrightarrow span=V
+                \Longleftrightarrow Basis.
+            \end{equation*}
+            In $\mathbb{R}^n$ zusätzlich $\Longleftrightarrow rang(v_1|\cdots|v_n)=n
+            \Longleftrightarrow det(v_1|\cdots|v_n)\neq0$.
+            Mehr als $n$ Vektoren sind abhängig; weniger als $n$ spannen $V$ nicht auf.
+        \subsection{Koordinaten}
+            Sei $V$ ein VR mit Basis $\mathcal{B} = \{ b_{1},...,b_{n} \}$. Dann kann jeder Vektor $x \in V$ eindeutig als LK
+            \begin{equation*}
+                x = \sum_{i=1}^{n} x_{i}b_{i}
+            \end{equation*}
+            dargestellt werden. Die Koeffizienten $x_{1},...,x_{n}$ heissen \textbf{Koordinaten} von $x$ bezüglich der Basis $\mathcal{B}$.\\
+            Beachte: Die Koordinaten eins Vektors hängen von der gewählten Basis ab.
+    \section{Lineare Abbildungen}
+        Seien $V$ und $W$ reelle VR. Dann heisst
+        \begin{equation*}
+            \mathcal{F}:V \to W, x \mapsto \mathcal{F}(x)
+        \end{equation*}
+        \textbf{lineare Abbildung}, falls $\forall x,y \in V, \forall \alpha \in \mathbb{R}$:
+        \begin{itemize}
+            \item $\mathcal{F}(x + y) = \mathcal{F}(x) + \mathcal{F}(y)$
+            \item $\mathcal{F}(\alpha x)= \alpha \mathcal{F}(x)$
+        \end{itemize}
+        \textbf{Eigenschaften:}
+        \begin{itemize}
+            \item Identität: $\mathcal{F}:V \to V, x \mapsto x$
+            \item Bildet null auf null ab!
+        \end{itemize}
+        \textbf{MC-Fallen:} $F(0)=0$ ist nur notwendig, nicht hinreichend.
+        Translationen sind nicht linear. Für Komposition gilt
+        $[F\circ G]=[F]\,[G]$ (Reihenfolge beachten).
+        \textbf{Graphisch:} Eine Abbildung ist nur linear, wenn sie den Raum streckt, dreht oder projiziert. Verschiebt (Translation) oder krümmt sie den Raum, ist sie nicht linear.
+        
+        \subsection{Lineare Abb. und Matrizen}
+            Jede lineare Abbildung $\mathcal{F}: V^n \to W^m$ lässt sich durch eine $m \times n $-\textbf{Matrix} darstellen. Dazu wählt man Basen $\mathcal{B} = (b_1 , \dots , b_n)$ in $V$ und $\mathcal{C} = (c_1 , \dots , c_m)$ in $W$. Seien
+            \begin{gather*}
+                [x]_\mathcal{B} = 
+                \begin{pmatrix}
+                    x_1 \\
+                    \vdots \\
+                    x_n
+                \end{pmatrix}
+                und \: [y]_\mathcal{C}= 
+                \begin{pmatrix}
+                    y_1\\
+                    \vdots\\
+                    y_m
+                \end{pmatrix}
+            \end{gather*}
+            die Koordinatenvektoren von $x$ und $y = \mathcal{F}(x)$ bezüglich $\mathcal{B}$ resp. $\mathcal{C}$. Dann gilt:
+            \begin{equation*}
+                [y]_\mathcal{C} = A[x]_\mathcal{B}
+            \end{equation*}
+            Hierbei ist 
+            \begin{equation*}
+                A = ([\mathcal{F}(b_1)]_\mathcal{C} \dots [\mathcal{F}(b_n)]_\mathcal{C})
+            \end{equation*}
+            D.h. die Spalten von $A$ sind die Koordinatenvektoren von $\mathcal{F}(b_i)$ bezüglich $\mathcal{C}$.\\
+            \textbf{Definition:} $A$ heisst dann \textbf{Darstellungsmatrix} von $\mathcal{F}$ bezüglich der Basen $\mathcal{B}$ und $\mathcal{C}$.\\
+            Schematisch\footnote{Quelle: Vorlesungsfolie von N. Hungerbühler, \textit{Lineare Abbildungen und Matrizen}}:
+            \begin{center}\includegraphics[width=\textwidth/5,keepaspectratio]{Darstellungsmatrix.JPG}\end{center}
+            \subsubsection{Beispiel:}
+                Sei $V$ der VR der Polynome vom Grad $\leq 2$ mit der Basis $\mathcal{B} = \{\textcolor{red}{1}, \textcolor{green}{x}, \textcolor{blue}{x^2}\}$ und $W$ der VR der affin linearen Funktion mit der Basis $\mathcal{C} = \{1,x\} $. Die Ableitung
+                \begin{equation*}
+                    \mathcal{F}:V \to W, p \mapsto p ^\prime
+                \end{equation*}
+                ist linear. Es gilt
+                \begin{gather*}
+                    \mathcal{F}(\textcolor{red}{1}) = \frac{d}{dx} \textcolor{red}{1} = 0, \mathcal{F}(\textcolor{green}{x}) = \frac{d}{dx} \textcolor{green}{x} = 1,\\ \mathcal{F}(\textcolor{blue}{x^2}) = \frac{d}{dx}\textcolor{blue}{x^2} = 2x
+                \end{gather*}
+                und somit
+                \small
+                \begin{gather*}
+                    [\mathcal{F}(\textcolor{red}{1})]_\mathcal{C} = \textcolor{red}{\begin{pmatrix}
+                        0 \\
+                        0\\
+                    \end{pmatrix}},
+                    [\mathcal{F}(\textcolor{green}{x})]_\mathcal{C}= \textcolor{green}{\begin{pmatrix}
+                        1 \\
+                        0\\
+                    \end{pmatrix}},
+                    [\mathcal{F}(\textcolor{blue}{x^2})]_\mathcal{C}= \textcolor{blue}{\begin{pmatrix}
+                        0 \\
+                        2 \\
+                    \end{pmatrix}}
+                \end{gather*}
+                \normalsize
+                D.h. als Darstellungsmatrix ergibt sich
+                \begin{gather*}
+                    A = \begin{pmatrix}
+                        \textcolor{red}{0} & \textcolor{green}{1} & \textcolor{blue}{0} \\
+                        \textcolor{red}{0} & \textcolor{green}{0} & \textcolor{blue}{2}\\
+                    \end{pmatrix}
+                \end{gather*}
+                Test: Am Polynom $p(x) = a + bx + cx^2$:
+                \begin{gather*}
+                    [p(x)]_\mathcal{B}= \begin{pmatrix}
+                        a \\ b\\ c \\
+                    \end{pmatrix}
+                \end{gather*}
+                und 
+                \begin{gather*}
+                     [p ^\prime (x)]_\mathcal{C} = [b + 2cx]_\mathcal{C}= \begin{pmatrix}
+                        b \\ 2c
+                    \end{pmatrix}
+                \end{gather*}
+                Durch ausrechnen ist einfach zu zeigen, dass $[p ^\prime (x)]_\mathcal{C} = A \cdot [p(x)]_\mathcal{B}$ ist.
+        \subsection{Kern und Bild}
+            \textbf{Def.} Sei $\mathcal{F}:V \to W$ eine lineare Abb. Dann ist
+            \begin{itemize}
+                \item $ker(\mathcal{F}) := \{ x \in V: \mathcal{F}(x) = 0 \} \subset V$ der \textbf{Kern} von $\mathcal{F}$,
+                \item $im(\mathcal{F}) := \{ \mathcal{F}(x): x \in V \} \subset W$ das \textbf{Bild} von $\mathcal{F}$.
+            \end{itemize}
+            Der \textbf{Kern} einer Matrix/Abbildung ist die Menge aller Vektoren, die durch Multiplikation mit der Matrix auf den Nullvektor abgebildet werden.\\
+            \textbf{Kern finden:}\\
+            \begin{equation*}
+                Kern(A) = \{ x \in \mathbb{R}^n | A \cdot x = 0 \}
+            \end{equation*}
+            Das LGS $Ax=0$ lösen. \\
+            \newline
+            Das \textbf{Bild} einer Matrix ist die Menge aller Bildvektoren, also alle möglichen Ergebnisse einer Multiplikation mit der Matrix.\\
+            \textbf{Bild finden:}\\
+            \begin{equation*}
+                Bild(A) = \{ x \in \mathbb{R}^n | \exists x \in \mathbb{R}^n ,sodass \: y = A \cdot x\}
+            \end{equation*}
+            Das Bild wird von den Spalten aufgespannt, also gilt: $im(A)=span\{ a^{(1)},a^{(2)}, \dots , a^{(n)}\}$ \\
+            \newline
+            \textbf{Graphisch:}\\
+                \includegraphics[width=\textwidth/5,keepaspectratio]{IMG_0282.jpg}\\
+            \textbf{Achtung}, die Spaltenvektoren sind zwar ein Erzeugendensystem des Bildes, aber nicht zwingend eine Basis. Um Basis zu finden, siehe Abschnitt \ref{Basis}.\\
+            \textbf{Notiz:}\\
+            Ein Vektor \textbf{kann} gleichzeitig im Bild und im Kern einer Matrix sein.\\
+            \tiny \textbf{Bsp:} $A = \begin{pmatrix}
+                0 & 1 \\
+                0 & 0\\
+            \end{pmatrix}\\ \begin{pmatrix}
+                1 \\ 0
+            \end{pmatrix} \in ker(A)$ \\und $ A\cdot \begin{pmatrix}
+                0 \\ 1
+            \end{pmatrix}=  \begin{pmatrix}
+                0 & 1 \\
+                0 & 0\\
+            \end{pmatrix} \cdot \begin{pmatrix}
+                0 \\ 1
+            \end{pmatrix} =  \begin{pmatrix}
+                1 \\ 0
+            \end{pmatrix} \in Im(A)$
+            \normalsize
+            \subsubsection{Zusammenhänge}
+                Sei $A \in \mathbb{R}^{m \times n}$. Dann gilt
+                \begin{itemize}
+                    \item $b \in im(A) \leftrightarrow Ax = b$ ist lösbar $\rightarrow$ Fredholm-Alternative
+                    \item $im(A) = span\{ a^{(1)}, \dots , a^{(n)}\}$
+                    \item $x \in ker(A) \leftrightarrow x$ ist Lösung von $Ax=0$
+                    \item $ker(A)$ ist ein Unterraum von $\mathbb{R}^n$
+                    \item $im(A)$ ist ein Unterraum von $\mathbb{R}^m$
+                    \item $dim(ker(A)) + dim(im(A)) = n$
+                    \item $rang(A)=rang(A^T)=rang(A^TA)=rang(AA^T)$ und
+                    $ker(A)=ker(A^TA)$
+                    \item $rang(A)=n\Longleftrightarrow ker(A)=\{0\}$ (injektiv);
+                    $rang(A)=m\Longleftrightarrow im(A)=\mathbb{R}^m$ (surjektiv)
+                    \item $rang(AB)\leq\min\{rang(A),rang(B)\}$,
+                    $im(AB)\subseteq im(A)$, $ker(B)\subseteq ker(AB)$
+                \end{itemize}
+                Satz:
+                \begin{itemize}
+                    \item $im(A)$ und $ker(A^T)$ spannen zusammen $\mathbb{R}^m$ auf
+                    \item $\forall z \in \mathbb{R}^n, y \in \mathbb{R}^m$: $ \langle Az,y\rangle = \langle z,A^Ty\rangle$
+                    \item $im(A) \perp ker(A^T)$
+                    \item $dim(im(A)) + dim(ker(A^T)) = m$
+                \end{itemize}
+                \textbf{Fredholm-Alternative:}
+                $Ax = b$ ist lösbar genau dann, wenn $b$ senkrecht auf allen Lösungen des \textbf{adjungierten} LGS $A^T y =0$ steht.
+        \subsection{Basiswechsel}
+        Seien $\mathcal{B} = ( b_1, \dots , b_n)$ und $\mathcal{B}^\prime = (b_1^\prime , \dots , b_n^\prime )$ zwei Basen in $V^n$, und\\
+        \begin{center}
+            $[v]_\mathcal{B}= \begin{pmatrix}
+                v_1\\
+                \vdots\\
+                v_n\\
+            \end{pmatrix}$ und 
+            $[v]_{\mathcal{B}^\prime} = \begin{pmatrix}
+                v_1^\prime\\
+                \vdots\\
+                v_n^\prime\\
+            \end{pmatrix}$
+        \end{center}
+        die Koordinatenvektoren von $v \in V$ bezüglich $\mathcal{B}$ bzw. $\mathcal{B}^\prime$. Dann gilt
+        \begin{center}
+            $[v]_{\mathcal{B}^\prime} = T[v]_\mathcal{B}$ und $[v]_\mathcal{B} = S [v]_{\mathcal{B}^\prime}$
+        \end{center}
+        wobei
+        \begin{center}
+            $T = ([b_1]_{\mathcal{B}^\prime} \dots [b_n]_{\mathcal{B}^\prime})$ resp. $S = ([b_1^\prime]_\mathcal{B} \dots [b_n^\prime]_\mathcal{B})$
+        \end{center}
+
+        \textbf{Definition:} $T = ([b_1]_{\mathcal{B}^\prime} \dots [b_n]_{\mathcal{B}^\prime})$ heisst \textbf{Übergangsmatrix} von $\mathcal{B}$ nach $\mathcal{B}^\prime$\\
+        Die Übergangsmatrix $S$ von $\mathcal{B}^\prime$ nach $\mathcal{B}$ ist \textbf{invers} zu $T$.
+
+        \textbf{Standardbasis-Schnelltest:} Sei $\mathcal E$ die Standardbasis und
+        $S_{\mathcal B}=(b_1|\cdots|b_n)$ (Basisvektoren in $\mathcal E$ als Spalten). Dann
+        \begin{gather*}
+            [v]_{\mathcal E}=S_{\mathcal B}[v]_{\mathcal B},\qquad
+            [v]_{\mathcal B}=S_{\mathcal B}^{-1}[v]_{\mathcal E},\\
+            T_{\mathcal B\to\mathcal C}=S_{\mathcal C}^{-1}S_{\mathcal B},\qquad
+            [F]_{\mathcal B}=S_{\mathcal B}^{-1}[F]_{\mathcal E}S_{\mathcal B}.
+        \end{gather*}
+        \textbf{Merke:} Spalten $=$ alte/Quell-Basisvektoren in neuen/Ziel-Koordinaten.
+        \subsection{Beispiel}
+        \begin{center}
+            \footnote{Quelle: Vorlesungsfolie von N. Hungerbühler, \textit{Lineare Abbildungen und Matrizen}}
+            \includegraphics[width=\textwidth/5,keepaspectratio]{Übergangsmatrix.PNG} 
+        \end{center}
+            
+
+        
+    
+    \section{Eigenwertproblem}
+        Sei $A \in \mathbb{C}^{n \times n}$, dann heisst $\lambda \in \mathbb{C}$ \textbf{Eigenwert} (EW) von $A$, falls ein Vektor $x \in \mathbb{C}^{n}$, $x \neq 0$, existiert, so dass:
+        \begin{equation*}
+            Ax = \lambda x
+        \end{equation*}
+        $x$ heisst dann \textbf{Eigenvektor} (EV) von $A$ zum EW $\lambda$. \\
+        $\lambda$ ist Nullstelle des \textbf{charakteristischen Polynoms} $det(A - \lambda \mathbb{I})$ und $0 \neq x \in ker(A - \lambda\mathbb{I})=:E_\lambda$ (Eigenraum).\\
+        
+        \footnotesize
+        \textbf{Graphisch:} Bei einer linearen Abblidung sind die Eigenvektoren diejenigen Vektoren, die nicht gedreht werden. Sie werden nur gestreckt, nähmlic um den Betrag des zugehörigen Eigenwerts. \\
+        \normalsize
+        \textbf{Begriffe:}
+        \begin{itemize}
+            \item $spur(A)$ := Summe der Diagonalelemente $\sum_{i = 1}^{n} a_{ii}$
+            \item Spektrum := Menge aller EW von $A$
+        \end{itemize}
+        
+        \subsection{Eigenwerte bestimmen} \label{subsection}
+            $\lambda \in \mathbb{C}$ ist ein EW von $A$ genau dann, wenn $det(A - \lambda \mathbb{I}) = 0$.\\
+            \textbf{Vorgehen:}
+            \begin{itemize}
+                \item Bestimme das \textbf{charakteristische Polynom} $ p(\lambda) \: := \: det(A - \lambda \mathbb{I})$
+                \item Bestimme die Nullstellen $p(\lambda)=0$. Die Nullstellen heissen \textbf{Eigenwerte}.
+            \end{itemize}
+            \tiny
+            \textbf{Bsp:} Sei $A =
+            \begin{pmatrix}
+                    4 & 2 & 2 \\
+                    2 & 4 & 2 \\
+                    2 & 2 & 4 \\
+            \end{pmatrix}$. Dann ist $p(\lambda) =$\\
+            $det(A - \lambda \mathbb{I})=
+            \begin{pmatrix}
+                    4-\lambda & 2 & 2 \\
+                    2 & 4 - \lambda & 2 \\
+                    2 & 2 & 4 -\lambda \\
+            \end{pmatrix} = -(\lambda -2)^2 (\lambda -8) $ \\
+            Somit sind die \textbf{EW}: $\lambda_{1,2} = 2$, $\lambda_{3}=8$\\
+            \normalsize
+            \textbf{Überprüfung:}
+            \begin{itemize}
+                \item $spur(A) = \sum \lambda_{i}$
+                \item $det(A) = \prod \lambda_i$
+            \end{itemize}
+            \footnotesize \textbf{Bsp.} $spur(A) = 4 + 4 + 4 = \sum \lambda_i = 2 + 2 + 8 = 12$
+            \normalsize \\
+        \subsubsection{Signatur}
+            Sei 
+            \begin{itemize}
+                \item $A \in \mathbb{R}^{m \times m}$ symmetrisch
+                \item $p$ die Anzahl positiver EW von $A$
+                \item $n$ die Anzahl negativer EW (je mit alg. Vf. gezählt)
+                \item $z = m - p - n$ die alg. Vf des EW $0$
+            \end{itemize}
+            Dann heisst $(p,n,z)$ die \textbf{Signatur} von $A$\\
+            \subsubsection{Trägheitssatz von Sylvester:}
+            Ist $A \in \mathbb{R}^{m \times m}$ symmetrisch, $W \in \mathbb{R}^{m \times m}$ regulär. Dann haben $A$ und $W^TAW$ die selbe Signatur. Insbesondere gibt es eine Matrix $W$ so dass:
+            \begin{equation*}
+                W^TAW = diag(\underbrace{1,\dots,1}_{p},\underbrace{-1,\dots,-1}_{n},\underbrace{0,\dots,0}_{z})
+            \end{equation*}
+        \subsection{Eigenvektoren bestimmen} \label{Eigenvektoren}
+            \begin{itemize}
+                \item Man löse das LGS $(A - \lambda_{k} \mathbb{I})x = 0$ für jeden EW $\lambda_{k}$
+                \item $x$ heisst dann Eigenvektor von $A$
+            \end{itemize}
+            \tiny
+            Zum \textbf{Bsp.} aus \ref{subsection}: Für die EW $\lambda_{1,2} = 2$ ergibt sich somit das LGS $(A - \textcolor{red}{2} \mathbb{I})x = 0$, oder
+            $
+            \begin{pmatrix}
+                4 - \textcolor{red}{2} & 2 & 2 \\
+                2 & 4 - \textcolor{red}{2} & 2 \\
+                2 & 2 & 4 - \textcolor{red}{2} \\
+            \end{pmatrix}
+            \begin{pmatrix}
+                x_{1}\\
+                x_{2}\\
+                x_{3}\\
+            \end{pmatrix}
+            =
+            \begin{pmatrix}
+                0\\
+                0\\
+                0\\
+            \end{pmatrix}$ Mit zwei freien Parametern ergibt das: $EV_{\textcolor{red}{2}} = ker(A-\textcolor{red}{2} \mathbb{I}) = \{ s
+            \begin{pmatrix}
+                -1\\
+                1\\
+                0\\
+            \end{pmatrix} + t
+            \begin{pmatrix}
+                -1 \\
+                0 \\
+                1 \\
+            \end{pmatrix}, s,t\in \mathbb{C} \}$
+            \normalsize \\
+            \textbf{Eigenschaften:}
+            \begin{itemize}
+                \item EV zu paarweise verschiedenen EW sind linear unabhängig
+                \item EV sind per Definition $\neq 0$
+            \end{itemize}
+        
+        
+        \subsection{alg. Vfh. und geom. Vfh.}
+            \begin{center}
+                1 $\leq$ geom. Vfh. von $\lambda \leq$ alg. Vfh. von $\lambda \leq n$
+            \end{center}
+            Die \textbf{algebraische Vielfachheit} ist die Vielfachheit einer Nullstelle des charakteristischen Polynoms $p(\lambda)$. \\
+            \tiny Zum \textbf{Bsp.} aus \ref{subsection}: $\lambda_{1,2} = 2$ alg. Vfh. $= 2$, $\lambda_{3} = 8$ alg. Vfh. $= 1$. \\
+            \normalsize
+            Die \textbf{geometrische Vielfachheit} von $\lambda$ ist die Anzahl zu einem EW gehörigen EV = Anzahl freier Parameter.(Dimension des Eigenraums $E_\lambda$)\\
+            \tiny Zum \textbf{Bsp.} aus \ref{subsection}: Wir haben zwei freie Parameter in der Lösung, somit zwei EV, somit ist die geom. Vfh. des EW \textcolor{red}{2} gleich 2. \\
+            \normalsize
+            \textbf{Satz:} geom. Vfh. des EW $\lambda$ = $n$ - rang($A-\lambda \mathbb{I}$) = Anzahl freie Parameter in der allg. Lsg. des HLGS $(A-\lambda \mathbb{I})x = 0$
+
+            \textbf{MC-Schnelltest:}
+            \begin{itemize}
+                \item alg. Vfh. $=$ Nullstellenvielfachheit in $p_A$;
+                geom. Vfh. $=dim\,ker(A-\lambda I)=n-rang(A-\lambda I)$.
+                \item $1\leq$ geom. Vfh. $\leq$ alg. Vfh.;
+                $A$ diagonalisierbar $\Longleftrightarrow$ beide für jeden EW gleich sind.
+                \item $n$ verschiedene EW $\Rightarrow$ diagonalisierbar.
+                Reell symmetrisch $\Rightarrow$ orthogonal diagonalisierbar.
+            \end{itemize}
+            \textbf{EW ohne Rechnen:} Dreiecksmatrix $\Rightarrow$ Diagonaleinträge;
+            $A^T$: gleiche EW; $A^{-1}$: $\lambda^{-1}$; $cA$: $c\lambda$;
+            $A+cI$: $\lambda+c$; $A^k$: $\lambda^k$.
+        
+        \subsection{Ähnliche Matrizen}
+            Zwei Matrizen $A,B \in \mathbb{C}^{n \times n}$ heissen \textbf{ähnlich}, wenn für eine reguläre Matrix $T \in \mathbb{C}^{n \times n}$ gilt $B = T^{-1} A T$\\
+            Ähnliche Matrixen haben:
+            \begin{itemize}
+                \item das selbe char. Polynom
+                \item die selben EW mit gleicher alg. Vfh.
+                \item das selbe Spektrum
+                \item die selbe Determinante
+                \item die selbe Spur
+            \end{itemize}
+            \textbf{Zusammenhänge:}
+            Seien $A$ und $B$ ähnliche Matrizen.
+            \begin{itemize}
+                \item $A = 0 \to B = 0$
+                \item $A^n = \mathbb{I} \to B^n = \mathbb{I}$
+                \item $A^n$ und $B^n$ sind ähnlich
+            \end{itemize}
+            \textbf{Satz:} Ist $B = T^{-1} A T $ und $x$ ein ein EV von $A$ zum EW $\lambda$, so ist $y = T^{-1}x$ ein EV von $B$ zum selben EW $\lambda$.
+        \subsection{Eigenbasis und (Halb)einfachheit}
+            Besitzt $A \in \mathbb{C}^{n \times n}$ $n$ paarweise verschiedene EW, so bilden die zugehörigen EV eine Basis von $\mathbb{C}^{n}$. \\
+            \textbf{Def.} Eine Basis aus EV einer Matrix $A$ heisst \textbf{Eigenbasis} der Matrix $A$ $\leftrightarrow$ $A$ ist halbeinfach.\\\\
+            \tiny
+                Zum \textbf{Bsp.} aus \ref{subsection}: Die geom. Vf. von $\lambda_1$ ist 2, und von $\lambda_2$ 1. Die $2 + 1 = 3$ gefundenen Vektoren 
+                \begin{equation*}
+                    \begin{pmatrix}
+                        -1\\
+                        0\\
+                        1\\
+                    \end{pmatrix},
+                    \begin{pmatrix}
+                        -1\\
+                        1\\
+                        0\\
+                    \end{pmatrix},
+                    \begin{pmatrix}
+                        1\\
+                        1\\
+                        1\\
+                    \end{pmatrix}
+                \end{equation*}
+                bilden somit eine Eigenbasis der Matrix $A$.
+                \normalsize
+                Ist $A \in \mathbb{C}^{n \times n}$: Es exisitert eine Eigenbasis von $A$ genau dann wenn die Summe aller geom. Vf. gleich $n$ ist.\\
+                \textbf{Def.} $A \in \mathbb{C}^{n \times n}$ heisst:
+                \begin{itemize}
+                    \item \textbf{einfach}, falls jeder EW alg. Vf. 1 hat
+                    \item \textbf{halbeinfach}, falls bei jedem EW alg. Vf. = geom. Vf.
+                \end{itemize}
+                \textbf{Bem.} $A$ einfach $\to$ $A$ halbeinfach
+            \subsection{Diagonalisierbarkeit} \label{Diagonalisieren}
+            \begin{center}
+               $A$ halbeinfach $\leftrightarrow$ $A$ diagonalisierbar
+            \end{center}
+            Eine quadratische Matrix $A \in \mathbb{C}^{n \times n}$ heisst \textbf{diagonalisierbar}, falls eine reguläre Matrix $T \in \mathbb{C}^{n \times n}$ exisitiert so, dass 
+            \begin{equation*}
+                T^{-1} A T = D = diag(d_1, \dots , d_n)
+            \end{equation*}
+            $A$ ist diagonalisierbar $\leftrightarrow$ Es existiert eine Eigenbasis zu $A$. Genauer:
+            \begin{itemize}
+                \item Die Spalten $t^{(i)}$ von $T$ sind EV zu den EW $d_i$. Sie bilden eine Eigenbasis
+            \end{itemize}
+            \textbf{Vorgehen zum Diagonalisieren:}
+            \begin{enumerate}
+                \item Eigenwerte und zugehörige Eigenvektoren bestimmen. (vgl. \ref{subsection} und \ref{Eigenvektoren}).
+                \item $D = diag(\lambda_1,\dots, \lambda_n)$ ist eine Diagonalmatrix mit den EW auf der Diagonale.
+                \item $T=(EV(\lambda_1),\dots , EV(\lambda_n))$ hat die Eigenvektoren als Spalten (\textbf{Gleiche Reihenfolge wie bei $D$!})
+                \item Bestimme $T^{-1}$
+            \end{enumerate}
+            \subsubsection{Potenzen:}
+            Sei $A \in \mathbb{C}^{n \times n}$ diagonalisierbar. Dann gilt:
+            \begin{equation*}
+                A^k =(TDT^{-1})^k = T\,diag(\lambda_1^k, \dots , \lambda_n^k)T^{-1}
+            \end{equation*}
+            Um $ A^kx = T diag(\lambda_1^k, \dots , \lambda_n^k)\underbrace{\textcolor{red}{T^{-1}x}}_\text{=:\textcolor{red}{$z$}}$ zu berechnen geht so vor:
+            \begin{itemize}
+                \item Löse \textcolor{red}{$Tz=x$} mit Gauss nach \textcolor{red}{$z$} auf.
+                \item $ A^kx = T diag(\lambda_1^k, \dots , \lambda_n^k)\textcolor{red}{z}$
+            \end{itemize}
+            
+            \textbf{Exponentialfunktionen einer Matrix}\\
+            \begin{equation*}
+                e^{A} := \sum_{k=0}^{\infty} \frac{A^k}{k!} = T diag(e^{\lambda_1}, \dots , e^{\lambda_n})T^{-1}
+            \end{equation*}
+            Ausgeschrieben:
+            \begin{equation*}
+                e^A = \mathbb{I}_n + A^1 + \frac{A^2}{2!} + \frac{A^3}{3!}+\dots
+            \end{equation*}
+            \textbf{Achtung:} $e^{A}e^{B} = e^{A+B} \leftrightarrow AB = BA$
+
+            \textbf{Polynome/Cayley--Hamilton:} Ist $Av=\lambda v$, dann
+            $p(A)v=p(\lambda)v$. Insbesondere gehören zu $A^k,cA,A^{-1}$ die EW
+            $\lambda^k,c\lambda,\lambda^{-1}$ (letzteres für $\lambda\neq0$).
+            Für $p_A(t)=a_nt^n+\cdots+a_1t+a_0$ gilt $p_A(A)=0$. Falls $a_0\neq0$:
+            \begin{equation*}
+                A^{-1}=-\frac{1}{a_0}\left(a_nA^{n-1}+\cdots+a_2A+a_1\mathbb{I}\right).
+            \end{equation*}
+            
+            
+            
+            
+            
+            
+            
+            
+            
+    \section{Normen}
+        %\subsection{Definition}
+        Sei $V$ ein Vr. Eine \textbf{Norm} auf $V$ ist eine Abbildung 
+        \begin{equation*}
+            \parallel \cdot \parallel : V \to \mathbb{R}, v \mapsto \parallel v \parallel
+        \end{equation*}
+        mit den Eigenschaften
+        \begin{enumerate}
+            \item $\parallel v \parallel \geq 0$ und $\parallel v \parallel = 0 \leftrightarrow v = 0$
+            \item $\parallel \alpha v \parallel = |\alpha|\parallel v \parallel$
+            \item $\parallel v + w \parallel \leq \parallel v \parallel + \parallel w \parallel$\\ \footnotesize (\textbf{Dreiecksungleichung})
+        \end{enumerate}
+        \normalsize
+        Eine Norm ordnet jedem Vektor eine Zahl zu. Oft Länge eines Vektors (vgl. \textit{Betrag eines Vektors}).\\
+        \textbf{Satz:}\\
+        Sei $V$ ein VR mit $dim(V) < \infty$ und $\parallel \cdot \parallel _A, \parallel \cdot \parallel_B$ seien Normen auf $V$. Dann existiert $A,B > 0$ so, dass \begin{itemize}
+            \item $\parallel v \parallel_A \leq A \cdot \parallel v \parallel_B$ und 
+            \item $\parallel v \parallel_B \leq B \cdot \parallel v \parallel_A$
+        \end{itemize}
+        $\forall v \in V$
+        
+        \subsection{$L_{p}$ Normen im $\mathbb{R}^n$}
+            \textbf{Allgemeine $L_p$-Norm}
+            \begin{equation*}
+                \parallel v \parallel _p := \sqrt[p]{|v_1|^p + \dots + |v_n|^p}
+            \end{equation*}
+            \textbf{Beispiele}
+            \begin{itemize}
+                \item $L_{1}$-Norm
+                    \begin{equation*}
+                        \parallel v \parallel _{1} := |v_1| + \dots + |v_n|
+                    \end{equation*}
+                \item $L_{2}$-Norm (Euklidische Norm auf $\mathbb{R}^n$)
+                    \begin{equation*}
+                        \parallel v \parallel _{2} := \sqrt{v_{1}^2 + \dots + v_{n}^2}
+                    \end{equation*}
+                \item  $L_\infty$-Norm (Maximumsnorm)
+                    \begin{equation*}
+                        \parallel v \parallel _{\infty} := max \{ |v_1|,\dots,|v_n|\}
+                    \end{equation*}
+            \end{itemize}
+        \subsection{$L_p$ Normen für Funktionen}
+            \textbf{Allgemeine $L_p$-Norm}
+            \begin{equation*}
+                \parallel f \parallel _p := \left( \int_{a}^{b} |f(x)|^{p} dx) \right)^{\frac{1}{p}}
+            \end{equation*}
+            \textbf{Beispiele:}
+            \begin{itemize}
+                \item $L_1$ (Fläche unter Kurve)
+                \item $L_\infty$ (Maximaler Ausschlag)
+                \begin{equation*}
+                    \parallel f \parallel _\infty := max \{ |f(x)|: a \leq x \leq b\}
+                \end{equation*}
+            \end{itemize}
+        \subsection{Matrixnormen}
+        \textbf{Beispiele:}
+            \begin{itemize}
+                \item $\parallel A \parallel$ (Operatornorm)
+                \begin{equation*}
+                    \parallel A \parallel = max \{ \parallel Ax \parallel _b : x \in \mathbb{R} ^n , \parallel x \parallel _a \leq 1 \}
+                \end{equation*}
+                \item $\parallel A \parallel_F$ (Frobenius-/Hilbert-Schmidt-Norm)
+                \begin{equation*}
+                    \parallel A \parallel_F := \sqrt{\sum_{i,j} |a_{ij}|^2}
+                \end{equation*}
+            \end{itemize}
+            \textbf{Berechnung Matrixoperatornorm}
+            Sei $A \in \mathbb{R}^{m \times n}$ Die Operatornorm der Matrix ist gegeben durch
+            \begin{equation*}
+                \parallel A \parallel = \max_{\parallel x \parallel_2 = 1} \parallel Ax \parallel _2
+            \end{equation*}
+            \textbf{Satz}
+            \begin{itemize}
+                \item $\parallel A \parallel = \sqrt{\max_{1 \leq i \leq n}\{ \mu_i \}}$. Dabei sind $\mu _i$ die EW der symmetrischen Matrix $A^TA \in \mathbb{R}^{n \times n}$
+                \item Ist $A \in \mathbb{R}^{n \times n}$ symmetrisch, so gilt $\parallel A \parallel = \max_{1 \leq i \leq n}\{ | \lambda_i | \}$, wobei $\lambda_i$ die EW von A sind.
+            \end{itemize}
+            \textbf{MC-Schnellformeln:}
+            \footnotesize
+            \begin{gather*}
+              \|A\|_1=\max_j\sum_i|a_{ij}|\quad\text{(max. Spaltensumme)},\\
+              \|A\|_\infty=\max_i\sum_j|a_{ij}|\quad\text{(max. Zeilensumme)},\\
+              \|A\|_2=\sqrt{\lambda_{max}(A^TA)},\qquad
+              \|A\|_F=\sqrt{\sum_{i,j}|a_{ij}|^2}.
+            \end{gather*}
+            \normalsize
+    \section{Skalarprodukt}
+        Ein Skalarprodukt weist jedem Paar $x,y$ eine Zahl $\langle x,y \rangle$ zu.\\
+        \textbf{Satz:} Sei $V$ ein reeller VR. Eine Abbildung
+        \begin{equation*}
+            \langle \cdot , \cdot \rangle : V \times V \to \mathbb{R}, (x,y) \mapsto \langle x,y \rangle
+        \end{equation*}
+        heisst \textbf{Skalarprodukt} falls $\forall x,y,z \in V, \forall \alpha \in \mathbb{R}$
+        \begin{enumerate}
+            \item $\langle x,y+z \rangle = \langle x,y \rangle + \langle x , z \rangle$
+            \item $\langle x, \alpha y \rangle = \alpha \langle x,y \rangle$
+            \item $\langle x,y \rangle =  \langle y,x \rangle$
+            \item $\langle x,x \rangle \geq 0$ und $\langle x,x \rangle = 0 \leftrightarrow x = 0$
+        \end{enumerate}
+        gilt. \\ 
+        Das Skalarprodukt ist \textbf{linear} (aus \textit{1.}, \textit{2.} und \textit{3.}) und \textbf{positiv definit} (aus \textit{4.}). \\ \\
+        $(V,\langle \cdot , \cdot \rangle )$ heisst \textbf{Innenproduktraum} \\ \\
+        \textbf{Komplexer VR:} Für ein komplexes Skalarpodukt muss zusätzlich gelten: $\forall x,y \in V: \langle y,x \rangle = \overline{\langle x,y \rangle}$
+
+        \textbf{Matrix-Schnelltest:} $\langle x,y\rangle_G=x^TGy$ ist genau dann
+        ein reelles Skalarprodukt, wenn $G=G^T$ und $G$ positiv definit ist.
+        
+        \subsection{Induzierte Norm}
+            Die auf einem Innenproduktraum durch 
+            \begin{equation*}
+                \parallel x \parallel := \sqrt{\langle x,x \rangle }
+            \end{equation*}
+            gegebene Norm heisst die vom Skalarprodukt \textbf{induzierte Norm}. \\
+            \footnotesize
+            \textbf{Bsp.}
+            \begin{itemize}
+                \item Funktionenskalarprodukt: $\langle f,g \rangle := \int_a^b f(x)g(x) dx$
+                \item Standardskalarprodukt auf $\mathbb{R}^n$ $\langle x,y \rangle := x^T \cdot y$
+            \end{itemize}
+            \normalsize
+            
+%Nötig??
+%\iffalse
+            \textbf{Bemerkung:} Eine Norm $\parallel \cdot \parallel$ wird genau dann von einem Skalarpodukt induziert, wenn die \textbf{Parallelogrammregel} gilt:
+            \begin{equation*}
+                \parallel x+y \parallel^2 + \parallel x-y \parallel^2 = 2(\parallel x \parallel^2 + \parallel y \parallel^2 )
+            \end{equation*}
+            In diesem Fall ist das Skalarpodukt durch die \textbf{Polarisationsformel} aus der  Norm rekonstruierbar:
+            \begin{equation*}
+                \langle x,y \rangle = \frac{1}{4} ( \parallel x+ y \parallel^2 - \parallel x-y \parallel^2)
+            \end{equation*}
+%\fi
+            
+            
+            
+            
+            
+        \subsection{Orthogonalität}
+            Zwei Vektoren $x,y$ eines Innenproduktraums heissen \textbf{orthogonal}, falls $\langle x,y \rangle = 0$.  \\ \textbf{Notation:} $x \perp y$
+          
+        \subsection{Orthogonalprojektion:}
+            Sei $V$ ein VR mit Skalarprodukt. Dann gilt:
+            \begin{itemize}
+                \item Die \textbf{Orthogonalprojektion} des Vektors $x$ auf den Vektor $y \neq 0 $ ist:
+                \begin{equation*}
+                    z = \frac{\langle x,y \rangle}{\langle y,y \rangle} \cdot y
+                \end{equation*}
+                \item Für $U=span(u_1,\dots,u_k)$ mit orthogonalen $u_i\neq0$:
+                \begin{equation*}
+                    proj_U(x)=\sum_{i=1}^k\frac{\langle x,u_i\rangle}{\langle u_i,u_i\rangle}u_i
+                \end{equation*}
+                Bei einer ONB entfällt der Nenner. Ferner:
+                $U^\perp=\{x:\langle x,u_i\rangle=0\ \forall i\}$.
+                \item Projektionsmatrix: $P^2=P\Rightarrow eig(P)\subset\{0,1\}$.
+                Orthogonale Projektion $\Longleftrightarrow P^2=P=P^T$;
+                dann $rang(P)=spur(P)$.
+                \item Cauchy-Schwarz-Ungleichung
+                \begin{equation*}
+                    |\langle x,y \rangle | \leq \parallel x \parallel \cdot \parallel y \parallel
+                \end{equation*}
+                \item $x \mapsto \parallel x \parallel := \sqrt{\langle x,x \rangle}$ ist eine Norm.
+                \item Satz von Pythagoras:  
+                \begin{equation*}   
+                    x \perp y \to \parallel x+y \parallel ^2 = \parallel x \parallel ^2 + \parallel y \parallel ^2
+                \end{equation*}
+            \end{itemize}
+            \textbf{Def.} $x \in V$ heisst Einheitsvektor, falls $\parallel x \parallel = 1$.
+            
+        \subsection{Orthonormalbasis}
+            Sind Vektoren in einem VR paarweise orthogonal und verschieden von 0, so sind diese linear unabhängig.\\
+            Daraus folgt, dass $n$-paarweise orthogonale Einheitsvektoren eine Basis zu einem $n$-dimensionalen VR bilden.\\
+            \textbf{Def.} Eine solche Basis heisst \textbf{Orthonormalbasis} (ONB).\\
+            \textbf{Eigenschaften ONB:}
+            \begin{itemize}
+                \item $\langle b_i, b_j \rangle = 0 \leftrightarrow b_i \perp b_j$
+                \item $\parallel b_i \parallel = 1$
+            \end{itemize}
+            \subsubsection{Gram-Schmidt-Orthogonali-sierungsverfahren}
+            \textbf{Ziel:} Eine \textbf{Orthonormalbasis} zu einer schon bestehenden, beliebigen Basis finden.\\
+            \textbf{Vorgehen:}
+            \begin{enumerate}
+                \item Einen beliebiegen Basisvektor auswählen und normieren:
+                \begin{equation*}
+                    e_1 := \frac{b_1}{\parallel b_1 \parallel} = \frac{b_1}{\sqrt{\langle b_1 , b_1 \rangle}}
+                \end{equation*}
+                \item Einen zweiten Basisvektor aussuchen und davon den zu $e_1$ parallelen Teil abziehen und danach normieren:
+                \begin{gather*}
+                    e ^\prime_2 = b_2 - \langle b_2, e_1 \rangle \cdot e_1 \\
+                    e_2 = \frac{e ^\prime_2}{\parallel e ^\prime_2 \parallel} = \frac{e ^\prime_2}{\sqrt{\langle e ^\prime_2 , e ^\prime_2 \rangle}}
+                \end{gather*}
+                \item Wiederhole rekursiv für jeden weiteren Basisvektor $b_i$
+                \begin{gather*}
+                    e ^\prime_i = b_i - \langle b_i, e_1 \rangle \cdot e_1 - \langle b_i,e_2 \rangle \cdot e_2 - \dots \\ - \langle b_i , e_{i-1} \rangle \cdot e_{i-1} \\
+                    e_i = \frac{e ^\prime _i}{\parallel e ^\prime _i \parallel} = \frac{e ^\prime _i}{\sqrt{\langle e ^\prime _i , e ^\prime _i \rangle}}
+                \end{gather*}
+            \end{enumerate}
+    \section{Quadratische Formen}
+    Quadratische Formen sind bestimmte Funktionen, die mit einer symmetrischen Matrix $A \in \mathbb{R}^{n \times n}$ und einem Vektor $x \in \mathbb{R}^n$ gebildet werden.\\
+        Sei $A \in \mathbb{R}^{n \times n}$ symmetrisch. Dann heisst 
+        \begin{gather*}
+            q_a: \mathbb{R}^n \to \mathbb{R}, x \mapsto \langle x,Ax \rangle \\ = x^T Ax = \sum_{i,j=1}^n a_{ij}x_i x_j
+        \end{gather*}
+        \textbf{quadratische Form} von A.\\
+        \footnotesize
+        \textbf{Bsp.} Für $x^TAx = \begin{pmatrix}
+            x_1 & x_2\\
+        \end{pmatrix} \begin{pmatrix}
+            \frac{1}{9} & 0\\
+            0 & \frac{1}{4}
+        \end{pmatrix}
+        \begin{pmatrix}
+            x_1\\
+            x_2\\
+        \end{pmatrix}$ ist $q_A(x) = \frac{x_1^2}{9} + \frac{x_2^2}{4}$
+        
+        \begin{itemize}
+            \item Da $A$ diagonal ist, treten keine Mischterme auf. Diese Form heisst \textbf{rein quadratisch}.
+        \end{itemize}
+        \textbf{Bsp. 2} $x^TAx = \begin{pmatrix}
+            x_1 & x_2\\
+        \end{pmatrix} \begin{pmatrix}
+            1 & 2 \\
+            2 & 1\\
+        \end{pmatrix}
+        \begin{pmatrix}
+            x_1\\
+            x_2\\
+        \end{pmatrix} \to q_A(x) = x_1^2 + 4x_1x_2 + x_2^2$
+        \normalsize
+        
+        \subsection{Definitheit}
+        Die quadratische Form $q_A$ und die Matrix $A$ heissen:\\
+        \begin{tabular}{lr}
+            \textbf{positiv definit} & $q_A(x) > 0 \: \forall x \neq 0$\\
+            \textbf{negativ definit} & $q_A(x) < 0 \: \forall x \neq 0$\\
+            \textbf{positiv semidefinit} & $q_A(x) \geq 0 \: \forall x$\\
+            \textbf{negativ semidefinit} & $q_A(x) \leq 0 \: \forall x$\\
+            \textbf{indefinit} & $q_A(x)$ sonst\\
+        \end{tabular}\\
+        $A = A^T \in \mathbb{R}^{n \times n}$ ist positiv definit, wenn $W^TAW$ positiv definit ist für $W \in \mathbb{R}^{n \times n}$ regulär.
+        
+        \subsubsection{Symmetrische Matrix} \label{Definitheit}
+        Um die Definitheit einer symmetrischen Matrix zu bestimmen, kann man die Eigenwerte betrachten. Eine symmetrische Matrix heisst:
+        \begin{tabular}{lr}
+            \textbf{positiv definit} & alle $\lambda_i > 0$\\
+            \textbf{negativ definit} & alle $\lambda_i < 0$\\
+            \textbf{positiv semidefinit} & alle $\lambda_i \geq 0$\\
+            \textbf{negativ semidefinit} & alle $\lambda_i \leq 0$\\
+            \textbf{indefinit} & sonst\\
+        \end{tabular}\\
+        
+        \textbf{Satz:} Sei $A \in \mathbb{R}^{n \times n}$ symmetrisch und $W \in \mathbb{R}^{n \times n}$ regulär. Dann gilt: 
+        \begin{itemize}
+            \item $diag(d_1, \dots , d_n)$ ist positiv definit $\leftrightarrow$ alle $d_i > 0$
+            \item $A$ ist positiv definit $\leftrightarrow$ alle EW von $A$ sind $>0 \leftrightarrow W^TAW$ ist positiv definit.
+        \end{itemize}
+        \textbf{$2\times2$-Schnelltest} für $A=\begin{pmatrix}a&b\\b&d\end{pmatrix}$:
+        \begin{center}
+        \begin{tabular}{c|c}
+          $det(A)<0$ & indefinit\\
+          $det(A)>0,\ a>0$ & positiv definit\\
+          $det(A)>0,\ a<0$ & negativ definit\\
+          $det(A)=0,\ spur(A)>0$ & positiv semidefinit\\
+          $det(A)=0,\ spur(A)<0$ & negativ semidefinit
+        \end{tabular}
+        \end{center}
+        Bei $det(A)=spur(A)=0$ ist $A=0$.
+        \textbf{Alternative: Hurwitz-Kriterium}\\
+        Man kann die Definitheit auch durch Bestimmung der Unterdeterminanten bestimmen:
+        \tiny
+        \begin{equation*}
+            A = \begin{pmatrix}
+                a & b & c \\
+                d & e & f \\
+                g & h & i \\
+            \end{pmatrix}
+            \to 
+            A_1 = (a), A_2 = \begin{pmatrix}
+                a & b \\
+                d & e\\
+            \end{pmatrix}, A_3 = \begin{pmatrix}
+                a & b & c \\
+                d & e & f \\
+                g & h & i \\
+            \end{pmatrix}
+        \end{equation*}
+        \normalsize
+        \begin{tabular}{ll}
+            \textbf{positiv definit} & alle $det(A_i)>0$ für \\& $i = 1,\dots,n$\\
+            \textbf{negativ definit} & alle $det(A_i)<0$ für \\& $i = 1,3,5,\dots$\\
+            & alle $det(A_i)>0$ für\\& $i = 2,4,6,\dots$\\
+        \end{tabular}\\
+        
+        \subsection{Extrema einer quadratischen Form}
+        Durch gleichsetzen des Gradienten $grad(q(x)) = (\frac{dq}{dx_1}, \frac{dq}{dx_2},\dots, \frac{dq}{dx_n})^T = 0$ und lösen des resultierenden Gleichungssystem erhält man die Koordinaten der kritischen Punkte.\\
+        Diese können nun mit der Hesseschen Matrix zugeordnet werden:\\
+        \textbf{Kritische Punkte zuordnen:}
+        \begin{enumerate}
+            \item Hesse-Matrix in der richtigen Dimension bilden:
+            \begin{equation*}
+                H_f(a) = \left( \frac{\partial^2 f(a)}{\partial x_i \partial x_j} \right)
+            \end{equation*}
+            \tiny
+            \textbf{Bsp:}
+            \begin{equation*}
+                H_{2x2}= \begin{pmatrix}
+                    \frac{dq(x)^2}{d^2 x_1} & \frac{dq(x)^2}{dx_1x_2}\\
+                    \frac{dq(x)^2}{dx_1x_2} & \frac{dq(x)^2}{d^2 x_2}\\
+                \end{pmatrix}
+            \end{equation*}
+            \normalsize
+            
+            \item Definitheit dieser Matrix bestimmen (siehe \ref{Definitheit}):
+            \begin{itemize}
+                \item positiv definit $\to$ lokales Minimum
+                \item negativ definit $\to$ lokales Maximum
+                \item indefinit $\to$ Sattelpunkt
+            \end{itemize}
+        \end{enumerate}
+        
+        
+        \subsection{Quadriken}
+       Setzt man eine quadratische Form in folgende Gleichung, erhält man eine sog. \textit{Quadrik}:
+        \begin{equation*}
+            Q(x) := x^TAx + a^Tx + b = 1
+        \end{equation*}
+        ,wobei $x \in \mathbb{R}^n, a \in \mathbb{R}^n, b \in \mathbb{R}$.\\
+        Ist die quadratische Form zweidimensional, so erhält man einen Kegelschnitt, dreidimensional, eine Fläche 2. Grades.
+
+        \textbf{Extrema und Achsen:} Für $A=A^T$ gilt
+        \begin{gather*}
+            \lambda_{min}\leq\frac{x^TAx}{\|x\|_2^2}\leq\lambda_{max},\\
+            \min_{\|x\|=1}q_A=\lambda_{min},\quad
+            \max_{\|x\|=1}q_A=\lambda_{max}.
+        \end{gather*}
+        Nach $T^TAT=diag(\lambda_i)$ sind die EV (Spalten von $T$) die Hauptachsen.
+        Bei $q_A(x)=c>0$ und $\lambda_i>0$ ist der Kegelschnitt eine Ellipse mit
+        Halbachsen $\sqrt{c/\lambda_i}$; verschiedene Vorzeichen ergeben eine Hyperbel.
+
+        \textbf{Kegelschnitt-Schnelltest} für $A=A^T\in\mathbb{R}^{2\times2}$:
+        \par\begingroup\scriptsize
+        \setlength{\tabcolsep}{2pt}
+        \noindent\begin{tabular}{@{}p{0.61\linewidth}|p{0.30\linewidth}@{}}
+          $det(A)<0$ (EW mit versch. Vorzeichen) & Hyperbel\\
+          $det(A)>0$, Vorzeichen passt zur rechten Seite & Ellipse/Kreis\\
+          $det(A)>0$, Vorzeichen passt nicht & leere Menge\\
+          $det(A)=0$ und linearer Term in Nullrichtung & Parabel\\
+          $det(A)=0$ ohne solchen Term & Geraden/leer
+        \end{tabular}
+        \par\endgroup
+        Insbesondere für $x^TAx=1$: $A>0\Rightarrow$ Ellipse,
+        $A<0\Rightarrow\varnothing$, $A$ indefinit $\Rightarrow$ Hyperbel.
+        Für rechte Seite $0$: definit $\Rightarrow$ Punkt, indefinit
+        $\Rightarrow$ zwei sich schneidende Geraden.
+        
+        \subsection{Hauptachsentransformation quad. Formen}
+       \textbf{Ziel:} Eine quadratische Form durch Basiswechsel rein quadratisch darstellen. Die Basis, in der dies möglich ist, ist gerade die Eigenbasis von $A$.\\
+       
+\iffalse
+        Dazu sei:
+        \begin{itemize}
+            \item  $A \in \mathbb{R}^{n \times n}$ symmetrisch
+            \item $\mathcal{E} = ( e^{(1)}, \dots , e^{(n)})$ die Standardbasis in $\mathbb{R}^n$ 
+            \item $\mathcal{B} = ( t^{(1)}, \dots , t^{(n)})$ eine orthonormale Eigenbasis von $A$
+            \item Sei $T$ die orthogonale Übergangsmatrix (von $\mathcal{B}$ nach $\mathcal{E}$) mit den Spalten $t^{(i)}$ so, dass $T^TAT = diag(d_1,\dots,d_n)=:D$
+        \end{itemize}
+\fi
+        \textbf{Vorgehen:}\\
+        \begin{enumerate}
+            \item Man bestimme die symmetrische Matrix $A \in \mathbb{R}^{n \times n}$so, dass $q_A(x) = x^TAx$\\
+            \footnotesize \textbf{Bsp.} $A = \begin{pmatrix}
+                1 & 2 \\
+                2 & 1\\
+            \end{pmatrix}$ \\
+            Trick: $ax_1^2 + bx_1x_2 + cx_2^2 \to A = \begin{pmatrix}
+                a & b/2 \\
+                b/2 & c\\
+            \end{pmatrix}$
+            \normalsize
+            \item Man bestimme die Übergangsmatrix $T$, sowie $D$, durch diagonalisieren von $A$ (vgl. \ref{Diagonalisieren}). \\
+            \footnotesize EW von $A$ sind \textcolor{blue}{3} und \textcolor{red}{-1}. Die EV sind $\begin{pmatrix}
+                1\\
+                1\\
+            \end{pmatrix}$,$\begin{pmatrix}
+                -1\\
+                1\\
+            \end{pmatrix}$ somit ist $T=\begin{pmatrix}
+                1 & -1\\
+                1 & 1 \\
+            \end{pmatrix}$
+            \normalsize
+            \item Man normiere die Spalten von $T$ (Die Spalten durch die "Länge" der Spalten teilen)\\
+            \footnotesize
+            $T$ normiert: $T = \begin{pmatrix}
+                \frac{1}{\sqrt{2}} &\frac{-1}{\sqrt{2}} \\
+                \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}}\\
+            \end{pmatrix}$
+            \normalsize
+            \item Die Hauptachsentransformation lautet nun: $q_D(y) = y^T D y$. Diese ist nun rein quadratisch.\\
+            \footnotesize Hauptachsentransformation: $q_A(x) = q_D(x)= \textcolor{blue}{3}y_1^2 \textcolor{red}{-1}y_2^2 \stackrel{!}{=} 1$
+        \end{enumerate}
+         Falls in der Aufgabe gefragt: Bringe Quadrik $q(x) + a^Tx + b = 1$ in Normalform:
+        \begin{enumerate}
+            \item Bestimme $a \in \mathbb{R}^n$ und $b \in \mathbb{R}$\\
+            \tiny \textbf{Bsp.} $q(x) + 3 x_3 - \frac{1}{3} = 1 \to a = \begin{pmatrix}
+                0 \\ 0 \\ 3\\
+            \end{pmatrix}, b = - \frac{1}{3}$
+            \normalsize
+            \item Schreibe Quadrik in transformierter Form (ausmultiplizieren): $y^TDy + a^TTy+b = 1$
+            \item Falls noch lineare Terme übrig: Ergänze Quadratisch\\
+            \tiny \textbf{Bsp:} $0 = 3y_1^2 - y_2^2 - y_1 - 1 \leftrightarrow 0 = (3(y_1 . \frac{1}{6})^2 - \frac{1}{6}^2)-y_2^2-1$
+        \end{enumerate}
+        \normalsize
+        Durchführung der zweiten Koordinatentranformation $z = y + c$ (Verschiebung).
+        \begin{enumerate}
+            \item Man bestimme den Vektor $c$\\
+            \tiny $c = \begin{pmatrix}
+                - \frac{1}{6}\\
+                0 \\0
+            \end{pmatrix} \to 3z_1^2-z_2^2+4z_3^2$
+            \normalsize
+            \item Falls gefragt: Gib die zusammengesetzte Koordinatentranformation $z = T^T x + c$ an.
+        \end{enumerate}
+        
+        
+    \section{Kleinste Quadrate} \label{kleinste Quadrate}
+    Man will ein überbestimmtes Gleichungsystem, das keine Lösung besitzt,  bestmöglich approximieren. Dies wird erreicht, in dem man den quadratischen Fehler minimiert.\\
+    \textbf{Bsp.}
+    \begin{center}
+        \begin{tabular}{ccccc}
+            $x_1$ &&&  $=$ & $31$ \\
+            & & $x_2$ & $=$ & $62$ \\
+            $x_1$ & $+$ & $x_2$ & $=$ & $180-90$\\
+        \end{tabular}\\
+    \end{center}
+    Dieses LGS ist überbestimmt und hat somit keine Lösung.(3 Gleichungen für 2 Unbekannte).\\
+    Wir bilden nun die Differenz aus der linken und rechten Seite und nennen sie \textbf{Residuenvektor}:
+    \begin{center}
+        \begin{tabular}{ccccccc}
+            $x_1$ &&& $-31$&  $=$ & $r_1$ \\
+            & & $x_2$ & $-62$ & $=$ & $r_2$ \\
+            $x_1$ & $+$ & $x_2$ & $-90$& $=$ & $r_3$\\
+        \end{tabular}
+    \end{center}
+    Das Ziel ist nun $(x_1,x_2)^T$ so zu bestimmen, dass $\parallel r \parallel_2$ minimal ist. Der \textbf{quadratische Fehler} wird minimiert.
+   
+    \textbf{Vorgehen:}
+    \begin{itemize}
+        \item Man bringe das LGS in folgende Form:\\ $A \cdot x - c = r$ und bestimme $A$ und $c$.\\\\
+        \footnotesize
+        Bsp: $A = \begin{pmatrix}
+            1 & 0 \\
+            0 & 1 \\
+            1 & 1\\
+        \end{pmatrix}, \: c = \begin{pmatrix}
+            31 \\
+            62 \\
+            90 \\
+        \end{pmatrix}$
+        \normalsize
+        \item Man berechne $A^TA$ und $A^Tc$.\\\\
+        \footnotesize
+        Bsp: $A^TA = \begin{pmatrix}
+            2 & 1 \\
+            1 & 2\\
+        \end{pmatrix}, \: A^Tc = \begin{pmatrix}
+            121\\
+            152\\
+        \end{pmatrix}$
+        \normalsize
+        \item Man löse das LGS $A^TAx = A^Tc$.\\ $x$ löst das usrpüngliche LGS am besten.\\\\
+        \footnotesize
+         Bsp: $\begin{pmatrix}
+             2 & 1 \\
+             1 & 2 \\
+         \end{pmatrix} \cdot \begin{pmatrix}
+             x_1 \\
+             x_2 \\
+         \end{pmatrix} = \begin{pmatrix}
+             121 \\
+             152\\
+         \end{pmatrix} \to x = \begin{pmatrix}
+             30 \\
+             61\\
+         \end{pmatrix}$ löst das urspüngliche LGS am besten.
+        \normalsize
+        
+    \end{itemize}
+    \textbf{MC-Schnelltest:} Für die beste Lösung $\hat x$ ist
+    $r=A\hat x-c\perp im(A)$, also $A^Tr=0$.
+    Sie ist eindeutig $\Longleftrightarrow rang(A)=n$
+    ($\Longleftrightarrow A^TA$ invertierbar).
+    
+    \subsection{$QR$-Zerlegung}
+    Das Ziel der dünnen $QR$-Zerlegung ($m\geq n$) ist, $A \in \mathbb{R}^{m \times n}$ in $Q \in \mathbb{R}^{m \times n}$ mit $Q^TQ=\mathbb{I}_n$ und eine Rechtsdreiecksmatrix $R \in \mathbb{R}^{n \times n}$ zu zerlegen, so dass
+    \begin{equation*}
+        A = Q \cdot R
+    \end{equation*}
+    \textbf{Schnell:} $Q^TQ=I$, $R=Q^TA$ und bei quadratischem $Q$ auch
+    $QQ^T=I$. Aus $QRx=b$ folgt $Rx=Q^Tb$.
+    \textbf{Vorgehen:}\\
+    Wir wollen nacheinander alle Elemente unterhalb der Hauptdiagonale von $A$ eliminieren.
+    \begin{enumerate}
+        \item Man wähle ein zu eliminierendes Element und benenne es $a_{ij}$\\
+        \tiny \textbf{Bsp.} $A = \begin{pmatrix}
+            1 & 0 \\ 0 & 1 \\ 1 & 1\\
+        \end{pmatrix} \to a_{31}$ soll eliminiert werden
+        \normalsize
+        \item Lese $i,j$ ab und notiere $a_{jj},a_{ij}$\\
+        \tiny
+        \textbf{Bsp.} $i = 3, j = 1 \to a_{jj} = 1 , a_{ij} = 1$
+        \normalsize
+        \item Berechne $w = \sqrt{a_{jj}^2+a_{ij}^2}$\\
+        \tiny \textbf{Bsp.} $w = \sqrt{1^2 + 1^2} = \sqrt{2}$
+        \normalsize
+        \item Man finde die richtige Rotationsmatrix $Q^{\prime T}$. Man nehme zuerst die Identitätsmatrix $\mathbb{I} \in \mathbb{R}^{m\times m}$ und setzte $i_{ii} = cos(\alpha), i_{ij} = -sin(\alpha), i_{ji} = sin(\alpha), i_{jj} = cos(\alpha)$.\\
+        \tiny \textbf{Bsp.} $\mathbb{I}=\begin{pmatrix}
+            1 & 0 & 0 \\
+            0 & 1 & 0 \\
+            0 & 0 & 1 \\
+        \end{pmatrix}\to 
+        Q^{\prime T} = \begin{pmatrix}
+            cos(\alpha) & 0 & sin(\alpha)\\
+            0 & 1 & 0 \\
+            -sin(\alpha) & 0 & cos(\alpha)\\
+        \end{pmatrix}$
+        \normalsize
+        \item Setze die Rotationsmatrix $sin(\alpha) = \frac{a_{ij}}{w}$ und $cos(\alpha) = \frac{a_{jj}}{w}$.\\
+        \tiny \textbf{Bsp.} $Q^{\prime T} = \begin{pmatrix}
+            \frac{1}{\sqrt{2}} & 0 & \frac{1}{\sqrt{2}} \\
+            0 & 1 & 0\\
+            -\frac{1}{\sqrt{2}} & 0 & \frac{1}{\sqrt{2}}\\
+        \end{pmatrix}$
+        \normalsize
+        \item Berechne $Q^{\prime T} \cdot A = A^\prime = R$\\
+        \tiny \textbf{Bsp.} $\begin{pmatrix}
+            \frac{1}{\sqrt{2}} & 0 & \frac{1}{\sqrt{2}} \\
+            0 & 1 & 0\\
+            -\frac{1}{\sqrt{2}} & 0 & \frac{1}{\sqrt{2}}\\
+        \end{pmatrix} \cdot \begin{pmatrix}
+            1 & 0 \\ 0 & 1 \\ 1 & 1\\
+        \end{pmatrix} = \begin{pmatrix}
+            \sqrt{2} & \frac{1}{\sqrt{2}}\\
+            0 & 1 \\
+            0 & \frac{1}{\sqrt{2}}
+        \end{pmatrix}$
+        \normalsize
+        \item Falls $A^\prime$ keine obere Dreiecksmatrix ist, wiederhole (finde $Q^{\prime \prime T}$, bis alle nötigen Elemente eliminiert sind.\\
+        \tiny \textbf{Bsp.} $Q^{\prime \prime T} = \begin{pmatrix}
+            1 & 0 & 0 \\
+            0 & \frac{\sqrt{2}}{\sqrt{3}} & \frac{1}{\sqrt{3}}\\
+            0 & -\frac{1}{\sqrt{3}} & \frac{\sqrt{2}}{\sqrt{3}}\\
+        \end{pmatrix}, A^{\prime \prime} = \begin{pmatrix}
+            \sqrt{2} & \frac{1}{\sqrt{2}}\\
+            0 & \frac{\sqrt{3}}{\sqrt{2}}\\
+            0 & 0 \\
+        \end{pmatrix}$
+        \normalsize
+        \item Wenn $A^{\prime \prime} = R $ gefunden, berechne $Q = (Q^{\prime \prime T} \cdot Q^{\prime T})^T \to A = Q \cdot R$
+    \end{enumerate}
+    
+    \subsubsection{Kleinste Quadrate mit $QR$-Zerlegung}
+    \begin{center}
+        \textbf{Nur falls explizit in der Aufgabe gefragt}
+    \end{center}
+    \textbf{Vorgehen:}
+    \begin{enumerate}
+        \item Man bestimme $A$ und $c$, wie in \ref{kleinste Quadrate}
+        \item Man führe $QR$-Zerlegung durch: $A = Q \cdot R$
+        \item Man berechne $d = Q^T \cdot c$
+        \item Man löse das LGS $R_0 \cdot x = d_0$, wobei $R_0$ die Dreiecksmatrix aus der Zerlegung ist und $d_0$ die oberen Einträge von $d$
+    \end{enumerate}
+    
+    
+    \section{Lineare Differentialgleichungen} \label{DGL}
+    Problem: Man sucht eine Lösung für ein System von homogenen Differentialgleichungen, gegeben in folgender Form:
+    \begin{equation*}
+        Y^\prime = A \cdot Y\\
+    \end{equation*}
+    oder\\
+    \footnotesize
+    \begin{equation*}
+        \begin{pmatrix}
+            y_1^\prime\\
+            \vdots\\
+            y_2^\prime\\
+        \end{pmatrix}
+        =
+        \begin{pmatrix}
+            a_{11} & a_{12} & \cdots & a_{1n}\\
+            \cdots\\
+            a_{n1} & a_{n2} & \cdots & a_{nn}\\
+        \end{pmatrix}
+        \cdot
+        \begin{pmatrix}
+            y_1\\
+            \vdots\\
+            y_2\\
+        \end{pmatrix}
+        , \begin{pmatrix}
+            y_1(0)\\
+            \vdots\\
+            y_n(0)\\
+        \end{pmatrix}
+    \end{equation*}
+    \normalsize
+    Die Anfangsbedingungen $Y(0)=Y_0 \in \mathbb{R}^n$ sowie die Matrix $A$ seien bekannt. Gesucht ist $Y(x)$.
+    Die Allgemeine Lösung lautet: 
+    \begin{equation*}
+        Y(x) = e^{Ax} Y_0
+    \end{equation*}
+    \textbf{MC-Schnelltest:} Für $A\in\mathbb{R}^{n\times n}$ hat der
+    Lösungsraum von $Y'=AY$ Dimension $n$. Ist $A$ diagonalisierbar, dann
+    $Y(t)\to0$ für alle Anfangswerte genau wenn $\operatorname{Re}(\lambda_i)<0$ für alle EW;
+    ein Term zu $\operatorname{Re}(\lambda)>0$ wächst.
+    \textbf{Vorgehen:}\\
+    \footnotesize
+    \begin{center}
+        \textbf{Bsp:} $\begin{pmatrix}
+                y_1^\prime\\
+                y_2^\prime\\
+            \end{pmatrix}$
+            $=$
+            $\begin{pmatrix}
+                1 & 3 \\
+                2 & 2 \\
+            \end{pmatrix}$
+            $\cdot$
+            $\begin{pmatrix}
+                y_1 \\
+                y_2\\
+            \end{pmatrix}$, $y(0) = \begin{pmatrix}
+                \textcolor{green}{0}\\
+                \textcolor{green}{5}\\
+            \end{pmatrix}$
+    \end{center}
+        
+    
+
+    \normalsize
+    \begin{enumerate}
+        \item Man diagonalisiere $A$ (siehe \ref{Diagonalisieren}) und bestimme $T$ und $T^{-1}$\\
+        \tiny \textbf{Bsp:}
+            $T = \begin{pmatrix}
+                1 & 3 \\
+                1 & -2 \\
+            \end{pmatrix}$, $D = \begin{pmatrix}
+                4 & 0\\
+                0 & -1\\
+            \end{pmatrix}$
+        \normalsize
+        
+        \item Sei $t^{(i)}$ die i-te Spalte von $T$ und $d_{ii}$ der i-te Diagonaleintrag von $D$ und $c_i \in \mathbb{R}$.\\
+        Die Lösung vom DGL-System lautet dann:
+        \begin{equation*}
+            y(x) = c_1 \cdot t^{(1)} \cdot e^{d_{11}x} + c_2 \cdot t^{(2)} \cdot e^{d_{22}x} + \dots
+        \end{equation*}
+        \tiny \textbf{Bsp:} $Y(x) = c_1 \cdot \begin{pmatrix}
+            1 \\
+            1 \\
+        \end{pmatrix} \cdot e^{4x} + c_2 \cdot \begin{pmatrix}
+            3 \\
+            -2\\
+        \end{pmatrix} \cdot e^{-x} $
+        \normalsize
+        \item Anfangswerte einsetzen und die Parameter $c_i$ bestimmen.\\
+        \tiny
+        \textbf{Bsp:} $\begin{pmatrix}
+            \textcolor{green}{0}\\
+            \textcolor{green}{5}\\
+        \end{pmatrix} = c_1 \cdot \begin{pmatrix}
+            1 \\
+            1 \\
+        \end{pmatrix} \cdot e^0 + c_2 \cdot \begin{pmatrix}
+            3 \\
+            -2\\
+        \end{pmatrix} \cdot e^0 \to c_1 = 3, c_2 = -1 $ 
+    \end{enumerate}
+     \textbf{Lemma}\\
+    Sei $Ay_0 = \lambda_0 y_0$, d.h. $y_0$ ein EV von $A$ zum EW $\lambda_0$. Dann ist $y(x) = e^{\lambda_0x} y_0$ eine Lösung von $Y^\prime = Ay$
+    
+    \subsection{Rückführung auf ein System 1. Ordnung}
+    Die lineare DGL $n$-ter Ordnung 
+    \begin{equation*}
+        y^{(n)} = a_0 y + a_1 y^\prime + \dots + a_{n-1}y^{(n-1)}
+    \end{equation*}
+    wird durch die Substitution
+    \begin{gather*}
+        y_0 := y \\
+        y_1 := y^\prime\\
+        y_2 := y^{\prime\prime}\\
+        \vdots\\
+        y_{n-1} := y^{n-1}
+    \end{gather*}
+    zu einem homogenen linearen System 1. Ordnung.\\
+    \textbf{Vorgehen:}\\
+    \tiny \textbf{Bsp:} $y^{\prime \prime \prime} (t) + 4 \cdot y^{\prime \prime} (t) + 2 \cdot y^{\prime} (t) - 3\cdot y(t) = 0$ \\
+    mit $y(0) = 1 , y^\prime (0) = 3, y^{\prime \prime} (0) = 2$
+    \normalsize
+    \begin{enumerate}
+        \item Man substituiere $y = y_1, y^\prime = y_2$ etc. Die höchste Ableitung lasse man stehen.\\
+        \tiny \textbf{Bsp:} $y^{\prime \prime \prime} (t) + 4 \cdot y^{\prime \prime} (t) + 2 \cdot y^{\prime} (t) - 3\cdot y(t) = 0$
+        \normalsize
+        \item Man ersetze höchste Ableitung durch einfache Ableitung der Substitution.\\
+        \tiny \textbf{Bsp:} $y_3^\prime (t) + 4 \cdot y_3(t) + 2 \cdot y_2(t) - 3 \cdot y_1(t) = 0 $ \normalsize
+        \item Durch substituieren hat man ein DGL-System erster Ordnung erzeugt:\\
+        \tiny \textbf{Bsp:} 
+            $\begin{matrix}
+            y_1^\prime &=& y_2 \\
+            y_2^\prime &=& y_3 \\
+            y_3^\prime &=& 3 \cdot y_1 &- 2\cdot y_2 &- 4\cdot y_3
+        \end{matrix}$
+        \normalsize
+        \item Lösen wie in Abschnitt \ref{DGL}
+        \item Falls AWP, substituiere noch die Anfangswerte\\
+        \tiny \textbf{Bsp.} $y_1(0) = 1, y_2(0) = 3, y_3(0)=2$
+    \end{enumerate} 
+    
+    \subsection{Inhomogene DGL-Systeme}
+    Man sucht die Lösung für ein inhomogenes System der Form:
+    \begin{equation*}
+        y^\prime = A \cdot y + b
+    \end{equation*}
+    
+    \textbf{Vorgehen:}
+    \begin{enumerate}
+        \item Man nimmt an, dass die partikuläre Lösung $y_p(t)$ konstant ist. Daraus folgt, dass $y_p^\prime (t) = 0$. Man löse also das System $A \cdot y_p = -b$
+        \item Es gilt das Superpositionsprinzip, also: $y(t)= y_h(t) + y_p(t)$
+    \end{enumerate}
+
+    \subsection{Bedingungen im Unendlichen}
+    Bei $\lim_{t\to\infty}y(t)$ müssen alle Terme $C e^{\lambda t}$ mit
+    $\operatorname{Re}(\lambda)>0$ verschwinden, also $C=0$. Terme mit $\operatorname{Re}(\lambda)<0$ gehen gegen
+    $0$; konstante Terme werden durch den Grenzwert und die restlichen Konstanten
+    durch Anfangsbedingungen bestimmt.
+    
+    \section{Anhang}
+    \subsection{Mathematische Symbole}
+    \begin{tabular}{ll}
+        $\cup$ & vereinigt mit \\
+        $\cap$ & geschnitten mit\\
+        $\subset,\not \subset$ & Teilmenge, nicht Teilmenge\\
+        $\in, \notin$ & Element von, nicht Element von\\
+        $\perp$ & rechtwinklig, orthogonal\\
+        $||$ & parallel\\
+    \end{tabular}
+    $\sum_{k=1}^{n} a_k = a_1 + a_2 + \ldots + a_n$ \\
+    $\prod_{k = 1}^{n} a_k = a_1 \cdot a_2 \cdot a_3 \cdot \ldots \cdot a_n$
+    \subsection{Zahlenmengen}
+    \begin{tabular}{ll}
+        $\mathbb{N}$ & natürliche Zahlen\\
+        $\mathbb{Z}$ & ganze Zahlen \\
+        $\mathbb{R}$ & reelle Zahlen\\
+        $\mathbb{N}_0$ & natürliche Zahlen mit 0\\
+        $\mathbb{Q}$ & rationale Zahlen\\
+        $\mathbb{C}$ & komplexe Zahlen\\
+        $\varnothing$,$\{\}$ & leere Menge\\
+    \end{tabular}\\
+    
+    
+    \subsection{Intervalle}
+    offenes Intervall:\\
+    $(a,b) = ]a,b[ = \{x|a<x<b$ und $ x \in \mathbb{R} \}$\\
+    abgeschlossenes Intervall:\\
+    $[a,b] = \{x|a \leq x \leq b$ und $x \in \mathbb{R} \}$\\
+    \subsection{Nützliche Kurzformeln}
+    \footnotesize
+    \begin{gather*}
+        ax^2+bx+c=0:\quad x_{1,2}=\frac{-b\pm\sqrt{b^2-4ac}}{2a},\\
+        \sin^2\alpha+\cos^2\alpha=1,\quad \tan\alpha=\frac{\sin\alpha}{\cos\alpha},\\
+        \sin(\alpha\!\pm\!\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta,\\
+        \cos(\alpha\!\pm\!\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta,\\
+        \sin(2\alpha)=2\sin\alpha\cos\alpha,\quad
+        \cos(2\alpha)=\cos^2\alpha-\sin^2\alpha,\\
+        \tan(2\alpha)=\frac{2\tan\alpha}{1-\tan^2\alpha},\quad
+        \sin^2\alpha=\frac{1-\cos(2\alpha)}2,\\
+        \cos^2\alpha=\frac{1+\cos(2\alpha)}2.
+    \end{gather*}
+    \normalsize
+    \subsection{Trigonometrische Funktionen}
+    \centering
+    \begin{tabular}{|c||c|c|c|c|c|}
+        \hline
+        rad & 0 & $\frac{\pi}{6}$ & $\frac{\pi}{4}$ & $ \frac{\pi}{3}$ & $\frac{\pi}{2}$\\
+        \hline 
+        deg & 0° & 30° & 45° & 60° & 90°\\
+        \hline 
+        sin & 0 & $\frac{1}{2}$ & $\frac{\sqrt{2}}{2}$ & $\frac{\sqrt{3}}{2}$ & 1 \\
+        \hline 
+        cos & 1 & $\frac{\sqrt{3}}{2}$ & $\frac{\sqrt{2}}{2}$ & $\frac{1}{2}$ & 0 \\
+        \hline
+        tan & 0 & $\frac{\sqrt{3}}{3}$ & 1 & $\sqrt{3}$ & $\pm \infty$\\
+        \hline
+    
+           
+    \end{tabular}
+
+    \subsection{Weitere MC-Schnelltests}
+    \raggedright
+    \footnotesize
+    \textbf{Unterraum-Fallen:}
+    $U\leq V\Longleftrightarrow \alpha u+\beta v\in U$ für alle
+    $u,v\in U$, $\alpha,\beta\in\mathbb{R}$. Insbesondere muss $0\in U$ gelten.
+    Daher sind inhomogene Bedingungen wie $p(1)=1$ und nichtlineare Bedingungen
+    wie $y=x^2$ meist sofort ausgeschlossen. Die Lösungsmenge von $Ax=b$ ist
+    genau für $b=0$ ein Unterraum.
+
+    \textbf{Bei $S_1\subseteq S_2$:}
+    $span(S_1)\subseteq span(S_2)$. Ist $S_2$ linear unabhängig, dann auch
+    $S_1$; ist $S_1$ erzeugend, dann auch $S_2$. Die Umkehrungen gelten i.A. nicht.
+
+    \textbf{Dimensionen:}
+    \[
+      dim(U+W)=dim U+dim W-dim(U\cap W),
+    \]
+    $U\oplus W\Longleftrightarrow U\cap W=\{0\}$,
+    $dim(U^\perp)=n-dim(U)$ in $\mathbb{R}^n$,
+    $dim\,\mathcal P_n=n+1$, $dim\,\mathbb{R}^{m\times n}=mn$.
+
+    \textbf{Lineare Abbildung:} Für $dim V=dim W<\infty$ gilt
+    injektiv $\Longleftrightarrow$ surjektiv $\Longleftrightarrow$ bijektiv
+    $\Longleftrightarrow det([F])\neq0$. Ferner
+    $[G\circ F]=[G][F]$ und $[F^{-1}]=[F]^{-1}$.
+
+    \textbf{Matrix/EW-Fallen:}
+    $A^TA$ ist symmetrisch positiv semidefinit, hat nur EW $\geq0$ und
+    $ker(A^TA)=ker(A)$. Reelles $A$: nichtreelle EW treten konjugiert auf;
+    bei ungeradem $n$ existiert ein reeller EW. Reell orthogonal diagonalisierbar
+    $\Longleftrightarrow A=A^T$. Aus $A^k=0$ folgt
+    $eig(A)=\{0\}$, $det(A)=spur(A)=0$ und
+    $(I-A)^{-1}=I+A+\cdots+A^{k-1}$.
+    \normalsize
+    %\newpage
+    
+    \vfill\null
+    \columnbreak
+    \tableofcontents
+   
+   
+
+  
+\end{document}

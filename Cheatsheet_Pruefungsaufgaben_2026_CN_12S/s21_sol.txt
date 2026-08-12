@@ -1,0 +1,622 @@
+ETH Zürich                       Basisprüfung, Prüfungsversion A                       25.08.2021
+D-MAVT und D-MATL                       Lineare Algebra I/II                Prof. N. Hungerbühler
+
+    Die Single Choice-Aufgaben 1-20 bieten vier Aussagen an, von denen jeweils genau eine
+richtig ist. Für jede korrekte Antwort erhalten Sie 1 Punkt, für jede inkorrekte oder nicht gegebene
+Antwort erhalten Sie 0 Punkte. Insbesondere lohnt es sich zu raten!
+                                                                                   
+                                                                           1 0 2
+   1. Welcher der folgenden Vektoren ist ein Eigenvektor der Matrix 2 0 0?
+                                                                           0 −1 1
+
+       (a) (Falsch) (0, 0, 0)T
+
+       (b) (Richtig) (1, −2, −1)T
+
+       (c) (Falsch) (1, 2, 1)T
+
+       (d) (Falsch) Keiner der obigen Vektoren
+
+  2. Sei                                         (            )
+                                                     1 1 3 15
+                                         A=                     .
+                                                     0 3 3 4
+     Was ist dim ker(A)?
+
+       (a) (Falsch) 0
+
+       (b) (Falsch) 1
+
+       (c) (Falsch) 4
+
+       (d) (Richtig) 2
+
+  3. Für welches a ∈ R hat das folgende lineare Gleichungssystem unendlich viele Lösungen?
+
+                                            x1          + 2x3 = 5
+                                         −2x1 + x2 + 3x3 = −1
+                                           ax1 + x2 + 7x3 = 9
+
+       (a) (Richtig) a = 0.
+
+       (b) (Falsch) a = −2
+
+       (c) (Falsch) a = 2
+
+       (d) (Falsch) a = 1
+
+  4. Was ist die Determinante der folgenden reellen Matrix?
+                                                         
+                                         0 1 4 0 0
+                                       −1 0 3 0 0 
+                                                         
+                                       0 0 2 0 0
+                                                         
+                                        0 0 0 1 −1
+                                         0 0 0 1 4
+
+       (a) (Falsch) 4
+
+       (b) (Falsch) −10
+
+       (c) (Richtig) 10
+
+       (d) (Falsch) 8
+ETH Zürich                  Basisprüfung, Prüfungsversion A                      25.08.2021
+D-MAVT und D-MATL                  Lineare Algebra I/II               Prof. N. Hungerbühler
+
+ 5. Sei                                      
+                                           1    0    0
+                                   B :=       
+                                           1 , 1 , 0
+                                           0    0    1
+    eine Basis von R3 . Welche Basis C von R3 ergibt sich aus B durch Anwendung des Gram-
+    Schmidt-Verfahrens bezüglich des Standardskalarprodukts?
+
+     (a) (Falsch)                                
+                                              1     0     0
+                                        C = 0 , 1 , 0
+                                              0     0     1
+
+     (b) (Falsch)                                   
+                                                 1    0     0
+                                              1
+                                       C =  √ 1 , 1 , 0
+                                               2 0    0     1
+
+     (c) (Richtig)                                 
+                                          1         −1    0
+                                       1        1
+                                 C =  √ 1 , √  1  , 0
+                                        2 0      2  0     1
+
+     (d) (Falsch)                               
+                                             1     −1      0
+                                       C = 1 ,  1  , 0
+                                             0      0      1
+
+                       
+              2 −1 0 0
+            −1 2  0 0
+ 6. Sei A = 
+            3
+                        . Welche der folgenden Aussagen ist falsch?
+                4 −2 4 
+              1 6  4 −2
+
+     (a) (Falsch) A ist halbeinfach.
+
+     (b) (Richtig) A hat einen Eigenwert mit algebraischer Vielfachheit > 1.
+
+     (c) (Falsch) A hat nur reelle Eigenwerte.
+
+     (d) (Falsch) Für alle ganzen Zahlen k ≥ 1 gilt Ak ̸= 0.
+ETH Zürich                 Basisprüfung, Prüfungsversion A                          25.08.2021
+D-MAVT und D-MATL                 Lineare Algebra I/II                   Prof. N. Hungerbühler
+
+ 7. Sei                                            
+                                              −1 −1
+                                            1   3
+                                       A :=        
+                                            −1 −1 .
+                                               1 3
+    Welches der folgenden Paare (Q, R) ist eine QR-Zerlegung von A?
+
+     (a) (Falsch)
+                               √                                                
+                           1 −1   2 √0                                 −2        4
+                       1 1 1   0     2                             0          2
+                     Q= 
+                                √                      und        R=             .
+                       2 1 −1 − 2    0 
+                                     √
+                                                                     0          0
+                           1 1  0   − 2                                0         0
+
+     (b) (Falsch)              √
+                                                                            
+                           −1   2          1 √0                       2      4
+                        1  1  0           1   2                    0      0
+                      Q=      √                           und    R=         .
+                        2 −1 − 2          1  0 
+                                              √
+                                                                     0      2
+                            1  0           1 − 2                      0      0
+
+     (c) (Richtig)
+                                      √                                     
+                          −1        1    2  √0                        2      4
+                        1 1        1  0      2                     0      2
+                      Q= 
+                         
+                                       √       
+                                                           und    R=
+                                                                     0
+                                                                               .
+                        2 −1        1 − 2    0
+                                             √                               0
+                           1        1  0   − 2                        0      0
+
+     (d) (Falsch)                                                        
+                              −1       1   0   0                     2    4
+                           1 1        1   0   0                   0    2
+                         Q= 
+                            
+                                                    und          R=       .
+                           2 −1        1   0   0                   0    0
+                              1        1   0   0                     0    0
+
+ 8. Für welche dieser Matrizen A ist A100 die Nullmatrix?
+                                  
+                           0 0 0
+     (a) (Richtig) A =  1 0 0
+                          −π 1 0
+                               
+                         1 0 0
+     (b) (Falsch) A = 0 0 0
+                         0 0 0
+                       (     )
+                        0 π
+     (c) (Falsch) A =
+                        1 0
+                               
+                         1 0 0
+     (d) (Falsch) A = 0 1 0
+                         0 0 1
+ETH Zürich                    Basisprüfung, Prüfungsversion A                    25.08.2021
+D-MAVT und D-MATL                    Lineare Algebra I/II             Prof. N. Hungerbühler
+                                          
+                                     3 2 0
+  9. Was sind Eigenwerte der Matrix 3 2 0?
+                                     2 3 5
+
+      (a) (Richtig) 0, 5, 5
+
+      (b) (Falsch) 0, 0, 5
+
+      (c) (Falsch) 2, 3, 5
+
+      (d) (Falsch) −5, 0, 5
+                                        
+                                  1 −1 2
+ 10. Was ist eine Basis von im  3 −2 3 ?
+                                 −2 1 −1
+                       
+                          1      −1
+      (a) (Richtig)  3  , −2
+                         −2       1
+                        
+                         1      −1    2
+      (b) (Falsch)  3  , −2 ,  3 
+                        −2      1     −1
+                    
+                         1
+      (c) (Falsch)     3 
+                        −2
+                        
+                        1     0     0
+      (d) (Falsch) 0 , 1 , 0
+                        0     0     1
+                {                    ∑ ∑                }
+ 11. Sei U :=    A = (ai,j ) ∈ R3×4 | 3i=1 4j=1 ai,j = 0 . Welche der folgenden Aussagen ist
+     wahr?
+
+      (a) (Falsch) dim(U ) = 10
+
+      (b) (Falsch) dim(U ) = 1
+
+      (c) (Richtig) dim(U ) = 11
+
+      (d) (Falsch) U ist kein Vektorraum.
+
+ 12. Seien                                                      
+                             1 0 −1                          2 1 0
+                                                          1
+                       A := 2 0  2          und     B :=  2 1 a .
+                                                          4
+                             1 −1 0                         −2 1 0
+    Für welches a ∈ R gilt A−1 = B?
+
+      (a) (Falsch) a = 0
+
+      (b) (Richtig) a = −4
+
+      (c) (Falsch) a = 4
+
+      (d) (Falsch) a = 1
+ETH Zürich                      Basisprüfung, Prüfungsversion A                       25.08.2021
+D-MAVT und D-MATL                      Lineare Algebra I/II                Prof. N. Hungerbühler
+                                              
+                                 2 3     2 4 2
+ 13. Was ist eine Basis von ker 2 5     4 1 6 ?
+                                 0 −1 −1 −1 −2
+                      
+                        2     2
+                   3 5
+                      
+      (a) (Falsch)     
+                   2 , 4
+                   4 1
+                        2     6
+                        
+                        2      2      4
+      (b) (Falsch)           
+                        2 , 5 , 1 
+                        0     −1      −1
+                      
+                        1     1
+                   1 0
+                      
+      (c) (Falsch)     
+                   1 , 1
+                   0 0
+                        0     2
+                       
+                          1       1
+                    −2  0 
+                       
+      (d) (Richtig)     
+                     2  , −2
+                     0   0 
+                          0       1
+              (    )
+               1 2
+ 14. Sei A :=         und sei qA (x) := xT Ax für x ∈ R2 die zu A zugehörige quadratische Form.
+               2 1
+     Sei X := {x ∈ R2 |qA (x) = 1}. Welche der folgenden Aussagen ist wahr?
+
+      (a) (Richtig) X ist ein eine Hyperbel.
+
+      (b) (Falsch) X ist die leere Menge.
+
+      (c) (Falsch) X ist ein sich schneidendes Geradenpaar.
+
+      (d) (Falsch) X ist eine Ellipse.
+
+ 15. Welche der folgenden Teilmengen ist kein Untervektorraum?
+
+      (a) (Falsch) R3 ⊂ R3
+
+      (b) (Falsch) {A ∈ Cn×n | AT = A} ⊂ Cn×n für n ∈ N.
+
+      (c) (Falsch) {p ∈ P3 | p(1) = 0 und p(1100) = 0} ⊂ P3 , wobei Pn für n ∈ N der
+          Vektorraum der Polynome mit Grad ≤ n ist.
+
+      (d) (Richtig) {(x1 , x2 , x3 )T ∈ R3 | |x1 | + |x2 | = |x3 |} ⊂ R3
+ETH Zürich                           Basisprüfung, Prüfungsversion A                      25.08.2021
+D-MAVT und D-MATL                           Lineare Algebra I/II               Prof. N. Hungerbühler
+
+ 16. Sei A ∈ R3×3 eine Matrix. Welche der folgenden Aussagen ist im Allgemeinen falsch?
+
+      (a) (Falsch) Wenn v ein Eigenvektor von A zum Eigenwert λ ist, dann ist v ein Eigenvektor
+          von A3 zum Eigenwert λ3 .
+
+      (b) (Richtig) Wenn v ein Eigenvektor von A2 ist, dann ist v auch ein Eigenvektor von A.
+
+      (c) (Falsch) Falls A invertierbar ist gilt det(A−3 ) = det(A)
+                                                                1
+                                                                   3.
+
+
+      (d) (Falsch) Wenn B ∈ R3×3 ähnlich zu A ist, dann ist B 3 ähnlich zu A3 .
+
+ 17. Sei
+                      U := {(x1 , x2 , x3 )T ∈ R3 | x1 + x2 = ax3 und x1 + x2 = x3 }
+     und                                         {                        }
+                                        V := span (2, 1, 3)T , (1, −1, 0)T .
+     Für welches a ∈ R gilt U = V ?
+
+      (a) (Richtig) a = 1
+
+      (b) (Falsch) a = 0
+
+      (c) (Falsch) a = −1
+
+      (d) (Falsch) Es gibt kein solches a.
+
+ 18. Sei A ∈ R4×n mit dim ker(A) = 2 und
+                                                       
+                                                    1   −1    0 
+                                                  
+                                                          
+                                                     0  1  2
+                                      im(A) = span 
+                                                   1  1  0 .
+                                                       ,     ,
+                                                  
+                                                                 
+                                                                 
+                                                     0    0    0
+     Was ist n ∈ Z?
+
+      (a) (Falsch) n = 4
+
+      (b) (Falsch) n = 3
+
+      (c) (Richtig) n = 5
+
+      (d) (Falsch) Die Angaben reichen nicht aus um n eindeutig zu bestimmen.
+
+ 19. Sei P3 der Vektorraum der Polynome vom Grad ≤ 3. Auf P3 sei das Skalarprodukt
+                                            ∫ 1
+                                   ⟨p, q⟩ =     p(x) · q(x) dx
+                                                      −1
+
+     gegeben. Wählen Sie eine Orthonormalbasis für den Vektorraum span{x, x2 }.
+                  {     √      }
+      (a) (Falsch) √12 , 72 x3
+                      {√          √         }
+                           3          5 2
+      (b) (Richtig)        2 x,       2x
+                     {√          √              }
+                                  4 (x − x )
+                          3       15      2
+      (c) (Falsch)        2 x,
+
+      (d) (Falsch) {x, x2 }
+ETH Zürich                  Basisprüfung, Prüfungsversion A                       25.08.2021
+D-MAVT und D-MATL                  Lineare Algebra I/II                Prof. N. Hungerbühler
+
+ 20. Sei A = (ai,j ) ∈ Rn×n eine Matrix die N Einsen und sonst nur Nullen enthält. Welche der
+     folgenden Aussagen ist falsch?
+
+      (a) (Richtig) Wenn N > n, kann es sein, dass A orthogonal ist.
+
+      (b) (Falsch) Wenn n = N und A invertierbar ist, dann ist A orthogonal.
+
+      (c) (Falsch) Wenn A orthogonal ist, dann gibt es ein k ∈ Z mit k > 0, so dass Ak die
+          Einheitsmatrix ist.
+
+      (d) (Falsch) Wenn N < n, dann ist A nicht invertierbar.
+ETH Zürich                   Basisprüfung, Prüfungsversion A                          25.08.2021
+D-MAVT und D-MATL                   Lineare Algebra I/II                   Prof. N. Hungerbühler
+
+    Die Handaufgaben 21 bis 23 sollen mit einem sauberen Lösungsweg dokumentiert werden.
+    Diese drei Aufgaben ergeben bei korrekter Lösung je 10 Punkte.
+
+ 21. (10 Punkte)
+
+    (a) (2 Punkte) Gegeben sei das folgende überbestimmte lineare Gleichungssystem:
+
+                                              −x1 + x2 = 1
+                                              −2x1       =2
+                                                x1 + x2 = 3
+
+        Stellen Sie für die gegebenen Gleichungen die Normalgleichungen auf.
+    (b) (2 Punkt) Bestimmen Sie die Norm des Residuenvektors ∥r∥ für die Näherungslösung
+            (       )T
+        x = − 31 , 2 des Gleichungssystems in (a).
+    (c) (4 Punkte) Sei                                
+                                                  −1 2
+                                             A = −1 3
+                                                  −1 1
+        Betrachten Sie die Normalgleichungen (unabhängig von denen in (a))
+                                      (        )( )
+                                        3 −6      x1
+                                                      = AT c
+                                       −6 14      x2
+
+        und lösen Sie diese für c = (1, 1, 1)T und c = (−6, 12, 0)T und c = (0, 2, 4)T .
+    (d) (2 Punkte) Geben Sie eine Möglichkeit für c ∈ R3 mit c = ̸ (0, 0, 0)T an, so dass das
+        Gleichungssystem Ax = c mindestens eine exakte Lösung hat. Wieviele exakte Lösungen
+        x hat Ax = c für dieses c? Begründen Sie ihre Antworten.
+
+    Lösungsskizze
+
+    (a) Sei                                           
+                                                  −1 1
+                                             A = −2 0
+                                                   1 1
+        und c = (1, 2, 3)T . Dann ist das gegebene Gleichungssystem Ax = c. Die Normalenglei-
+        chungen sind AT Ax = AT c. Wir haben
+                                                     (     )
+                                               T       6 0
+                                             A A=
+                                                       0 2
+                                                     ( )
+                                                       −2
+                                              AT c =
+                                                        4
+
+        Also sind die Normalgleichungen
+                                      (     )( ) ( )
+                                        6 0   x1   −2
+                                                 =
+                                        0 2   x2   4
+
+    (b) Es gilt                                          
+                                                  7        1
+                                               1      4 
+                                  r = Ax − c =    2 −c=    −1
+                                               2        3
+                                                  5        −1
+                          √
+        und somit ∥r∥ =    3 · 16  √4
+                                9 = 3.
+ETH Zürich                 Basisprüfung, Prüfungsversion A                        25.08.2021
+D-MAVT und D-MATL                 Lineare Algebra I/II                 Prof. N. Hungerbühler
+
+    (c) Es gilt
+                                             (     )−1      (       )
+                              T   −1   T     3 −6       T  1 −2 4 −8
+                      B := (A A)       A =             A =
+                                             −6 14         6 0 3 −3
+        Also sind die Lösungen von AT Ax = AT c gegeben durch x = Bc. Wir rechnen:
+                                            
+                                             1      ( )
+                                                     −1
+                                         B 1 =
+                                                      0
+                                             1
+                                           
+                                           −6       ( )
+                                                     10
+                                        B  12  =
+                                                      6
+                                            0
+                                            
+                                             0      ( )
+                                                     −4
+                                         B 2 =
+                                                     −1
+                                             4
+
+   (d) Irgendein Vektor im Bild von A, z.B. der Vektor c = (1, 1, 1)T . Es gibt dann genau eine
+       Lösung, da dim ker A = 2 − Rang(A) = 0 wobei 2 die Dimension des Definitionsbereichs
+       der von A induzierten linearen Abbildung ist.
+ETH Zürich                   Basisprüfung, Prüfungsversion A                            25.08.2021
+D-MAVT und D-MATL                   Lineare Algebra I/II                     Prof. N. Hungerbühler
+
+ 22. (10 Punkte) Sei V := span{1, ex , e−x } der Untervektorraum von {f : R → R | f stetig}
+     mit der Basis B := (1, ex , e−x ). Hierbei ist 1 ∈ B die konstante Funktion mit Wert 1 ∈ R.
+
+     (a) (2 Punkte) Bestimmen Sie die Darstellungsmatrix A der linearen Abbildung
+
+                                            F: V →V
+                                             f (x) 7→ f ′ (x) − 1
+
+         in der Basis B.  ( x −x x −x )
+    (b) (2 Punkte) Sei C = 1, e +e
+                                 2 , e −e
+                                        2 eine weitere Basis von V . Bestimmen Sie die
+         Übergangsmatrix T von B zu C.
+     (c) (2 Punkte) Sei                               
+                                                 0 1 2
+                                            B = 1 −1 2
+                                                 0 0 1
+         die Darstellungsmatrix einer linearen Abbildung G : V → V in der Basis B. Berech-
+         nen Sie die Darstellungsmatrix C von G bezüglich der Basen B und C, d.h. es gilt
+         [G(x)]C = C[x]B .
+         Hinweis: Wenn Sie sich nicht sicher sind, ob Sie in Teil (b) die Übergangsmatrix korrekt
+         berechnet haben, können Sie ersatzweise ohne Punktabzug annehmen, dass sie durch
+                                                            
+                                                   1 −1 0
+                                           T = 1 1 0 
+                                                   0 0 2
+
+         gegeben ist.
+    (d) (4 Punkte) Sei H := G−1 die inverse Abbildung von G. Berechnen Sie die Darstel-
+        lungsmatrix D von H in der Basis B und die Funktionswerte H(1) und H(ex ) und
+        H(e−x ).
+
+     Lösungsskizze:
+
+     (a) In dieser Teilaufgabe war ein Fehler. Die Abbildung F ist nicht linear, da F (0) = −1.
+         Die Matrix, die wir bekommen, wenn wir die Bilder der Basiselemente in der gegebenen
+         Basis in die Spalten schreiben ist:
+                                                           
+                                                 −1 −1 −1
+                                          A= 0      1    0
+                                                 0   0 −1
+
+    (b) Es gilt
+
+                                              [1]C = (1, 0, 0)T
+                                            [ex ]C = (0, 1, 1)T
+                                           [e−x ]C = (0, 1, −1)T
+
+         Also                                                           
+                                                                   1 0 0
+                                 T = ([1]C , [ex ]C , [e−1 ]C ) = 0 1 1 
+                                                                   0 1 −1
+     (c) Es gilt                                          
+                                                    0 1 2
+                                       C = T · B = 1 −1 3
+                                                    1 −1 1
+ETH Zürich                    Basisprüfung, Prüfungsversion A                          25.08.2021
+D-MAVT und D-MATL                    Lineare Algebra I/II                   Prof. N. Hungerbühler
+
+        bzw. (bei mit dem alternativen T ):
+                                                           
+                                                     −1 2 0
+                                        C = T · B =  1 0 4
+                                                      0 0 2
+    (d) Es gilt                                           
+                                                    1 1 −4
+                                        D = B −1 = 1 0 −2
+                                                    0 0 1
+        und somit
+                                           H(1) = 1 + ex
+                                          H(ex ) = 1
+                                        H(e−x ) = −4 − 2ex + e−x
+ 23. (10 Punkte)
+    (a) (5 Punkte) Sei                                
+                                                 0 0 1
+                                           A =  2 −1 2 .
+                                                −1 0 0
+        Bestimmen Sie die komplexen und reellen Eigenwerte und die zugehörigen Eigenräume
+        von A.
+    (b) (3 Punkte) Die Matrix                          
+                                              −2 6 6
+                                      B= 0        0 2
+                                               0 −2 0
+        hat die Eigenwerte λ1 = −2 und λ2 = 2i und λ3 = −2i mit den zugehörigen Eigenräu-
+        men
+                                      E−2 = span{(1, 0, 0)T } ⊂ C3 ,
+                                       E2i = span{(3, 1, i)T } ⊂ C3 ,
+                                     E−2i = span{(3, 1, −i)T } ⊂ C3 .
+        Bestimmen Sie die allgemeine reelle Lösung des linearen Differentialgleichungssystems
+        y ′ = By.
+    (c) (2 Punkte) Bestimmen Sie die Lösung von y ′ = By für die gilt y(0) = (1, 1, 1)T .
+    Lösungsskizze:
+    (a) Es gilt λ1 = i mit Ei = span{(1, 2, i)T }. Es gilt λ2 = λ̄1 = −i mit E−i = span{(1, 2, −i)T }.
+        Es gilt λ3 = −1 mit E−1 = span{(0, 1, 0)T }.
+    (b) Laut der Vorlesung ist die allgemeine komplexe Lösung des DGLS
+                                                                          
+                                            1                  3               3
+                           y(x) = C1 e−2x 0 + C2 e−2ix  1  + C3 e2ix 1
+                                            0                  −i              i
+        für C1 , C2 , C3 ∈ C. Die reellen Lösungen ergeben sich als Real- und Imaginärteil der
+        komplexen Lösungen. Diese sind
+                                                                        
+                              3          3 cos(−2x)      3 cos(2x)               3
+                Re e−2ix  1  =  cos(−2x)  =  cos(2x)  = Re e2ix 1
+                             −i           sin(−2x)       − sin(2x)               i
+                                                             
+                              3           3 sin(−2x)                 3
+                Im e−2ix  1  =  sin(−2x)  = −Im e2ix 1 .
+                             −i          − cos(−2x)                  i
+ETH Zürich                     Basisprüfung, Prüfungsversion A                 25.08.2021
+D-MAVT und D-MATL                     Lineare Algebra I/II          Prof. N. Hungerbühler
+
+       Als allgemeine reelle Lösung ergibt sich somit
+                                                                      
+                                     1            3 cos(2x)     3 sin(−2x)
+                    y(x) = D1 e−2x 0 + D2  cos(2x)  + D3  sin(−2x) 
+                                     0           − sin(2x)      − cos(2x)
+
+       für D1 , D2 , D3 ∈ R.
+    (c) Durch Einsetzen von x = 0 erhalten wir
+                                                  
+                                          1      3     0
+                                                 
+                              y(0) = D1 0 + D2 1 + D3 0 
+                                          0      0     −1
+
+       Wir lösen y(0) = (1, 1, 1)T nach D1 , D2 , D3 und erhalten D1 = −2, D2 = 1, D3 = −1.
+       Die Lösung ist also
+                                                                                      
+                  −2e−2x + 3 cos(2x) − 3 sin(−2x)          −2e−2x + 3 cos(2x) + 3 sin(2x)
+         y(x) =         cos(2x) − sin(−2x)         =          cos(2x) + sin(2x)       .
+                         − sin(2x) + cos(2x)                    sin(−2x) + cos(2x)
+

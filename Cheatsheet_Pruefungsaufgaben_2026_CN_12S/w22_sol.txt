@@ -1,0 +1,1578 @@
+ETH Zürich                        D-MAVT / D-MATL                              Winter 2022
+Prof. Dr. N. Hungerbühler
+
+
+
+
+                   Lösungen zur Basisprüfung
+                    in Linearer Algebra I / II
+
+                          Single Choice Aufgaben 1-20
+Die Single Choice Aufgaben 1-20 bieten vier Aussagen an, von denen jeweils genau eine
+richtig ist. Für jede korrekte Antwort erhalten Sie 1 Punkt, für jede inkorrekte oder nicht
+gegebene Antwort erhalten Sie 0 Punkte. Kreuzen Sie deshalb in jedem Fall immer
+eine Antwort an.
+                                                                                  
+                                                                           1 6 2
+   1. Welcher der folgenden Vektoren ist ein Eigenvektor der Matrix 1 2 1?
+                                                                           1 4 3
+                                    
+              2                         8
+       (a) 1                   (b) −3
+                                     
+              3                         1
+                                    
+              −2                        2
+        (c) −2                 (d) −1
+               3                        3
+
+    Lösung: Korrekt ist (b) und es ist
+          
+           2
+     (a) 1
+           3
+          
+            8
+   X (b) −3
+         
+            1
+          
+           −2
+     (c) −2
+         
+            3
+
+
+
+                                             1
+          
+         2
+   (d) −1
+         3
+  Die gegebene Matrix
+                                              
+                                          1 6 2
+                                         1 2 1
+                                          1 4 3
+
+  hat die folgenden drei Eigenvektoren
+                                            
+                                             2
+                                      v1 = 1 ,
+                                           
+                                             2
+                                            
+                                              8
+                                      v2 = −3 ,
+                                              1
+                                            
+                                             −2
+                                      v3 = −1 ,
+                                              3
+
+  da
+                                            
+                      1 6 2      2    12          2
+                     1 2 1 · 1 =  6  = 6 · 1 ,
+                      1 4 3      2    12          2
+                                                
+                     1 6 2      8     −8               8
+                    1 2 1 · −3 =  3  = (−1) · −3 ,
+                     1 4 3      1     −1               1
+                                            
+                     1 6 2     −2     −2           −2
+                    1 2 1 · −1 = −1 = 1 · −1 .
+                     1 4 3      3      3            3
+
+  Hiervon ist nur der Vektor v2 in den Antwortmöglichkeiten als (b) gegeben.
+
+                                                           
+                                                       1 1 0
+2. Welche der folgenden Matrizen ist die Inverse von  2 3 1?
+                                                      −1 0 2
+                                                    
+         6 −2 1                                 6 −2 1
+   (a) −4 3 −1                          (b) −5 0 −1
+         3 −1 1                                 3 −1 1
+
+                                             2
+                                                   
+         6 −2 1                                6 −2 1
+   (c) −5 2 −1                          (d) 2 5 −3
+         3 −1 1                                3 −1 1
+
+ Lösung: Korrekt ist (c) und es ist
+                   
+        6 −2 1
+  (a) −4 3 −1
+        3 −1 1
+                   
+        6 −2 1
+  (b) −5 0 −1
+        3 −1 1
+                   
+        6 −2 1
+X (c) −5 2 −1
+        3 −1 1
+                
+       6 −2 1
+  (d) 2 5 −3
+       3 −1 1
+  Es gilt
+                                                              
+     1 1 0     6 −2 1      6 − 5 + 0 −2 + 2 − 0 1 − 1 + 0       1 0 0
+   2 3 1 · −5 2 −1 = 12 − 15 + 3 −4 + 6 − 1 2 − 3 + 1  = 0 1 0 = I3
+    −1 0 2     3 −1 1     −6 − 0 + 6 2 + 0 − 2 −1 − 0 + 2       0 0 1
+  und da die Inverse eindeutig ist, folgt dass
+                                      −1           
+                             1 1 0             6 −2 1
+                           2 3 1 = −5 2 −1 .
+                            −1 0 2             3 −1 1
+
+
+
+3. Gegeben sei der Vektor v ∈ R3 durch
+                                           
+                                           6
+                                       v:=8
+                                           37
+
+  bezüglich der Standardbasis E := {e1 , e2 , e3 }, wobei
+                                                             
+                               1                  0               0
+                      e1 : = 0 , e2 := 1
+                                                   und e3 := 0 .
+                                                                
+                               0                  0               1
+
+                                          3
+ Welche Darstellung besitzt dieser Vektor v bezüglich der Basis B := {b1 , b2 , b3 }, wobei
+                                                         
+                           1               0                   1
+                  b1 : = 2 , b2 := −2
+                                             und b3 :=    0 ?
+                           3               5                  −1
+                                
+         7                         5
+ (a)    3                 (b)   0
+        −1                         1
+                               
+         1                         37
+  (c) −3                  (d)  8 
+         5                         6
+
+ Lösung: Korrekt ist (a) und es ist
+       
+        7
+X (a)  3 
+       −1
+       
+       5
+  (b) 0
+      
+       1
+       
+        1
+  (c) −3
+      
+        5
+       
+       37
+  (d)  8 
+        6
+ Es gilt
+                                                           
+         6        7        0        −1            1         0            1
+ v = 8 = 14 + −6 + 0
+                                  = 7 · 2 + 3 · −2 − 1 · 0  = 7b1 + 3b2 − b3
+                                                                  
+        37        21       15        1            3         5           −1
+                                                                       
+                                                                         7
+ und daher hat v bezüglich B = {b1 , b2 , b3 } die Koordinaten v =     3  und die
+                                                                        −1
+ Antwortmöglichkeit (a) ist somit korrekt. Die anderen Antwortmöglichkeiten sind alle
+ falsch, da nur eine Antwort korrekt sein kann.
+
+
+
+
+                                          4
+4. Gegeben seien die vier Punkte p1 , p2 , p3 , p4 in R2 mit den Koordinaten
+
+                                        p1 = (1, 5),
+                                        p2 = (3, 7),
+                                        p3 = (−3, 9),
+                                        p4 = (2, 6).
+
+  Welches ist der grösste Abstand D, den zwei dieser Punkte voneinander aufweisen?
+             √
+  (a) D = 2 10
+             √
+  (b) D = 4 2
+            √
+   (c) D = 34
+            √
+  (d) D = 65
+
+ Lösung: Korrekt ist (a) und es ist
+           √
+X (a) D = 2 10
+           √
+  (b) D = 4 2
+          √
+  (c) D = 34
+          √
+  (d) D = 65
+
+  Die 10 Abstände zwischen den vier Punkten p1 , p2 , p3 , p4 sind gegeben durch
+
+     d(p1 , p1 ) = 0, d(p2 , p2 ) = 0, d(p3 , p3 ) = 0, d(p4 , p4 ) = 0,
+                                                                    √         √     √
+                                                    
+                                    1      3            −2
+     d(p1 , p2 ) = d(p2 , p1 ) =       −           =             = 22 + 22 = 8 = 2 2,
+                                    5      7            −2
+                                                                      √        √      √
+                                                     
+                                    1      −3              4
+     d(p1 , p3 ) = d(p3 , p1 ) =       −             =              = 42 + 42 = 32 = 4 2,
+                                    5        9            −4
+                                                                    √         √
+                                                    
+                                    1      2            −1
+     d(p1 , p4 ) = d(p4 , p1 ) =       −           =             = 12 + 12 = 2,
+                                    5      6            −1
+                                                                      √        √      √
+                                                     
+                                    3      −3              6
+     d(p2 , p3 ) = d(p3 , p2 ) =       −             =              = 62 + 22 = 40 = 2 10,
+                                    7        9            −2
+                                                                  √         √
+                                                    
+                                    3      2            1
+     d(p2 , p4 ) = d(p4 , p2 ) =       −           =          = 12 + 12 = 2,
+                                    7      6            1
+                                                                      √        √
+                                                     
+                                    −3        2           −5
+     d(p3 , p4 ) = d(p4 , p3 ) =        −            =              = 52 + 32 = 34.
+                                     9        6            3
+                                                              √
+  Der grösstmögliche Abstand D ist daher gegeben durch D = 2 10.
+
+
+                                           5
+5. Welcher der folgenden Ausdrücke definiert ein Skalarprodukt auf dem Vektorraum der
+   reellen 2 × 2-Matrizen?
+
+   (a) hA, Bi := kAk · kBk
+   (b) hA, Bi := AB
+   (c) hA, Bi := det(AB)
+   (d) hA, Bi := spur(AB T )
+
+  Lösung: Korrekt ist (d) und es ist
+
+   (a) hA, Bi := kAk · kBk
+   (b) hA, Bi := AB
+   (c) hA, Bi := det(AB)
+X (d) hA, Bi := spur(AB T )
+  Nur der Ausdruck hA, Bi := spur(AB T ) erfüllt hA, Ai = 0 ⇐⇒ A = 0 zusammen mit
+  der Additionseigenschaft
+
+                               hA, B + Ci = hA, Bi + hA, Ci
+
+  eines Skalarproduktes.
+
+6. Es seien A, B ∈ Rn×n zwei reelle Matrizen und In die n × n-Einheitsmatrix.
+   Welche der folgenden Antwortmöglichkeiten ist falsch?
+
+   (a) Es gilt stets det(A2 + 2A + In ) = (det(A + In ))2 .
+   (b) Es gilt stets det(AB) = det(BA).
+   (c) Es gilt stets det(A2 + 2AB + B 2 ) = (det(A + B))2 .
+   (d) Es gilt stets det(A2 + 2AB + 2BA + 4B 2 ) = (det(A + 2B))2 .
+
+  Lösung: Korrekt ist (c) und es ist
+
+   (a) Es gilt stets det(A2 + 2A + In ) = (det(A + In )2 ).
+   (b) Es gilt stets det(AB) = det(BA).
+ X (c) Es gilt stets det(A2 + 2AB + B 2 ) = (det(A + B))2 .
+   (d) Es gilt stets det(A2 + 2AB + 2BA + 4B 2 ) = (det(A + 2B))2 .
+
+
+
+
+                                           6
+  Es gelten die folgenden Relationen:
+
+  (a) det(A2 + 2A + In ) = det((A + In )2 ) = det((A + In ) · (A + In ))
+                         = det(A + In ) · det(A + In ) = (det(A + In ))2 ,
+  (b) det(AB) = det(A) · det(B) = det(B) · det(A) = det(BA),
+  (c) det(A2 + 2AB + B 2 ) 6= det(A2 + AB + BA + B 2 ) = det((A + B)2 ) = det((A + B) · (A + B))
+                            = det(A + B) · det(A + B) = (det(A + B))2 ,
+  (d) det(A2 + 2AB + 2BA + 4B 2 ) = det((A + 2B)2 ) = det((A + 2B) · (A + 2B))
+                                    = det(A + 2B) · det(A + 2B) = (det(A + 2B))2 .
+
+  Folglich ist (c) korrekt, da nur die Aussage in (c) falsch ist.
+
+7. Welche der folgenden Abbildungen f ist linear ?
+
+   (a) f : R → R, x 7→ 0
+   (b) f : R → R, x 7→ 2x + 1
+   (c) f : R2×2 → R2×2 , A 7→ I2 mit der 2 × 2-Einheitsmatrix I2
+   (d) f : R2×2 → R, A 7→ det(A)
+
+  Lösung: Korrekt ist (a) und es ist
+
+X (a) f : R → R, x 7→ 0
+   (b) f : R → R, x 7→ 2x + 1
+   (c) f : R2×2 → R2×2 , A 7→ I2 mit der 2 × 2-Einheitsmatrix I2
+   (d) f : R2×2 → R, A 7→ det(A)
+
+  Es gilt
+
+       (a) 0 = f (αx + βy) = αf (x) + βf (y) = α · 0 + β · 0 = 0,
+       (b) 5 = f (2) = f (1 + 1) 6= f (1) + f (1) = 3 + 3 = 6,
+       (c) I2 = f (A + B) 6= f (A) + f (B) = I2 + I2 = 2I2 ,
+       (d) 4 = 22 · det(I2 ) = det(2I2 ) = det(I2 + I2 ) 6= det(I2 ) + det(I2 ) = 1 + 1 = 2.
+
+
+
+8. Gegeben seien die drei Punkte A = (−1, 3, 5), B = (2, −3, −4) und C = (2, 1, −2) im
+   euklidischen Raum R3 .
+   Welcher Punkt P ist die Orthogonalprojektion des Punktes C auf die Gerade g, welche
+   durch die beiden Punkte A und B verläuft?
+
+                                             7
+   (a) P = (−2, 5, 8)
+   (b) P = (0, 1, 2)
+   (c) P = (1, −1, −1)
+   (d) P = (3, −5, −7)
+
+  Lösung: Korrekt ist (c) und es ist
+
+   (a) P = (−2, 5, 8)
+   (b) P = (0, 1, 2)
+X (c) P = (1, −1, −1)
+   (d) P = (3, −5, −7)
+
+  Die Gerade g durch A = (−1, 3, 5) und B = (2, −3, −4) wird beschrieben durch die
+  Parameterdarstellung
+                                        
+                         xλ       −1          3
+                     g : yλ =
+                                3 + λ · −6 mit λ ∈ R,
+                                          
+                          zλ       5         −9
+
+  da mit λ = 0 der Punkt A auf der Geraden g und mit λ = 1 der Punkte B auf der
+  Geraden g beschrieben wird.
+  Es sei P = (1, −1, −1). Dann gilt
+                                    
+                       −→   −→       3      1
+                      AB · P C = −6 · 2  = 3 − 12 + 9 = 0
+                                       
+                                    −9     −1
+
+  und daher ist der Punkt P = (1, −1, −1) die Orthogonalprojektion des Punktes C =
+  (2, 1, −2) auf die Gerade g durch A und B. Somit ist die Antwort (c) korrekt.
+
+9. Welche Dimension hat der Vektorraum V bestehend aus allen Matrizen A der Form
+                            
+                     a b c
+              A = 0 d e  mit a, b, c, d, e, f ∈ R und spur(A) = 0?
+                     0 0 f
+
+   (a) dim(V ) = 3
+   (b) dim(V ) = 4
+   (c) dim(V ) = 5
+   (d) dim(V ) = 6
+
+                                        8
+   Lösung: Korrekt ist (c) und es ist
+    (a) dim(V ) = 3
+    (b) dim(V ) = 4
+  X (c) dim(V ) = 5
+    (d) dim(V ) = 6
+   Jede der sechs Variablen a, b, c, d, e und f repräsentiert eine mögliche Dimension und
+   die Spurbedingung spur(A) = a+d+f = 0 setzt drei mögliche Dimensionskomponenten
+   zueinander in Beziehung. Daher gilt stets, dass f = −a − d und alle übrigen Variablen
+   a, b, c, d und e sind frei wählbare Dimensionen. Daher ist dim(V ) = 6 − 1 = 5.
+
+10. Welche der folgenden Mengen A, B, C, D ist kein Untervektorraum des Vektorraumes
+    V = R3×3 bestehend aus allen 3×3-Matrizen, ausgestattet mit der Matrixaddition und
+    der skalaren Multiplikation?
+                                                           
+                a b 0                                        
+     (a) A := 0 c d a, b, c, d, e ∈ R und a = d + e
+                   0 0 e
+                                                             
+                                                                
+                a b c                                             
+     (b) B :=  0 d e a, b, c, d, e, f, g ∈ R und a = d − e
+                   f 0 g
+                                                                  
+                                                              
+                0 a 0                                           
+     (c) C :=  b c d  a, b, c, d, e, f ∈ R und a = d + 1
+                   0 e f
+                                                                
+                                                              
+                a b 0                                           
+     (d) D :=     c  d  e   a, b, c, d, e, f, g ∈ R und a = 2d
+                   0 f g
+                                                                
+
+
+   Lösung: Korrekt ist (c) und es ist
+                                                    
+              a b 0                                   
+    (a) A := 0 c d a, b, c, d, e ∈ R und a = d + e
+                0 0 e
+                                                      
+                                                          
+              a b c                                         
+    (b) B :=    0 d e a, b, c, d, e, f, g ∈ R und a = d − e
+                         
+                 f 0 g
+                                                            
+                                                       
+              0 a 0                                      
+  X (c) C :=    b c d a, b, c, d, e, f ∈ R und a = d + 1
+                         
+                 0 e f
+                                                         
+
+                                           9
+                                                       
+              a b 0                                      
+    (d) D :=    c d e a, b, c, d, e, f, g ∈ R und a = 2d
+                       
+                 0 f g
+                                                         
+
+   Die Abgeschlossenheit der Menge C unter skalarer Multiplikation ist äquivalent zu
+   λa = λd + 1, aber es ist λa = λ(d + 1) = λd + λ, da a = d + 1 gilt. Daher ist
+   die Menge C kein Untervektorraum. Alle anderen Mengen A, B und D sind dagegen
+   Untervektorräume.
+                                                         
+                                        0         0   1 5
+                                      0          0   2 10
+11. Welchen Rang hat die 4 × 4-Matrix 
+                                      1
+                                                          ?
+                                                  1   6 8
+                                        0         0   5 3
+    (a) 1
+    (b) 2
+    (c) 3
+    (d) 4
+
+   Lösung: Korrekt ist (c) und es ist
+    (a) 1
+    (b) 2
+  X (c) 3
+    (d) 4
+                                             
+                                      0 0 1 5
+                                    0 0 2 10
+   Die Treppennormalform der Matrix 
+                                    1 1 6 8  ist
+                                              
+
+                                      0 0 5 3
+                                             
+                                    1 1 6 8
+                                  0 0 1 5 
+                                             
+                                  0 0 0 −22
+                                    0 0 0 0
+   und daher ist ihr Rang = 3.
+
+12. Betrachten Sie den R-Vektorraum F := F (R, R) der Funktionen von R nach R in der
+    Variablen x mit der Addition
+
+                       (f + g)(x) : = f (x) + g(x)       ∀f, g ∈ F (R, R)
+
+                                             10
+   und der skalaren Multiplikation
+                        (λf )(x) : = λf (x)   ∀f ∈ F (R, R) und λ ∈ R.
+   Darin enthalten ist der Untervektorraum
+                 P3 : = a0 + a1 x + a2 x2 + a3 x3 | ai ∈ R für i = 0, 1, 2, 3
+                         
+
+   der reellen Polynome mit Grad ≤ 3 in der Variablen x.
+   Welche der folgenden Aussagen ist richtig ?
+     (a) Die beiden Funktionen sin2 (x) und cos2 (x) sind linear abhängige Vektoren in F.
+    (b) Die beiden Polynome p(x) = x2 + 2x − 1 und q(x) = x(x2 + 2x − 1) sind linear
+        abhängige Vektoren in F.
+     (c) Es gilt span {5, 1 + x, 1 + x + x2 , x3 + 2} = P3 .
+    (d) Die Dimension des Untervektorraumes P3 ist 3.
+
+   Lösung: Korrekt ist (c) und es ist
+     (a) Die beiden Funktionen sin2 (x) und cos2 (x) sind linear abhängige Vektoren in F.
+    (b) Die beiden Polynome p(x) = x2 + 2x − 1 und q(x) = x(x2 + 2x − 1) sind linear
+        abhängige Vektoren in F.
+  X (c) Es gilt span {5, 1 + x, 1 + x + x2 , x3 + 2} = P3 .
+    (d) Die Dimension des Untervektorraumes P3 ist 3.
+   Dies gilt, da
+                                        1
+                                   1=     · (5),
+                                        5
+                                                 1
+                                   x = (1 + x) −    · (5),
+                                                 5
+                                  x2 = (1 + x + x2 ) − (1 + x),
+                                                               
+                                   3     3               1
+                                  x = (x + 2) − 2 ·        · (5)
+                                                         5
+   und weil die Menge {1, x, x2 , x3 } den Untervektorraum P3 aufspannt.
+
+13. Für welchen reellen Parameter a ∈ R hat das Gleichungssystem
+                             x + y + 3z = 1
+                          (a + 1)x − 2z = 2
+                          x + (2 − 2a)y = 3
+   nur den Punkt (x, y, z) = (3, −8, 2) als Lösung?
+
+                                              11
+   (a) a = 1
+   (b) a = 3
+    (c) a = 5
+   (d) a = 7
+
+   Lösung: Korrekt ist (a) und es ist
+
+ X (a) a = 1
+   (b) a = 3
+    (c) a = 5
+   (d) a = 7
+
+   Das Gleichungssystem in der Matrixschreibweise ist
+                                                
+                             1      1      3       x     1
+                         a + 1     0     −2 · y = 2
+                                                    
+                             1   2 − 2a 0          z     3
+
+   mit
+                         −1                                    
+             1      1   3                    4 − 4a 6 − 6a  −2
+                                   1
+          a + 1    0   −2 =               −2       −3   3a + 5  .
+                              8 − 4a − 6a2         2
+             1   2 − 2a 0                   2 − 2a 2a − 1 −a − 1
+
+   Daraus erhalten wir, dass die Lösung des gegebenen Gleichungssystems eindeutig ist.
+   Nun ist der Vektor (x, y, z) = (3, −8, 2) mit a = 1 eine Lösung des obigen Gle-
+   ichungssystems, da
+
+                                      3 + (−8) + 3 · 2 = 1
+                                    (1 + 1) · 3 − 2 · 2 = 2
+                                 3 + (2 − 2 · 1) · (−8) = 3
+
+   und damit auch die einzige für a = 1.
+   Alle anderen Werte a = 3, a = 5 und a = 7 ergeben keine Lösungen.
+
+14. Welchen Wert hat der Ausdruck
+                                                         
+               1 x 1        0 −2 −3      1              −x 2  1
+       spur 2 3 7  · 1 4      x  + 2 · 0 3 −2 +  −1 1 1?
+               1 0 −2       2 3   1      3                2 −3 4
+
+   (a) x + 1
+
+                                         12
+    (b) 2x + 3
+    (c) 25
+    (d) 31
+
+   Lösung: Korrekt ist (d) und es ist
+
+    (a) x + 1.
+    (b) 2x + 3.
+    (c) 25.
+ X (d) 31.
+   Es gilt
+                                                               
+               1 x 1          0 −2 −3         1              −x  2  1
+       spur 2 3 7  · 1 4          x  + 2 · 0 3 −2 +  −1 1 1
+               1 0 −2         2 3     1       3                2 −3 4
+                                2
+                                                                  
+                  x + 2 4x + 1 x − 2         1              −x  2  1
+        = spur  17       29    3x + 1 + 2 · 0 3 −2 +  −1 1 1
+                   −4     −8       −5        3                2 −3 4
+                                2
+                                                             
+                  x + 2 4x + 1 x − 2         0 3 −2      −x 2 1
+        = spur  17       29    3x + 1 + 0 6 −4 +  −1 1 1
+                   −4     −8       −5        0 9 −6       2 −3 4
+                                2
+                                                   
+                  x + 2 4x + 1 x − 2         −x 5 −1
+        = spur    17     29    3x + 1 + −1 7 −3
+                                          
+                   −4     −8       −5         2 6 −2
+                                    
+                   2 4x + 6 x2 − 3
+        = spur  16    36     3x − 2
+                  −2    −2      −7
+        = 31.
+
+   Folglich ist die Antwort (d) korrekt.
+
+                                                               
+                                                         1 2  5
+15. Wie lautet das charakteristische Polynom der Matrix 0 −3 −5?
+                                                         0 0  2
+
+    (a) −x3 + 7x − 6
+    (b) −x3 + 2x2 + 5x + 1
+    (c) −x3 + 3x2 − 3x + 6
+
+                                           13
+    (d) −x3 + 4
+
+   Lösung: Korrekt ist (a) und es ist
+ X (a) −x3 + 7x − 6
+    (b) −x3 + 2x2 + 5x + 1
+    (c) −x3 + 3x2 − 3x + 6
+    (d) −x3 + 4
+   Wir lesen aus der Matrix ab, dass die Determinante der Matrix gleich 1·(−2)·3 = −6 ist.
+   Daher kann das charakteristische Polynom nur −x3 +7x−6 lauten, da die Determinante
+   von −6 der konstante Term ist.
+
+16. Welche der folgenden Matrizen ist nicht orthogonal?
+                  
+           0 1 0
+    (a) 0 0 1
+           1 0 0
+         3
+                0 − 45
+                       
+           5
+    (b)  0 1 0 
+           4
+           5
+                0 35
+          1
+                  0 √12
+                         
+             √
+               2
+     (c) − √1 0 √1 
+                  2               2
+              0           1       0
+              0       1       0
+                                 
+                              √
+          1                   3
+    (d)    √2
+                      0       2
+             3                1
+            2
+                      0       2
+
+
+   Lösung: Korrekt ist (d) und es ist
+                 
+          0 1 0
+    (a) 0 0 1
+          1 0 0
+        3
+               0 − 45
+                      
+          5
+    (b)  0 1 0 
+          4
+          5
+               0 35
+         1
+                 0 √12
+                        
+            √
+              2
+    (c) − √1 0 √1 
+                  2               2
+              0           1       0
+
+                                          14
+              0    1       0
+                              
+                       √
+                            3
+ X (d)  √12       0       2
+               3           1
+              2
+                   0       2
+
+   Dies gilt, da
+                        T                                                     
+                 0 1 0            0 1 0         0 0 1           0 1 0          1 0 0
+               0 0 1 · 0 0 1 = 1 0 0 · 0 0 1 = 0 1 0 ,
+                 1 0 0            1 0 0         0 1 0           1 0 0          0 0 1
+         3              T
+                0 − 45         3
+                                   0 − 45        3
+                                                      0 45        3
+                                                                     0 − 45
+                                                                      
+             5                 5                 5                5
+         0 1 0  · 0 1 0  =  0 1 0 · 0 1 0 
+             4
+             5
+                0 35           4
+                               5
+                                   0 35         − 4 0 35          4
+                                                                     0 35
+                                               95                5
+                                                     + 0 + 16    0 + 0 + 0 − 12          12
+                                                                                                   
+                                                 25         25                 25
+                                                                                   + 0 + 25     1 0 0
+                                            = 0+0+0             0+1+0         0 + 0 + 0  = 0 1 0 ,
+                                                   12
+                                                − 25  + 0 + 12
+                                                             25
+                                                                 0 + 0 + 0 25 16        9
+                                                                                  + 0 + 25      0 0 1
+    1                T
+              0 √12         √1     0 √12        √1    − √12 0         √1   0 √12
+                                                                                       
+     √                                                                                    1 0 0
+       2                      2                   2                     2
+   − √1 0 √1  · − √1 0 √1  =  0                   0                 1      1
+                                                             1 · − √2 0 √2 = 0 1 0 ,
+                                                                                     
+         2        2             2       2
+                                                 1      1
+     0        1 0            0     1 0          √
+                                                  2
+                                                       √
+                                                         2
+                                                             0         0   1 0            0 0 1
+                      T                                 √ 
+           0 1 √0             0 1 √0             1 0 23
+                                                                        
+                                                                    1 0 0
+     1 0            3     1 0        3
+          √2        2
+                          ·  √2       2
+                                            =  0 1 0  6= 0 1 0 .
+                                                √
+            3                   3                 3
+          2
+               0 1     2
+                                   0 1
+                                   2   2        2
+                                                      0 1           0 0 1
+
+
+                                                  
+                                         1 2 5 1 3
+17. Sei die Matrix M gegeben durch M := 0 1 1 1 2.
+                                         2 2 1 0 5
+   Welche der folgenden Mengen A, B, C, D ist eine Basis von ker(M )?
+
+                    
+            
+               −2      1 
+               −19      −1
+            
+                      
+                           
+                    
+    (a) A :=  3  ,  0 
+                       
+            
+            
+              0   1  
+                           
+                          
+                  7     0
+                          
+              
+            
+               0  
+            0
+            
+                  
+                    
+                 
+    (b) B := 0
+                 
+            
+            
+             0  
+                   
+                0
+                   
+
+
+                                           15
+            
+          
+             1   
+          −1
+          
+                 
+                   
+                 
+  (c) C :=  0 
+                 
+              1 
+          
+           
+          
+                  
+                   
+              0
+                  
+                  
+          
+             −2       1  
+              −17     −1
+          
+                     
+                  
+  (d) D :=  3  ,  0 
+                      
+          
+          
+            0   1    
+                           
+                          
+               7       0
+                          
+
+
+ Lösung: Korrekt ist (d) und es ist
+                   
+          
+              −2        1  
+          −19 −1
+          
+                         
+                             
+                            
+  (a) A :=  3  ,  0 
+                     
+                0   1 
+          
+           
+          
+                            
+                             
+                7        0
+                            
+            
+          
+             0  
+          0
+          
+                
+                  
+               
+  (b) B := 0
+              
+          
+          
+           0  
+                  
+                 
+              0
+                 
+            
+          
+              1   
+          −1
+          
+                  
+                    
+                  
+  (c) C :=  0 
+                  
+               1 
+          
+           
+          
+                   
+                    
+               0
+                   
+                   
+          
+              −2         1  
+              −17        −1
+          
+                        
+                   
+X (d) D :=  3  ,  0 
+                         
+          
+          
+            0   1       
+                              
+                             
+                7         0
+                             
+
+  Die Dimension des Bildes Im(M ) ist 3 und die Dimension des Kerns ker(M ) ist 2. Dies
+
+
+
+
+                                        16
+gilt, da die drei linear unabhängigen Vektoren
+                                               
+                                              1   
+                              1 2 5 1 3        0
+                                               
+                                                   1
+                            0 1 1 1 2 · 0 = 0 ,
+                                               
+                              2 2 1 0 5       0   2
+                                                0
+                                               
+                                              0   
+                              1 2 5 1 3        0
+                                               
+                                                   1
+                            0 1 1 1 2 · 0 = 1 ,
+                                               
+                              2 2 1 0 5       1   0
+                                                0
+                                               
+                                              0   
+                              1 2 5 1 3        0
+                                               
+                                                   5
+                            0 1 1 1 2 · 1 = 1
+                                               
+                              2 2 1 0 5       0   1
+                                                0
+                                                                       
+                                                                     −2
+                                                                   −17
+                                                                       
+im Bild Im(M ) liegen und die beiden linear unabhängigen Vektoren 
+                                                                     3  und
+                                                                        
+                                                                    0 
+                                                                      7
+ 
+  1
+−1
+ 
+ 0  im Kern ker(M ) liegen, da
+ 
+1
+  0
+                            
+                       −2                              
+         1 2 5 1 3     −17     −2 −  34 + 15 + 0 + 21    0
+                            
+        0 1 1 1 2 ·  3  =  0 − 17 + 3 + 0 + 14  = 0 ,
+                            
+         2 2 1 0 5      0      −4 − 34 + 3 + 0 + 35      0
+                          7
+                         
+                         1                        
+           1 2 5 1 3     −1
+                         
+                                1 − 2 + 0 + 1 + 0       0
+         0 1 1 1 2 ·  0  = 0 − 1 + 0 + 1 + 0 = 0 .
+                         
+           2 2 1 0 5    1      2−2+0+0+0               0
+                           0
+
+
+
+
+                                   17
+   Folglich ist die Menge
+                                        
+                                  
+                                    −2      1 
+                                  −17 −1
+                                  
+                                            
+                                                
+                                               
+                                    3  ,  0 
+                                D=       
+                                     0   1 
+                                  
+                                  
+                                  
+                                               
+                                                
+                                     7       0
+                                               
+
+   eine Basis von ker(M ) und die Antwortmöglichkeit (d) somit korrekt. Alle anderen
+   Mengen A, B, C sind keine Basen von ker(M ).
+
+                                                                         
+                                                                   2 −3 −5
+18. Welcher der folgenden Vektoren liegt nicht im Bild der Matrix 4 7  1 ?
+                                                                   6 4 −4
+                               
+          2                       −5
+    (a) 4                 (b)   1
+          6                       −4
+                               
+          −3                      −3
+     (c)  7               (d)   5
+          −1                       2
+
+  Lösung: Korrekt ist (c) und es ist
+        
+        2
+   (a) 4
+        6
+        
+        −5
+   (b)  1
+        −4
+        
+        −3
+ X (c) 7 
+       
+        −1
+        
+        −3
+   (d)  5 
+         2
+                                
+                2       −5            −3
+  Die Vektoren 4 ,
+                      1   und     5  aus (a), (b) und (d) sind im Bild der Matrix
+                6       −4             2
+
+
+                                        18
+          
+    2 −3 −5
+   4 7  1 , da gilt
+    6 4 −4
+                                          
+                              2 −3 −5        1       2
+                            4 7     1 · 0 = 4 ,
+                                                
+                              6 4 −4         0       6
+                                          
+                              2 −3 −5        0       −5
+                            4 7     1 · 0 =
+                                                  1 ,
+                              6 4 −4         1       −4
+                                          
+                              2 −3 −5        1       −3
+                            4 7     1  · 0 =  5  .
+                              6 4 −4         1        2
+                                                               
+                −3                                    2 −3 −5
+   Der Vektor  7  aus (c) ist nicht im Bild von 4 7          1 , da nur Vektoren
+                −1
+                                                    6 4 −4
+                    a
+   von der Form  b  in diesem Bild liegen können, da die dritte Zeile der Matrix
+               a+b
+     2 −3 −5
+   4 7      1  gleich der Summe der ersten beiden Zeilen ist
+     6 4 −4
+                                                            
+                         2 −3 −5 + 4 7 1 = 6 4 −4 .
+
+
+
+                                                               
+                                                   1   2   2   0
+                                                 1    2   0   0
+19. Welchen Wert hat die Determinante der Matrix 
+                                                 0
+                                                                ?
+                                                       1   2   0
+                                                   1   2   1   1
+
+    (a) 1
+    (b) 2
+    (c) 3
+    (d) 4
+
+   Lösung: Korrekt ist (b) und es ist
+
+    (a) 1
+
+                                         19
+ X (b) 2
+    (c) 3
+    (d) 4
+   Es gilt mit dem Laplace’schen Entwicklungssatz, dass
+                      
+               1 2 2 0                                 
+             1 2 0 0                           1 2   2
+                                 4+4
+         det 
+             0 1 2 0 = (−1)
+                                    · 1 · det 1 2 0 + 0
+                                                 0 1 2
+               1 2 1 1
+                                                                             
+                                 1+1             2 0         2+1            2 2
+                          = (−1)     · 1 · det         + (−1)    · 1 · det        +0
+                                                 1 2                        1 2
+                           =4−2
+                           = 2.
+
+
+
+20. Welche der folgenden Mengen A, B, C, D von Vektoren ist keine Basis von R3 ?
+
+                   
+              1       3       1 
+    (a) A :=   2 , 0 , 1
+                          
+                1      1       2
+                                  
+                   
+              1           3       1 
+    (b) B :=  0  ,  1  , 0
+                 −2       −3       0
+                                     
+                   
+              1       −3        1 
+    (c) C := 2 ,  0  , 0
+                 3     −1        1
+                                    
+                   
+              1         3       −1 
+    (d) D :=    2 , −2 , 2 
+                            
+                 1     −3         2
+                                     
+
+
+   Lösung: Korrekt ist (d) und es ist
+                   
+              1       3      1 
+    (a) A :=    2 , 0 , 1
+                         
+                 1     1      2
+                                
+                   
+              1          3       1 
+    (b) B :=     0 , 1 , 0
+                             
+                 −2      −3       0
+                                     
+
+                                          20
+                 
+            1      −3     1 
+  (c) C :=    2 , 0 , 0
+                      
+               3    −1     1
+                             
+                 
+            1       3     −1 
+X (d) D := 2 , −2 ,  2 
+               1    −3      2
+                              
+
+ Es gilt die lineare Abhängigkeitsrelation
+                                             
+                                   1          3  −1
+                             1   1    
+                               · 2 − · −2 =       2
+                             2            2
+                                   1         −3   2
+
+ und folglich ist die Menge D keine Basis von R3 . Da nur eine Antwort korrekt ist, ist
+ die Menge D die einzige Menge von Vektoren, welche keine Basis von R3 bildet.
+ Zudem gilt
+                                            
+                                       1 3 1
+                                 det 2 0 1 = −8 6= 0,
+                                       1 1 2
+                                            
+                                    1    3 1
+                             det  0     1 0 = 2 6= 0,
+                                   −2 −3 0
+                                            
+                                     1 −3 1
+                               det 2 0 0 = 4 6= 0,
+                                     3 −1 1
+                                            
+                                   1 3 −1
+                             det 2 −2 2  = 0,
+                                   1 −3 2
+
+ was zeigt, dass die Mengen A, B und C auch wirklich Basen von R3 sind.
+
+
+
+
+                                       21
+                          Handaufgaben 21, 22 und 23
+Die folgenden drei Handaufgaben 21, 22 und 23 sollen mit einem sauberen Lösungsweg
+dokumentiert werden. Diese drei Aufgaben ergeben bei korrekter Lösung je 10 Punkte.
+
+ 21. (10 Punkte)
+
+      (a) (2 Punkte) Berechnen Sie die Zeilenstufenform der Matrix
+                                                         
+                                          1    1    3   1
+                                       1      0 −2 −2
+                                A:=   1
+                                                          .
+                                               2    8   0
+                                         −2 −1 0        1
+
+      (b) (2 Punkte) Berechnen Sie die Eigenwerte der Matrix
+                                                    
+                                              0 2 0
+                                      B : = 1 0 1 .
+                                              0 7 0
+
+      (c) (3 Punkte) Finden Sie die LR-Zerlegung der Matrix
+                                                     
+                                              1 −2 1
+                                     C : =  2 −3 3 .
+                                             −1 2 1
+
+      (d) (3 Punkte) Lösen Sie das lineare Gleichungssystem
+
+                                      x + 2y + 4z = 5
+                                     3x + y + 4z = 5
+                                      x + 2y + 3z = 1.
+
+
+     Lösung:
+
+      (a) Es gilt
+                                                                           
+                               1   1   3   1                      1 1    3  1
+                            1     0 −2 −2   2.Z−1.Z, 3.Z−1.Z 0 −1 −5 −3
+                                                   −→                       
+                            1     2   8   0  4.Z+2×(1.Z) 0 1          5 −1
+                              −2 −1 0      1                      0 1     6 3
+                                                                     
+                              1 1    3   1               1 1      3   1
+                    3.Z+2.Z 0 −1 −5 −3 3.Z↔4.Z 0 −1 −5 −3
+                                                   
+                      −→                       −→                      .
+                    4.Z+2.Z 0   0   0 −4               0 0       1 0
+                              0 0     1 0                0 0      0 −4
+
+                                           22
+   Wir haben damit die Zeilenstufenform
+                                            
+                                  1 1   3  1
+                                0 −1 −5 −3
+                                            
+                                0 0     1 0
+                                  0 0   0 −4
+    von A.
+(b) Es ist
+                           pB (λ) = det(B − λI3 )
+                                                        
+                                           0 2 0       1 0 0
+                                  = det 1 0 1 − λ 0 1 0
+                                           0 7 0       0 0 1
+                                 = 9λ − λ3
+                                 = λ(9 − λ2 )
+                                 = λ(3 − λ)(3 + λ)
+    das charakteristische Polynom von B und daher sind die drei Eigenwerte von B
+    gegeben durch λ1 = −3, λ2 = 0 und λ3 = 3.
+(c) Wir berechnen
+              1 −2     1                         1 −2   1                     1 −2   1
+                            2.Z=2.Z−2×(1.Z)                 3.Z=3.Z−0×(2.Z)
+     +2       2 −3     3         −→              0 1    1        −→           0 1    1   (∗).
+                            3.Z=3.Z+1×(1.Z)
+     −1      −1 2      1                      +0 0 0    2                     0 0    2
+
+                           
+                      1 0 0
+             =⇒ L =  2 1 0 (aus den fettgedruckten Manipulationen)
+                     −1 0 1
+             und
+                              
+                        1 −2 1
+                   R = 0 1 1 (aus (∗)).
+                        0 0 2
+(d) Gegeben ist
+                                    x + 2y + 4z = 5
+                                   3x + y + 4z = 5
+                                    x + 2y + 3z = 1.
+   Es gilt
+                                   x + 2y +      4z =  5
+                                  3x + y +       4z =  5
+                                                 −z = −4
+
+                                          23
+       und es folgt, dass z = 4 ist.
+       Nun folgt, dass
+
+                                        x + 2y + 16 = 5
+                                       3x + y + 16 = 5,
+
+       was äquivalent ist zu
+
+                                         x + 2y = −11
+                                        3x + y = −11
+
+       und es ergibt sich daraus
+
+                                        x +     2y = −11
+                                               −5y =  22.
+
+       Es folgt dass y = − 22
+                           5
+                              und daraus ergibt sich sofort auch x = − 11
+                                                                       5
+                                                                          .
+       Daraus ergibt sich
+                                                          
+                                                11 22
+                                  (x, y, z) = − , − , 4 .
+                                                 5     5
+
+
+22. (10 Punkte)
+
+    (a) (3 Punkte) Gegeben sei der Vektorraum R3 mit der Standardbasis
+                                          
+                                     1       0    0 
+                              B : = 0 , 1 , 0 .
+                                        0     0    1
+                                                      
+
+       Durch die Wahl der neuen Basis
+                                          
+                                      1    2    1 
+                               C:=     2 , 1 , 0
+                                            
+                                        0   2    1
+                                                  
+
+       werden neue Koordinaten eingeführt. Bestimmen Sie die Übergangsmatrix T von
+       B nach C.
+    (b) (2 Punkte) Gegeben sei wiederum der Vektorraum R3 mit der Standardbasis B.
+        Die Matrix
+                                                  
+                                            1 2 3
+                                    A : = 4 1 2
+                                            1 0 1
+
+                                          24
+    definiert eine lineare Abbildung von R3 nach R3 bezüglich der Standardbasis B.
+    Durch die Wahl einer neuen Basis D werden neue Koordinaten eingeführt. Die
+    Übergangsmatrix M von B nach D sei
+                                                 
+                                           0 0 1
+                                   M : = 1 0 0 .
+                                           0 1 0
+
+    Durch welche Matrix B wird die lineare Abbildung A bezüglich der neuen Koor-
+    dinaten, welche zur Basis D gehören, beschrieben?
+(c) (3 Punkte) Es sei P3 der Vektorraum der reellen Polynome vom Grad ≤ 3.
+    Gegeben sei die folgende lineare Abbildung
+
+                              F : P3 → P3
+                               p(x) 7→ 2p00 (x) + 3xp0 (x).
+
+    Bestimmen Sie die Darstellungsmatrix D von F bezüglich der Standardbasis E
+    von P3 , wobei
+
+                                  E : = 1, x, x2 , x3 .
+                                       
+
+
+(d) (2 Punkte) Es sei P2 der Vektorraum der reellen Polynome vom Grad ≤ 2 und
+
+               A : = a1 (x) := −1, a2 (x) := x + 1, a3 (x) := x2 + x + 1 .
+                    
+
+
+    Schreiben Sie das Polynom p(x) := 2x2 + x − 2 in den Koordinaten der Basis A.
+
+Lösung:
+
+(a) Die Übergangsmatrix von C nach B ist gegeben durch
+                                               
+                                         1 2 1
+                                  S = 2 1 0 .
+                                         0 2 1
+
+    Es gilt
+                                     −1         
+                                 1 2 1      1 0 −1
+                     T = S −1 = 2 1 0 = −2 1  2
+                                 0 2 1      4 −2 −3
+
+    für die Übergangsmatrix von B nach C.
+
+
+                                     25
+    (b) Es gilt
+                                           −1       
+                                       0 0 1      0 1 0
+                               M −1 = 1 0 0 = 0 0 1
+                                       0 1 0      1 0 0
+
+        und damit berechnen wir
+                                                        
+                              0 0 1    1 2 3    0 1 0     1 1 0
+             B = M AM −1 = 1 0 0 · 4 1 2 · 0 0 1 = 3 1 2 .
+                              0 1 0    1 0 1    1 0 0     2 4 1
+
+    (c) Es gilt mit F(p(x)) = 2p00 (x) + 3xp0 (x), dass
+
+                               F(1) = 2 · 100 + 3x · 10 = 0,
+                              F(x) = 2x00 + 3x · x0 = 3x,
+                              F(x2 ) = 2(x2 )00 + 3x(x2 )0 = 4 + 6x2 ,
+                              F(x3 ) = 2(x3 )00 + 3x(x3 )0 = 12x + 9x3 .
+
+        Daher ist
+                                                             
+                                               0      0   4 0
+                                              0      3   0 12
+                                   D = [F]E = 
+                                              0
+                                                              .
+                                                      0   6 0
+                                               0      0   0 9
+
+    (d) Es gilt
+
+                     p(x) = 2x2 + x − 2 = 3 · (−1) − (x + 1) + 2(x2 + x + 1).
+
+        Daher hat das Polynom p(x) = 2x2 + x − 2 die Koordinaten (3, −1, 2) bezüglich
+        der obigen Basis A.
+
+
+23. (10 Punkte)
+
+    (a) (2 Punkte) Es sei P2 der Vektorraum der reellen Polynome vom Grad ≤ 2 und
+        F die lineare Abbildung
+
+                                         F : P2 → P2
+                                           p(x) 7→ xp0 (x).
+
+        Finden Sie dasjenige Polynom p(x) ∈ P2 , für welches folgendes gilt:
+
+                             F(p(x)) = p(x) und p(1) = 3.
+
+                                           26
+(b) (4 Punkte) Es seien C([0, 1]) und C 1 ([0, 1]) die Vektorräume der stetigen Funk-
+    tionen und der stetig differenzierbaren Funktionen auf [0, 1]. Gegeben sei zudem
+    die lineare Abbildung
+                                T : C 1 ([0, 1]) → C([0, 1])
+                                          f (x) 7→ f 0 (x).
+    Bestimmen Sie denjenigen Eigenwert λ ∈ R und die dazugehörige Eigenfunktion
+    φλ (x) ∈ C 1 ([0, 1]) der linearen Abbildung T (d.h. T (φλ (x)) = λφλ (x)), sodass
+    φλ (0) = 1 und φλ (1) = 2 gilt.
+(c) (4 Punkte) Bestimmen Sie die allgemeine Lösung des linearen Differential-
+    gleichungssystems
+
+                                           ẏ = Ay,
+
+    wobei die Matrix A gegeben ist durch
+                                              
+                                          0 2 0
+                                   A : = 1 0 1 .
+                                          0 2 0
+
+
+Lösung:
+(a) Es sei p(x) = ax2 + bx + c ∈ P das gesuchte Polynom. Dann gilt
+
+           F(p(x)) = xp0 (x) = x(2ax + b) = 2ax2 + bx = ax2 + bx + c = p(x)
+
+    und
+
+                                  p(1) = a + b + c = 3.
+
+    Daraus folgt, dass a = 0, b = 3 und c = 0.
+    Damit ist das gesuchte Polynom p(x) = 3x.
+(b) Die Gleichung
+
+                               T (φλ (x)) = φ0λ (x) = λφλ (x)
+
+    hat die Eigenfunktionen
+
+                              φλ (x) = Ceλx für alle λ ∈ R.
+
+    Nun muss gelten
+             φλ (0) = Ce0 = C = 1,
+             φλ (1) = Ceλ = eλ = 2 ⇐⇒ λ = ln(2) =⇒ φλ (x) = eln(2)x = 2x .
+
+                                      27
+(c) Die Eigenvektoren der Matrix
+                                              
+                                          0 2 0
+                                   A : = 1 0 1
+                                          0 2 0
+
+   sind gegeben durch
+                                             
+                                            1
+                                    v1 = −1 ,
+                                            1
+                                          
+                                           −1
+                                    v2 =   0 ,
+                                            1
+                                          
+                                           1
+                                    v3 = 1
+                                           1
+
+   und ihre Eigenwerte sind λ1 = −2, λ2 = 0 und λ3 = 2.
+   Mit der Transformationsmatrix
+                                                
+                                        1 −1 1
+                                T = −1 0 1
+                                        1   1 1
+
+   gilt
+                                                 
+                                            −2 0 0
+                           D : = T −1 AT =  0 0 0 .
+                                             0 0 2
+
+   Nach der Transformation y(t) = T x(t) ist das Differentialgleichungssystem durch
+   ẋ(t) = Dx(t), also
+
+                                   ẋ1 (t) = −2x1 (t),
+                                   ẋ2 (t) = 0,
+                                   ẋ3 (t) = 2x3 (t)
+
+   gegeben. Das transformierte System hat die allgemeine Lösung
+
+                                    x1 (t) = c1 e−2t ,
+                                    x2 (t) = c2 ,
+                                    x3 (t) = c3 e2t .
+
+                                    28
+Die allgemeine Lösung des ursprünglichen Systems ist also durch
+
+                y(t) = T x(t)
+                                       −2t 
+                          1 −1 1             c1 e
+                     = −1 0 1 ·  c2 
+                          1     1 1           c3 e2t
+                        −2t                   
+                         c1 e − c2 + c3 e2t
+                     =  −c1 e−2t + c3 e2t  mit c1 , c2 , c3 ∈ R
+                         c1 e−2t + c2 + c3 e2t
+
+gegeben.
+
+
+
+
+                                 29
+
